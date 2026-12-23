@@ -75,6 +75,116 @@ BUILTIN_PULSARS: list[dict[str, Any]] = [
         "source_paths": ["pulsar_entropy/data/downloads/paf_241013_233305_B01.rf"],
         "source_note": "Parkes PAF real PSRFITS observation of J1022+1001 downloaded from CSIRO DAP in stage 1.",
     },
+    # The following entries are curated ATNF Pulsar Catalogue (v2.9.0) reference
+    # stars for sky ranking.  They are intentionally catalog-only: no raw
+    # observation file for them is shipped in this repository, so they are
+    # never used as an entropy source.  Coordinates/periods are copied from
+    # psrcat.db (ATNF Pulsar Catalogue; Manchester et al. 2005) and kept with
+    # per-entry provenance.  P0(ms) = 1000 / F0(Hz).
+    {
+        "name": "J0835-4510",
+        "aliases": ["J0835-4510", "PSR J0835-4510", "B0833-45", "Vela"],
+        "ra_j2000": "08:35:20.61149",
+        "dec_j2000": "-45:10:34.8751",
+        "spin_period_ms": 89.3283850236,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=11.1946499395 Hz -> P0=1000/F0 ms; alias B0833-45 (Vela pulsar)."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
+    {
+        "name": "J0534+2200",
+        "aliases": ["J0534+2200", "PSR J0534+2200", "B0531+21", "Crab"],
+        "ra_j2000": "05:34:31.93357",
+        "dec_j2000": "+22:00:52.1927",
+        "spin_period_ms": 33.3924123023,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=29.9469230 Hz -> P0=1000/F0 ms; alias B0531+21 (Crab pulsar)."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
+    {
+        "name": "J1921+2153",
+        "aliases": ["J1921+2153", "PSR J1921+2153", "B1919+21"],
+        "ra_j2000": "19:21:44.815",
+        "dec_j2000": "+21:53:02.25",
+        "spin_period_ms": 1337.3021601895,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=0.7477741603725 Hz -> P0=1000/F0 ms; alias B1919+21."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
+    {
+        "name": "J1713+0747",
+        "aliases": ["J1713+0747", "PSR J1713+0747"],
+        "ra_j2000": "17:13:49.5331917",
+        "dec_j2000": "+07:47:37.49258",
+        "spin_period_ms": 4.5701365982,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=218.8118404171605 Hz -> P0=1000/F0 ms."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
+    {
+        "name": "J2145-0750",
+        "aliases": ["J2145-0750", "PSR J2145-0750"],
+        "ra_j2000": "21:45:50.457730",
+        "dec_j2000": "-07:50:18.52879",
+        "spin_period_ms": 16.0524239211,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=62.29588783082522 Hz -> P0=1000/F0 ms."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
+    {
+        "name": "J0737-3039A",
+        "aliases": ["J0737-3039A", "PSR J0737-3039A"],
+        "ra_j2000": "07:37:51.248419",
+        "dec_j2000": "-30:39:40.71431",
+        "spin_period_ms": 22.6993785996,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=44.054069392744 Hz -> P0=1000/F0 ms; double-pulsar A."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
+    {
+        "name": "J1909-3744",
+        "aliases": ["J1909-3744", "PSR J1909-3744"],
+        "ra_j2000": "19:09:47.4335785",
+        "dec_j2000": "-37:44:14.51579",
+        "spin_period_ms": 2.9471080705,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=339.31568712988951 Hz -> P0=1000/F0 ms."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
+    {
+        "name": "J2124-3358",
+        "aliases": ["J2124-3358", "PSR J2124-3358"],
+        "ra_j2000": "21:24:43.847830",
+        "dec_j2000": "-33:58:44.9196",
+        "spin_period_ms": 4.9311149451,
+        "coordinate_source": (
+            "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; "
+            "F0=202.7938936996200 Hz -> P0=1000/F0 ms."),
+        "coordinate_source_urls": ["https://www.atnf.csiro.au/research/pulsar/psrcat/"],
+        "source_paths": [],
+        "source_note": "ATNF catalogue-only reference entry; no real observation file shipped; NOT an entropy source.",
+    },
 ]
 
 CATALOG_URLS = [
@@ -267,6 +377,8 @@ def _parse_catalog_entry(raw: dict, base_dir: Path) -> dict:
         "coordinate_source": str(raw.get("coordinate_source", "user-supplied local catalog entry")),
         "coordinate_source_urls": list(raw.get("coordinate_source_urls", [])),
         "source_paths": resolved,
+        "observation_available": bool(resolved),
+        "catalog_only": not bool(resolved),
         "source_note": raw.get("source_note"),
     }
     return entry
@@ -279,6 +391,8 @@ def _builtin_entries() -> list[dict]:
         e["ra_deg"] = parse_ra_to_deg(raw["ra_j2000"])
         e["dec_deg"] = parse_dec_to_deg(raw["dec_j2000"])
         e["source_paths"] = [str((PROJECT_ROOT / p).resolve()) for p in raw["source_paths"]]
+        e["observation_available"] = bool(e["source_paths"])
+        e["catalog_only"] = not bool(e["source_paths"])
         out.append(e)
     return out
 
@@ -377,8 +491,11 @@ def load_catalog(catalog_path: Optional[str | os.PathLike] = None) -> tuple[list
         "fallback_reason": reason,
         "source_urls": CATALOG_URLS,
         "provenance_note": (
-            "No fabricated catalogue entries: offline table contains only two known real pulsars with published J2000 coordinates "
-            "(J0437-4715, J1022+1001) and their real stage-1 PSRFITS observation files. psrqpy is not installed in this environment."),
+            "No fabricated catalogue entries: offline table contains known real pulsars with published J2000 "
+            "coordinates and periods from ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24) / literature. "
+            "Only J0437-4715 and J1022+1001 have real local stage-1 PSRFITS observation files shipped and are eligible "
+            "as entropy sources; the other 8 entries are catalog-only sky-ranking references. psrqpy is not installed "
+            "in this environment."),
         "entry_names": [e["name"] for e in entries],
         "entries": [{
             "name": e["name"], "ra_j2000": e["ra_j2000"], "dec_j2000": e["dec_j2000"],
@@ -386,6 +503,8 @@ def load_catalog(catalog_path: Optional[str | os.PathLike] = None) -> tuple[list
             "spin_period_ms": e["spin_period_ms"], "coordinate_source": e["coordinate_source"],
             "coordinate_source_urls": e["coordinate_source_urls"],
             "source_paths": e["source_paths"],
+            "observation_available": bool(e.get("observation_available")),
+            "catalog_only": bool(e.get("catalog_only")),
         } for e in entries],
     }
     return entries, info
@@ -411,6 +530,9 @@ def rank_candidates(entries: list[dict], anchor_mjd: float, lat_deg: float, lon_
             "coordinate_source": e.get("coordinate_source"),
             "coordinate_source_urls": e.get("coordinate_source_urls", []),
             "source_paths": list(e.get("source_paths", [])),
+            "observation_available": bool(e.get("source_paths")),
+            "catalog_only": not bool(e.get("source_paths")),
+            "source_note": e.get("source_note"),
             **horiz,
         })
     ranked.sort(key=lambda r: (-r["altitude_deg"], r["name"]))
@@ -424,7 +546,9 @@ def rank_candidates(entries: list[dict], anchor_mjd: float, lat_deg: float, lon_
         "lst_hours": float((lst / 15.0) % 24.0),
         "observer_lat_deg": float(lat_deg),
         "observer_lon_deg_east": float(lon_deg),
-        "ranking_rule": "highest altitude_deg (equivalently smallest zenith_deg); ties broken by name",
+        "ranking_rule": (
+            "all catalog entries sorted by highest altitude_deg (equivalently smallest zenith_deg), ties broken by name; "
+            "anniversary generation only selects among entries with observation_available (local real file)"),
     }
     return ranked, sky
 
@@ -529,7 +653,18 @@ def run_anniversary(
     anchor_dt, anchor_mjd, anchor_iso = parse_anchor_time(anchor_time)
     entries, catalog_info = load_catalog(catalog_path)
     ranked, sky = rank_candidates(entries, anchor_mjd, lat, lon)
-    selected_rank = ranked[0]
+    eligible = [r for r in ranked if r.get("observation_available")]
+    if not eligible:
+        raise AnchorError(
+            "no catalog entry has a local real observation file configured; refusing to fabricate a waveform. "
+            "Provide a local catalog entry with source_file/source_paths pointing to a real observation.")
+    selected_rank = eligible[0]
+    catalog_only_skipped_above = [
+        {"name": r["name"], "altitude_deg": r["altitude_deg"],
+         "reason": "catalog-only reference entry (no local real observation file); not used as entropy source"}
+        for r in ranked
+        if (not r.get("observation_available")) and r["altitude_deg"] > selected_rank["altitude_deg"]
+    ]
     entry = next(e for e in entries if e["name"] == selected_rank["name"])
     observation, available_windows = _resolve_observation_files(entry, anchor_mjd)
     md = observation["_md"]
@@ -719,8 +854,12 @@ def run_anniversary(
             "spin_period_ms": selected_rank.get("spin_period_ms"),
             "coordinate_source": selected_rank.get("coordinate_source"),
             "coordinate_source_urls": selected_rank.get("coordinate_source_urls", []),
-            "selection_rule": "highest altitude at anchor time (closest to zenith)",
+            "local_real_observation_available": bool(selected_rank.get("observation_available")),
+            "selection_rule": (
+                "highest altitude at anchor time among catalog entries with a local real observation file; "
+                "catalog-only reference entries are ranked for sky context but never used as entropy sources"),
             "highest_altitude_selected": True,
+            "catalog_only_entries_skipped_above": catalog_only_skipped_above,
         },
         "source_file": obs_clean,
         "source_file_sha256": observation["sha256"],

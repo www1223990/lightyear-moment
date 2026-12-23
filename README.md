@@ -49,6 +49,9 @@ python -m pip install -e .
 python -m lightyear_moment inspect-sources \
   --sources data_raw/paf_241017_160822_B02.rf
 
+# 查看离线星表（2 颗带本地真实观测文件 + 8 颗 ATNF 仅星表参考条目）
+python -m lightyear_moment catalog
+
 # 生成 1000 位十进制随机数字（direct_extract，不使用 CSPRNG 扩展）
 python -m lightyear_moment generate \
   --sources data_raw/paf_241017_160822_B02.rf \
@@ -139,7 +142,7 @@ lightyear-moment/
 │  ├─ data/downloads/           # 第二颗真实脉冲星 J1022+1001 原始观测
 │  ├─ outputs/                  # 历史受保护输出（原路径不变）
 │  └─ reports/                  # 历史受保护报告（原路径不变）
-├─ tests/                       # 70 项 unittest（原 62 项 + 仓库化/兼容测试）
+├─ tests/                       # 76 项 unittest（原 62 项 + 仓库化/兼容/加固/星表测试）
 ├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf` + 元数据型 provenance sidecar
 ├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
 ├─ reports/                     # 公开报告树（含 release_demo 报告与 repo_manifest.json）
@@ -201,8 +204,8 @@ lightyear-moment/
 
 纪念模式把某个 UTC 时刻与观测者经纬度映射到真实脉冲星原始观测：
 
-1. 候选目录优先尝试 ATNF Pulsar Catalogue / `psrqpy`；离线时使用项目内**已知真实脉冲星**（J0437-4715、J1022+1001，坐标与来源在报告与 `PROVENANCE.md` 中注明），或用户传入的本地目录文件。不伪造星表条目。
-2. 由锚点时间（UTC/MJD）与经纬度计算当地恒星时 LST，将候选脉冲星 J2000 赤道坐标转换到地平坐标（高度角/天顶角），选出地平高度最高的脉冲星。
+1. 候选目录优先尝试 ATNF Pulsar Catalogue / `psrqpy`；离线时使用项目内**10 条已知真实脉冲星**目录：J0437-4715、J1022+1001 有本地真实 PSRFITS 观测文件，另含 8 颗 ATNF Pulsar Catalogue v2.9.0 仅星表参考条目（J0835-4510 / Vela、J0534+2200 / Crab、J1921+2153、J1713+0747、J2145-0750、J0737-3039A、J1909-3744、J2124-3358），逐条记录 `coordinate_source`；也支持用户传入的本地目录文件。不伪造星表条目。仅带本地真实观测文件的条目可作熵源；仅星表条目参与天空高度排名但会被跳过并在报告中披露。
+2. 由锚点时间（UTC/MJD）与经纬度计算当地恒星时 LST，将候选脉冲星 J2000 赤道坐标转换到地平坐标（高度角/天顶角），在**具备本地真实观测文件**的候选中选出地平高度最高的脉冲星。
 3. 查找该星对应的真实本地原始观测文件：
    - 锚点落在文件真实观测块覆盖窗口内：按真实时间轴切片，标记 `anchor_mode="observed_window"`。
    - 锚点不在覆盖窗口内：
@@ -221,7 +224,7 @@ lightyear-moment/
 - 未形式化评估真实观测数据的**最小熵**，也未建模物理层/望远镜链路攻击、篡改或选择输入攻击。
 - 统计测试通过不等于密码学证明；`os.urandom` 对照未检出差异只说明在本套检验中不可区分。
 - 严禁使用计时残差、合成数据或普通随机文件冒充脉冲星一手原始观测；`.fil` 与 SigMF 适配器仅经测试夹具验证，已在报告与文档中如实标注。
-- 私密盐/内部种子/原始观测载荷不落盘、不打印。
+- 私密盐/内部种子/原始观测载荷不落盘、不打印。CLI 每次生成都会在内存中使用新的随机盐，因此同一命令不同次运行得到的数字流不同、不能跨运行复现；历史封存输出是当时运行结果的快照。
 - 历史受保护文件（阶段 0–3 封存产物）路径与 SHA-256 保持不变；v1.0.0 新生成默认使用带版本的白化域标签 `lightyear-moment:v1:*`，历史封存输出仍对应旧的 `pulsar-entropy:v2:*` 标签，不回溯篡改。
 
 更多细节见 [`docs/honesty_boundaries.md`](docs/honesty_boundaries.md)。
@@ -246,7 +249,7 @@ python -m unittest discover -s tests -t . -v
 python scripts/build_repo_manifest.py
 ```
 
-测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签、受保护输出防覆盖、.gitattributes、provenance 与 manifest 校验测试；当前 **74 项**测试本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库目录旁，不包含 `__pycache__`、`.git` 内部对象或临时文件。
+测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签、受保护输出防覆盖、.gitattributes、provenance、manifest、星表扩展与 `catalog` 命令测试；当前 **76 项**测试本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库目录旁，不包含 `__pycache__`、`.git` 内部对象或临时文件。
 
 ---
 

@@ -34,7 +34,7 @@ flowchart TD
 | `lightyear_moment/validators/decimal_validator.py` | 十进制频数/2-gram/分段/Gap/自相关/Ljung-Box/游程与双样本比较 |
 | `lightyear_moment/anchor.py` | LST、地平坐标、离线/在线星表、纪念模式诚实边界 |
 | `lightyear_moment/final_summary.py` | 阶段三汇总构造器（历史兼容） |
-| `lightyear_moment/cli.py` | `inspect-sources`, `slice-test`, `generate`, `validate-decimal`, `anniversary`, `final-summary` |
+| `lightyear_moment/cli.py` | `inspect-sources`, `slice-test`, `generate`, `validate-decimal`, `catalog`, `anniversary`, `final-summary` |
 | `lightyear_moment/compat_pulsar_entropy.py` | 旧包名 `pulsar_entropy` 内存别名注册 |
 | `pulsar_entropy/` | 兼容包入口 + 历史受保护 data/outputs/reports 原路径归档 |
 | `scripts/build_repo_manifest.py` | 校验 33 个受保护文件并生成 `reports/repo_manifest.json` |

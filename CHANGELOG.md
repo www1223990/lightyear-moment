@@ -32,6 +32,13 @@ Consolidates stages 0–3 into a clean, transferable, release-ready repository.
 - Added `scripts/verify_observations.py` for size/SHA-256 verification of both real observations and optional hash-checked download.
 - Added regression tests for `.gitattributes`, overwrite guards/default CLI paths, primary sidecar honesty, data license/NOTICE and verification script (total 74 tests).
 
+### Catalog & UX (non-cryptographic)
+
+- Expanded offline `BUILTIN_PULSARS` catalog from 2 to 10 real pulsars: kept the 2 local-observation sources (J0437-4715, J1022+1001) and added 8 ATNF Pulsar Catalogue v2.9.0 catalog-only reference entries (J0835-4510/Vela, J0534+2200/Crab, J1921+2153, J1713+0747, J2145-0750, J0737-3039A, J1909-3744, J2124-3358) with per-entry coordinates, periods and provenance.
+- Anniversary selection now explicitly generates only from entries with a local real observation file; catalog-only higher-altitude entries are skipped and disclosed in `selected_pulsar.catalog_only_entries_skipped_above`.
+- Added `python -m lightyear_moment catalog [--json]` to list catalog entries, provenance and local observation availability.
+- Documented that each CLI run uses a fresh in-memory private salt, so generated streams are not reproducible across runs; added two catalog/CLI regression tests (total 76 tests).
+
 ### Preserved (never modified)
 
 - Stage 0: `dice_output.txt`, `report.json`, `validation_report.json`, `dice_control_urandom.txt`.

@@ -3,7 +3,7 @@
   "repository": "lightyear-moment",
   "package": "lightyear_moment",
   "package_version": "1.0.0",
-  "generated_at_utc": "2026-12-23T16:02:47Z",
+  "generated_at_utc": "2026-12-23T16:22:00Z",
   "python": "3.13.16",
   "domain_labels": {
     "whiten": "lightyear-moment:v1:whiten:sha256-ctr",
@@ -14,7 +14,7 @@
   "protected_artifacts": {
     "count": 33,
     "all_unchanged": true,
-    "checked_at_utc": "2026-12-23T16:02:40Z",
+    "checked_at_utc": "2026-12-23T16:21:54Z",
     "artifacts": {
       "data_raw/paf_241017_160822_B02.rf": {
         "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
@@ -427,7 +427,7 @@
   "unittest_results": {
     "command": "python -m unittest discover -s tests -t . -v",
     "returncode": 0,
-    "ran": 74,
+    "ran": 76,
     "failures": 0,
     "errors": 0,
     "ok": true,
@@ -505,8 +505,8 @@
       "size_bytes": 965
     },
     "CHANGELOG.md": {
-      "sha256": "6fa00f23edb6cb6c677d57a32ee88a559066182ed5158b592e47896038915854",
-      "size_bytes": 4499
+      "sha256": "22a35a46d3e28eae77f0265de4b05afacab6c50667bcef460c89a8cdb0a1f786",
+      "size_bytes": 5433
     },
     "CITATION.cff": {
       "sha256": "57b8936ed58e39ae101c53576434ffa0626d43b6a6203fc2a1005d36e93a1a2c",
@@ -525,12 +525,12 @@
       "size_bytes": 850
     },
     "PROVENANCE.md": {
-      "sha256": "4d514a5a4b4c06f7bff55d2d59984d9826a144d12ba7dc86ac07496bb0f3ae94",
-      "size_bytes": 5181
+      "sha256": "3daeeaa81bc9a53f4ec8e0b6db5eb52d0ea38c85677cd589cc4d5605bcb1c81d",
+      "size_bytes": 5796
     },
     "README.md": {
-      "sha256": "d38798de46083ebe12f451dfd23cf96ec2ab0e0ce389734524dfecc9da784764",
-      "size_bytes": 15771
+      "sha256": "151d02b03e55c4654288d5d9882fae4d892c23f7559c849aec66c1e661e5860f",
+      "size_bytes": 16534
     },
     "dice_control_urandom.txt": {
       "sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
@@ -565,16 +565,16 @@
       "size_bytes": 1711
     },
     "docs/architecture.md": {
-      "sha256": "482250bbc6d0bca058c6d27413aeb945e26abb9407b448122129f48a563c83d5",
-      "size_bytes": 4489
+      "sha256": "015ae8cac4f1c6cd37f391fcc9ac7f12da9fd6edd2bfdf74ff35552674d2310d",
+      "size_bytes": 4500
     },
     "docs/data_sources.md": {
-      "sha256": "a4da90acae157bc958e90c6daad2d33e44b0e5c5dbc866f5a0a0222a04a5ebce",
-      "size_bytes": 4173
+      "sha256": "aac4c58c5651f014b1c7792cfabf2526537d12cadcc7cb22f5d0de6d42402544",
+      "size_bytes": 5581
     },
     "docs/honesty_boundaries.md": {
-      "sha256": "8c74bdcb51da968d529401377659f724aea9d06a6f8508628c9c60f8035fed10",
-      "size_bytes": 5660
+      "sha256": "587498088887deff4ae9a8298cd65c455f43fa89f70bfe8e4f191c889bc1a8bc",
+      "size_bytes": 5938
     },
     "legacy/stage0/gaps_summary.csv": {
       "sha256": "026bbde3fe69b1fa8eccca5fd11d1379816151a52a01c1e65c85ddd5355fef18",
@@ -605,12 +605,12 @@
       "size_bytes": 161
     },
     "lightyear_moment/anchor.py": {
-      "sha256": "78f408653f9a8b1e0fd058f44aa669cabb2b6d990ea948c495f03cf1d4ccf9a6",
-      "size_bytes": 39575
+      "sha256": "0bba5babd0b75f2beba8fc2cee18617990bca9dcdd46914dd38b058bdf641bdc",
+      "size_bytes": 47115
     },
     "lightyear_moment/cli.py": {
-      "sha256": "073bed722ee73e1f119b78327f6bacae31c5d42721f9688d7fac070b89f24cbc",
-      "size_bytes": 35645
+      "sha256": "ad0750ea8a74b4ccbe769886105222ed083f690a5a82d9c682c84e20d7c4fd41",
+      "size_bytes": 37507
     },
     "lightyear_moment/compat_pulsar_entropy.py": {
       "sha256": "9bb39fd2d830b0e27f374f64259ab40808e24076d57726c1ae97e57ba1e29002",
@@ -969,12 +969,12 @@
       "size_bytes": 18832
     },
     "tests/test_stage3.py": {
-      "sha256": "6a4e7ab9fce4e23fa560bac626c0939becf932fd096605379bc1a260d4375ec2",
-      "size_bytes": 23339
+      "sha256": "a982ab00c245642c9ede435c93ff5a30a36560b0da6c2949b6af952a6ab8aa57",
+      "size_bytes": 26120
     }
   },
   "repository_file_count_excluding_manifest": 119,
-  "repository_total_bytes_excluding_manifest": 25786884,
+  "repository_total_bytes_excluding_manifest": 25803076,
   "excluded_from_file_manifest": [
     ".git/",
     "__pycache__/",

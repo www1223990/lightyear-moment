@@ -25,7 +25,7 @@ from .timeaxis.slicer import (
 from .pipeline import GenerateError, generate_entropy, _resolve_source_paths, protected_hashes
 from .sources.merge import FusionError
 from .validators.decimal_validator import DecimalValidationError, run_decimal_validation
-from .anchor import AnchorError, run_anniversary
+from .anchor import AnchorError, load_catalog, run_anniversary
 from .final_summary import build_final_summary
 
 
@@ -472,6 +472,42 @@ def cmd_validate_decimal(args) -> int:
     return 0
 
 
+def cmd_catalog(args) -> int:
+    try:
+        entries, info = load_catalog(args.catalog)
+    except (AnchorError, ValueError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    rows = [{
+        "name": e["name"],
+        "ra_j2000": e["ra_j2000"],
+        "dec_j2000": e["dec_j2000"],
+        "spin_period_ms": e.get("spin_period_ms"),
+        "observation_available": bool(e.get("source_paths")),
+        "catalog_only": not bool(e.get("source_paths")),
+        "source_paths": list(e.get("source_paths", [])),
+        "coordinate_source": e.get("coordinate_source"),
+        "source_note": e.get("source_note"),
+    } for e in entries]
+    if args.json:
+        payload = {
+            "catalog": {k: v for k, v in info.items() if k != "entries"},
+            "entries": rows,
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False, default=str))
+        return 0
+    print("=" * 78)
+    print(f"PULSAR CATALOG  mode={info.get('mode')}  entries={len(rows)}")
+    for e in rows:
+        p = f"{e['spin_period_ms']:.6f}" if e.get("spin_period_ms") is not None else "n/a"
+        tag = "local-real-file" if e["observation_available"] else "catalog-only"
+        print(f"  {e['name']:<14} RA {e['ra_j2000']:<16} Dec {e['dec_j2000']:<18} P0={p:>12} ms  [{tag}]")
+    print("-" * 78)
+    print("Only entries tagged local-real-file can be used as entropy sources; catalog-only entries are sky-ranking references only.")
+    print("=" * 78)
+    return 0
+
+
 def cmd_anniversary(args) -> int:
     try:
         rep = run_anniversary(
@@ -625,6 +661,11 @@ def build_parser() -> argparse.ArgumentParser:
     pv.add_argument("--force", action="store_true",
                     help="allow explicitly overwriting a path that matches a protected historical artifact")
     pv.set_defaults(func=cmd_validate_decimal)
+
+    pc = sub.add_parser("catalog", help="list pulsar catalog entries and local observation availability")
+    pc.add_argument("--catalog", default=None, help="optional local pulsar catalog JSON/CSV instead of builtin/ATNF")
+    pc.add_argument("--json", action="store_true", help="emit catalog as JSON")
+    pc.set_defaults(func=cmd_catalog)
 
     pa = sub.add_parser("anniversary", help="stage-3 time-anchored / anniversary mode (observed_window or explicit phase_extrapolated)")
     pa.add_argument("--anchor-time", required=True, help="ISO8601 UTC (e.g. 2024-10-17T16:08:40Z) or 'MJD <value>' / numeric MJD")

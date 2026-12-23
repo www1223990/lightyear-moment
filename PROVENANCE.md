@@ -46,10 +46,11 @@
 
 ## 4. 星表与坐标来源
 
-纪念模式优先尝试在线 ATNF Pulsar Catalogue / `psrqpy`；离线环境使用项目内**已知真实脉冲星**条目（`lightyear_moment/anchor.py::BUILTIN_PULSARS`）：
+纪念模式优先尝试在线 ATNF Pulsar Catalogue / `psrqpy`；离线环境使用项目内**已知真实脉冲星**条目（`lightyear_moment/anchor.py::BUILTIN_PULSARS`，共 10 条）：
 
-- **J0437-4715**：J2000 `RA 04:37:15.883`, `Dec -47:15:09.03`；来源标注 ATNF Pulsar Catalogue / Verbiest et al. 2008 (MNRAS 427, 664) / arXiv:0808.1594。
-- **J1022+1001**：J2000 `RA 10:22:57.9957`, `Dec +10:01:52.765`；来源标注 Deller et al. 2016 (arXiv:1604.02367v3, Table 2) / ATNF Pulsar Catalogue。
+- **J0437-4715**：J2000 `RA 04:37:15.883`, `Dec -47:15:09.03`；来源标注 ATNF Pulsar Catalogue / Verbiest et al. 2008 (MNRAS 427, 664) / arXiv:0808.1594；带本地真实 PSRFITS 观测文件，可作为熵源。
+- **J1022+1001**：J2000 `RA 10:22:57.9957`, `Dec +10:01:52.765`；来源标注 Deller et al. 2016 (arXiv:1604.02367v3, Table 2) / ATNF Pulsar Catalogue；带本地真实 PSRFITS 观测文件，可作为熵源。
+- **8 条 catalog-only 参考条目**（无本地原始观测文件，不参与熵源生成）：J0835-4510（Vela）、J0534+2200（Crab）、J1921+2153、J1713+0747、J2145-0750、J0737-3039A、J1909-3744、J2124-3358。坐标与周期取自 ATNF Pulsar Catalogue v2.9.0 `psrcat.db`（下载于 2026-12-24；`P0(ms)=1000/F0(Hz)`），逐条 `coordinate_source` 记录在 `lightyear_moment/anchor.py`。可通过 `python -m lightyear_moment catalog` 查看本地观测可用性标注。
 
 不编造任何星表条目、坐标或 CSIRO 溯源字段；用户传入本地目录文件时以用户文件为准并在报告中记录来源。
 

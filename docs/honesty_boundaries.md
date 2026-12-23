@@ -22,7 +22,7 @@
 - **`observed_window`**：锚点时间落在所选真实 PSRFITS SUBINT/观测块覆盖窗口内。注意 PSRFITS SUBINT 为折叠/积分数据块（phase bins），不是亚块时间采样波形；`observed_window` 表示真实观测块覆盖锚点时间，不声称是锚点瞬间的实时连续时间序列。
 - **默认严格拒绝**：锚点不在真实观测覆盖窗口内时，`allow_phase_extrapolation=false`（默认）必须明确报错并列出该星可用真实观测窗口，不生成输出文件，绝不假装是锚点时刻实时录到的原始波形。
 - **`phase_extrapolated`**：仅在显式 `--allow-phase-extrapolation true` 时允许基于自转周期/相位做说明性外推；结果与报告强制标记 `anchor_mode="phase_extrapolated"`、`observed_waveform_at_anchor=false`，并写明**“非该时刻实时原始观测信号”**。数字仍来自真实历史观测块的白化流，锚点只通过示意的自转相位周期建立联系。
-- **星表诚实性**：优先尝试在线 ATNF/`psrqpy`；离线使用项目内已知真实脉冲星或用户提供本地目录文件，并在报告写明目录模式与坐标来源；不编造星表数据。
+- **星表诚实性**：优先尝试在线 ATNF/`psrqpy`；离线星表共 10 条真实脉冲星（2 条带本地真实观测、8 条 ATNF v2.9.0 catalog-only 参考条目），坐标与周期逐条注明来源。仅带本地真实观测文件的条目可作为熵源；若更高高度的候选仅为 catalog-only，报告会在 `selected_pulsar.catalog_only_entries_skipped_above` 中披露并跳过。不编造星表数据，也不把没有观测文件的星表条目冒充观测源。
 
 ## 4. 完整性与溯源性
 

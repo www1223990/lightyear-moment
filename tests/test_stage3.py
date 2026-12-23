@@ -200,8 +200,13 @@ class TestAnchorAstronomyAndCatalog(unittest.TestCase):
         self.assertIn("J0437-4715", names)
         self.assertIn("J1022+1001", names)
         if info["mode"] == "offline_builtin_known_real_pulsars":
-            self.assertEqual(len(entries), 2)
+            self.assertEqual(len(entries), 10)
             self.assertIn("psrqpy", info["fallback_reason"].lower())
+            local = [e for e in entries if e.get("observation_available")]
+            catalog_only = [e for e in entries if e.get("catalog_only")]
+            self.assertEqual({e["name"] for e in local}, {"J0437-4715", "J1022+1001"})
+            self.assertEqual(len(catalog_only), 8)
+            self.assertTrue(all(e["source_paths"] == [] for e in catalog_only))
         _, mjd, _ = parse_anchor_time("2024-10-17T16:08:40Z")
         ranked, sky = rank_candidates(entries, mjd, -32.998, 148.263)
         self.assertEqual(ranked[0]["name"], "J0437-4715")
@@ -211,6 +216,26 @@ class TestAnchorAstronomyAndCatalog(unittest.TestCase):
         # ranking sorted descending altitude
         alts = [r["altitude_deg"] for r in ranked]
         self.assertEqual(alts, sorted(alts, reverse=True))
+
+    def test_expanded_catalog_entries_have_published_sources(self):
+        entries, info = load_catalog()
+        by_name = {e["name"]: e for e in entries}
+        for name in ("J0835-4510", "J0534+2200", "J1921+2153", "J1713+0747",
+                     "J2145-0750", "J0737-3039A", "J1909-3744", "J2124-3358"):
+            self.assertIn(name, by_name)
+            e = by_name[name]
+            self.assertIn("ATNF Pulsar Catalogue v2.9.0", e["coordinate_source"])
+            self.assertFalse(e.get("observation_available"))
+            self.assertTrue(e.get("catalog_only"))
+            self.assertEqual(e["source_paths"], [])
+            self.assertIsNotNone(e["spin_period_ms"])
+            self.assertGreater(e["spin_period_ms"], 0)
+        if info["mode"] == "offline_builtin_known_real_pulsars":
+            self.assertIn("catalog-only sky-ranking references", info["provenance_note"])
+            info_entries = {e["name"]: e for e in info["entries"]}
+            self.assertTrue(info_entries["J0534+2200"]["catalog_only"])
+            self.assertFalse(info_entries["J0437-4715"]["catalog_only"])
+            self.assertTrue(info_entries["J0437-4715"]["observation_available"])
 
     def test_local_user_catalog_json_supported(self):
         with tempfile.TemporaryDirectory() as td:
@@ -324,10 +349,29 @@ class TestAnniversaryMode(unittest.TestCase):
             self.assertFalse(rep["phase_extrapolation"]["par_file_present_locally"])
             self.assertIsNotNone(rep["phase_extrapolation"]["approx_abs_spin_cycles_offset"])
             # digits still come from a real historical observation block
+            self.assertEqual(rep["selected_pulsar"]["name"], "J0437-4715")
+            self.assertTrue(rep["selected_pulsar"]["local_real_observation_available"])
+            # At this anchor a catalog-only star (Crab) is higher than J0437;
+            # it must be skipped and disclosed, never used as entropy source.
+            skipped = {x["name"] for x in rep["selected_pulsar"]["catalog_only_entries_skipped_above"]}
+            self.assertIn("J0534+2200", skipped)
             self.assertEqual(rep["source_file_sha256"], sha256_file(str(PRIMARY_RF)))
             self.assertEqual(len(rep["generation"]["digits"]), 8)
             self.assertFalse(rep["generation"]["whitening"]["salt_value_present"])
             self.assertFalse(rep["private_salt_present"])
+
+    def test_cli_catalog_lists_entries_and_local_availability(self):
+        buf_out, buf_err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(buf_out), contextlib.redirect_stderr(buf_err):
+            rc = cli_main(["catalog", "--json"])
+        self.assertEqual(rc, 0, buf_err.getvalue())
+        payload = json.loads(buf_out.getvalue())
+        entries = {e["name"]: e for e in payload["entries"]}
+        self.assertGreaterEqual(len(entries), 10)
+        self.assertTrue(entries["J0437-4715"]["observation_available"])
+        self.assertTrue(entries["J1022+1001"]["observation_available"])
+        self.assertTrue(entries["J0534+2200"]["catalog_only"])
+        self.assertFalse(entries["J0534+2200"]["observation_available"])
 
     def test_cli_anniversary_observed_prints_only_digits(self):
         with tempfile.TemporaryDirectory() as td:
