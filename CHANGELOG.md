@@ -39,6 +39,15 @@ Consolidates stages 0–3 into a clean, transferable, release-ready repository.
 - Added `python -m lightyear_moment catalog [--json]` to list catalog entries, provenance and local observation availability.
 - Documented that each CLI run uses a fresh in-memory private salt, so generated streams are not reproducible across runs; added two catalog/CLI regression tests (total 76 tests).
 
+### Source acquisition, streaming & distribution (post-1.0 extensions)
+
+- **Source registry & downloader** (`sources/registry.py`, CLI `acquire`): built-in `SOURCE_CATALOG` for both real CSIRO files with expected sizes/SHA-256; local/cache lookup (`LIGHTYEAR_CACHE_DIR` or `.cache/lightyear-moment`), HTTP Range resume, bounded retries, size/SHA-256 verification after download, explicit 401/403/404 manual-download fallback without retry loops, `--offline` local verification, and `--install` that refuses to overwrite protected files.
+- **TOML config & batch runner** (`configfile.py`, CLI `batch`, global `--config`): validated `[defaults]`/`[[jobs]]`, relative paths resolved against the config file, sequential execution, `.cache/.../batch_state.json` `--resume` cache keyed on config SHA-256/report/output (never stores salts/seeds).
+- **Chunked streaming generation** (`streaming.py`, `StreamingSHA256CounterWhiten` in `core/whiten.py`): single-source PSRFITS + `direct_extract` + `sequential`; plans slice without loading payload (`slice_source(read_data=False)`), reads row-aligned chunks and incrementally whitens with the same SHA-256-CTR formula as batch; `--streaming auto|on|off`, threshold/rows options; reports `streaming.enabled`, `full_raw_payload_loaded_in_memory=false`, `salt_persisted=false`.
+- **Packaging & distribution**: wheel/sdist via `python scripts/build_dist.py`, console scripts `lightyear-moment` and `pulsar-entropy`, optional extras `catalogue`/`packaging`/`exe`, `Dockerfile` + `.dockerignore`, PyInstaller one-file spec `packaging/lightyear-moment.spec` with bundled real observations and protected records.
+- Added `examples/lightyear-moment.toml`, `examples/batch.toml`, `tests/test_extensions.py`; regression suite now 89 tests.
+- No cryptographic claims changed: still an experimental physical-entropy RNG with the same honesty boundaries.
+
 ### Preserved (never modified)
 
 - Stage 0: `dice_output.txt`, `report.json`, `validation_report.json`, `dice_control_urandom.txt`.

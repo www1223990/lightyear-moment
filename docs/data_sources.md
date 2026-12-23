@@ -58,3 +58,10 @@
 - 33 个阶段 0–3 历史受保护产物的路径与 SHA-256 记录在 `lightyear_moment/config.py::PROTECTED_ARTIFACTS`，由 `tests/test_protected.py`、`tests/test_repo.py` 与 `scripts/build_repo_manifest.py` 校验。
 - 仓库根 `outputs/`、`reports/` 保存历史受保护文件的公开副本，`pulsar_entropy/` 内保留原路径归档；测试校验两者字节一致。
 - 原始 `.rf` 文件刻意保留在仓库中（合计约 16.6 MB），以确保离线可跑。若未来需要轻量化版本，应从 CSIRO DAP 原始来源获取，而不能用合成数据替代。
+
+## 5. 自动获取、缓存与校验
+
+- `python -m lightyear_moment acquire --list` 列出内置源目录（`SOURCE_CATALOG`），包含文件名、期望字节数、SHA-256 与 CSIRO DAP 查询参数。
+- 下载顺序：先校验项目内既有路径，再查缓存（默认 `.cache/lightyear-moment/`，可用 `--cache-dir` 或 `LIGHTYEAR_CACHE_DIR` 指定）；缓存缺失或校验失败时通过 CSIRO DAP `pulsarObservations` 查询接口解析短时效 presigned URL 下载。下载使用 `.part` 文件 + HTTP Range 续传，有限重试，每次完成后强制校验字节数与 SHA-256；校验失败不会当成成功文件使用。
+- 遇到 HTTP 401/403/404 时不做盲目重试，CLI 返回非零并给出明确回退说明（collection `csiro:77994`、对应 `dataObjectId`/文件名，手动下载后用 `scripts/verify_observations.py` 校验）。
+- `--offline` 仅校验本地/缓存副本；`--install` 仅在哈希通过且目标不是受保护历史文件（除非显式允许）时安装到项目路径，绝不覆盖既有受保护文件。下载器不携带/不猜测任何账号凭据，也不做登录绕过。

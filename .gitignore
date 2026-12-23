@@ -24,6 +24,14 @@ outputs/demo_*
 reports/tmp_*
 reports/demo_*
 .pulsar_tmp/
+.cache/
+
+# Python packaging / PyInstaller artifacts (built on demand, not tracked)
+dist/
+release/
+packaging/build/
+packaging/dist/
+*.spec.bak
 
 # Editor / OS caches
 .idea/

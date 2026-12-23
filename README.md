@@ -104,6 +104,26 @@ python -m lightyear_moment anniversary \
 # 核对两份真实原始观测的大小与 SHA-256（可选：从可信 URL 重新下载并校验）
 python scripts/verify_observations.py
 
+# 数据源目录 / 缓存 / 断点续传下载（下载到本地缓存并校验大小与 SHA-256）
+python -m lightyear_moment acquire --list
+python -m lightyear_moment acquire --target all            # 自动重试 + Range 续传 + 校验
+python -m lightyear_moment acquire --target all --offline  # 仅校验本地/缓存副本
+python -m lightyear_moment acquire --target primary --install  # 校验后安装到项目 data_raw/（不覆盖受保护文件）
+
+# 分块流式生成（只读取需要的 PSRFITS phase-bin 行，不把完整原始载荷载入内存）
+python -m lightyear_moment generate \
+  --sources data_raw/paf_241017_160822_B02.rf \
+  --output-digits 1000 --streaming on \
+  --out outputs/demo_streaming_1000.txt --report reports/demo_streaming_1000.json
+
+# TOML 配置默认值 + 批处理任务（支持 --resume 跳过已完成任务）
+python -m lightyear_moment batch --config examples/batch.toml --resume
+
+# 打包分发
+python scripts/build_dist.py --all   # wheel + sdist + PyInstaller 单文件 exe（输出到 dist/）
+docker build -t lightyear-moment .   # 可选容器镜像
+lightyear-moment --version           # 安装后主入口
+
 # 兼容旧包名/旧命令
 python -m pulsar_entropy --help
 pulsar-entropy --help        # 安装后提供的兼容 console script
@@ -122,6 +142,8 @@ lightyear-moment --help      # 主 console script
 lightyear-moment/
 ├─ README.md / LICENSE / DATA_LICENSE.md / NOTICE / CITATION.cff / PROVENANCE.md / CHANGELOG.md
 ├─ pyproject.toml / requirements.txt / .gitignore / .gitattributes
+├─ Dockerfile / .dockerignore   # 可选容器镜像
+├─ packaging/                   # PyInstaller spec 与入口（单文件 exe 构建）
 ├─ docs/
 │  ├─ architecture.md
 │  ├─ data_sources.md
@@ -132,8 +154,10 @@ lightyear-moment/
 │  ├─ pipeline.py               # 净化→融合→白化→拒绝采样→报告
 │  ├─ anchor.py                 # 时间锚定 / 纪念模式
 │  ├─ final_summary.py          # 阶段三汇总构造
+│  ├─ configfile.py             # TOML 配置加载 / 批处理 / --resume 状态缓存（不保存盐）
+│  ├─ streaming.py              # 分块流式生成（单源 PSRFITS + direct_extract）
 │  ├─ compat_pulsar_entropy.py  # 旧包名兼容注册
-│  ├─ sources/                  # PSRFITS / .fil / SigMF / merge
+│  ├─ sources/                  # PSRFITS / .fil / SigMF / merge / registry（源目录、下载、缓存、校验、续传）
 │  ├─ timeaxis/                 # 时间/长度切片
 │  ├─ core/                     # purify / whiten / map_digits
 │  └─ validators/               # 十进制随机性验证套件与双样本比较
@@ -142,13 +166,23 @@ lightyear-moment/
 │  ├─ data/downloads/           # 第二颗真实脉冲星 J1022+1001 原始观测
 │  ├─ outputs/                  # 历史受保护输出（原路径不变）
 │  └─ reports/                  # 历史受保护报告（原路径不变）
-├─ tests/                       # 76 项 unittest（原 62 项 + 仓库化/兼容/加固/星表测试）
+├─ tests/                       # 89 项 unittest（原 62 项 + 仓库化/兼容/加固/星表/扩展测试）
 ├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf` + 元数据型 provenance sidecar
 ├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
 ├─ reports/                     # 公开报告树（含 release_demo 报告与 repo_manifest.json）
-├─ scripts/                     # build_repo_manifest.py / verify_observations.py
-└─ legacy/stage0/               # 阶段 0 实验脚本与辅助 CSV 的只读归档
+├─ scripts/                     # build_repo_manifest.py / verify_observations.py / build_dist.py
+├─ examples/                    # TOML 配置与批处理示例
+├─ legacy/stage0/               # 阶段 0 实验脚本与辅助 CSV 的只读归档
 ```
+
+---
+
+## 数据源自动获取、流式生成与批处理
+
+- **内置源目录与下载缓存**：`acquire` 读取内置 `SOURCE_CATALOG`（主源 `paf_241017_160822_B02.rf` 与第二真实源 `paf_241013_233305_B01.rf` 的期望字节数、SHA-256、CSIRO DAP 查询信息），下载前先查项目本地路径与缓存（默认 `.cache/lightyear-moment/`，可用 `--cache-dir` 或环境变量 `LIGHTYEAR_CACHE_DIR` 覆盖）。下载支持 HTTP Range 断点续传、有限重试、每次落盘后强制校验大小与 SHA-256；遇到 401/403/404 时不会盲目循环重试，而是给出明确的手动下载与 CSIRO 回退说明。`--offline` 只做本地/缓存校验；`--install` 仅在校验通过且不覆盖既有受保护文件时安装到项目路径。
+- **配置与批处理**：TOML 配置支持 `[defaults]` 与 `[[jobs]]`，示例见 `examples/lightyear-moment.toml`、`examples/batch.toml`；`batch --resume` 通过 `.cache/.../batch_state.json` 校验配置哈希、报告与输出存在后跳过已完成任务。状态缓存和报告中绝不写入盐/种子。
+- **分块流式与内存控制**：`--streaming auto|on|off`（默认 `auto`，单源 PSRFITS + `direct_extract` + `sequential` 且规划数据量达到阈值 64 MiB 时自动启用；`--streaming on` 可强制，不支持的组合会明确报错）。流式路径先做无载荷切片规划，再按 `phase_bins` 行对齐分块读取、逐块净化并增量白化 `SHA256(domain_sep || raw_chunk || salt || counter_be64)`，与批式实现同公式；报告记录 `streaming.enabled`、`full_raw_payload_loaded_in_memory=false`，仍保留 `salt_persisted=false`。
+- **打包分发**：`pip install .` 安装后可运行 `lightyear-moment` / `pulsar-entropy` console scripts；`python scripts/build_dist.py --all` 生成 wheel、sdist 与 PyInstaller 单文件 exe（Windows 示例；exe 内置真实观测与受保护记录，可直接运行 `catalog`/`generate`）。wheel/sdist 只包含代码与元数据，不内置大体积 `.rf`，可用 `acquire` 自动获取。另提供 `Dockerfile`（容器入口 `lightyear-moment`，可挂载 `/cache` 持久化下载缓存）。
 
 ---
 
@@ -249,7 +283,7 @@ python -m unittest discover -s tests -t . -v
 python scripts/build_repo_manifest.py
 ```
 
-测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签、受保护输出防覆盖、.gitattributes、provenance、manifest、星表扩展与 `catalog` 命令测试；当前 **76 项**测试本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库目录旁，不包含 `__pycache__`、`.git` 内部对象或临时文件。
+测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签、受保护输出防覆盖、.gitattributes、provenance、manifest、星表扩展与 `catalog`、源目录/缓存/断点续传下载、TOML 配置/批处理/`--resume`、流式白化与流式生成测试；当前 **89 项**测试本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库目录旁，不包含 `__pycache__`、`.git` 内部对象或临时文件；wheel/sdist/exe 构建产物输出到 gitignored 的 `dist/`。
 
 ---
 

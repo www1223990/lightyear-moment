@@ -42,6 +42,19 @@ dependencies = [
 catalogue = [
   "psrqpy>=1.2",
 ]
+# Build/release helpers (not runtime dependencies).
+packaging = [
+  "build>=1.2",
+  "wheel",
+]
+exe = [
+  "pyinstaller>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/www1223990/lightyear-moment"
+Repository = "https://github.com/www1223990/lightyear-moment"
+Issues = "https://github.com/www1223990/lightyear-moment/issues"
 
 [project.scripts]
 lightyear-moment = "lightyear_moment.cli:main"

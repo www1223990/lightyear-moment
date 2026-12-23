@@ -1,0 +1,25 @@
+# Example batch queue for 光年一瞬 / Lightyear Moment.
+# Run with: lightyear-moment batch --config examples/batch.toml
+# Resume:   lightyear-moment batch --config examples/batch.toml --resume
+# Relative paths are resolved relative to this config file's directory.
+
+[paths]
+cache_dir = "../.cache/lightyear-moment"
+
+[[jobs]]
+name = "single_decimal_100"
+sources = ["../data_raw/paf_241017_160822_B02.rf"]
+output_digits = 100
+out = "../outputs/batch_single_decimal_100.txt"
+report = "../reports/batch_single_decimal_100.json"
+streaming = "auto"
+
+[[jobs]]
+name = "multi_source_sequential_dice_64"
+sources = ["../data_raw/paf_241017_160822_B02.rf", "../pulsar_entropy/data/downloads/paf_241013_233305_B01.rf"]
+output_digits = 64
+format = "dice"
+merge_mode = "sequential"
+out = "../outputs/batch_multi_dice_64.txt"
+report = "../reports/batch_multi_dice_64.json"
+streaming = "off"

@@ -8,7 +8,7 @@ import platform
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 import numpy as np
 
@@ -27,6 +27,13 @@ from .sources.merge import FusionError
 from .validators.decimal_validator import DecimalValidationError, run_decimal_validation
 from .anchor import AnchorError, load_catalog, run_anniversary
 from .final_summary import build_final_summary
+from .sources.registry import (
+    SourceRegistryError, SourceAccessError, SourceChecksumError,
+    default_cache_dir, download_source, get_source_spec, list_sources, verify_source_file,
+)
+from .configfile import (
+    ConfigError, config_cache_dir, load_config, resolve_config_path, run_batch,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -379,8 +386,40 @@ def _print_generate_summary(rep: dict) -> None:
     print("=" * 78)
 
 
+def _apply_generate_config(args) -> tuple[dict, Optional[str]]:
+    cfg: dict = {}
+    cfg_path = getattr(args, "config", None)
+    if cfg_path:
+        cfg = load_config(cfg_path)
+        if args.streaming == "auto" and "streaming" in cfg:
+            args.streaming = cfg["streaming"]
+        if args.streaming_threshold_mb == 64.0 and "streaming_threshold_mb" in cfg:
+            args.streaming_threshold_mb = float(cfg["streaming_threshold_mb"])
+        if args.stream_chunk_rows == 32 and "stream_chunk_rows" in cfg:
+            args.stream_chunk_rows = int(cfg["stream_chunk_rows"])
+        if args.mad_k == 4.0 and "mad_k" in cfg:
+            args.mad_k = float(cfg["mad_k"])
+        if args.merge_mode == "sequential" and "merge_mode" in cfg:
+            args.merge_mode = cfg["merge_mode"]
+        if args.expand_mode == "direct_extract" and "expand_mode" in cfg:
+            args.expand_mode = cfg["expand_mode"]
+        if args.out_format == "decimal" and "format" in cfg:
+            args.out_format = cfg["format"]
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    if args.out is None:
+        od = resolve_config_path(cfg, None, "output_dir")
+        if od:
+            args.out = str(Path(od) / f"stage2_{args.out_format}_{stamp}.txt")
+    if args.report is None:
+        rd = resolve_config_path(cfg, None, "report_dir")
+        if rd:
+            args.report = str(Path(rd) / f"stage2_{args.out_format}_{stamp}.json")
+    return cfg, cfg_path
+
+
 def cmd_generate(args) -> int:
     try:
+        _apply_generate_config(args)
         paths = _resolve_source_paths(args.sources, args.source_dir)
         rep = generate_entropy(
             paths,
@@ -405,12 +444,41 @@ def cmd_generate(args) -> int:
             mad_k=args.mad_k,
             allow_phase_extrapolation=args.allow_phase_extrapolation,
             allow_protected_overwrite=getattr(args, "force", False),
+            streaming=getattr(args, "streaming", "auto"),
+            streaming_threshold_bytes=int(getattr(args, "streaming_threshold_mb", 64.0) * 1024 * 1024),
+            stream_chunk_rows=getattr(args, "stream_chunk_rows", 32),
         )
-    except (GenerateError, SliceError, SourceError, ValueError, FusionError) as exc:
+    except (GenerateError, SliceError, SourceError, ValueError, FusionError, ConfigError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     _print_generate_summary(rep)
     return 0
+
+
+def cmd_batch(args) -> int:
+    cfg_path = getattr(args, "config", None)
+    if not cfg_path:
+        print("ERROR: batch requires --config PATH", file=sys.stderr)
+        return 2
+    try:
+        summary = run_batch(cfg_path, resume=bool(getattr(args, "resume", False)))
+    except (ConfigError, ValueError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    if getattr(args, "json", False):
+        print(json.dumps(summary, indent=2, ensure_ascii=False, default=str))
+    else:
+        print("=" * 78)
+        print(f"BATCH QUEUE  config={summary['batch_config']}")
+        for r in summary["results"]:
+            if r["status"] == "error":
+                print(f"  [ERROR] {r['name']}: {r['error']}")
+            else:
+                print(f"  [{r['status']}] {r['name']} -> {r['out']}  sha256={r['output_sha256']}")
+        print(f"  jobs_total={summary['jobs_total']} ok={summary['jobs_ok']} failed={summary['jobs_failed']}")
+        print(f"  state_cache={summary['state_cache_path']}")
+        print("=" * 78)
+    return 0 if summary["all_ok"] else 1
 
 
 # ---------------------------------------------------------------------------
@@ -508,6 +576,98 @@ def cmd_catalog(args) -> int:
     return 0
 
 
+def cmd_acquire(args) -> int:
+    if getattr(args, "config", None) and args.cache_dir is None:
+        try:
+            cfg = load_config(args.config)
+            if cfg.get("cache_dir"):
+                args.cache_dir = str(config_cache_dir(cfg))
+        except ConfigError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
+    if args.list:
+        rows = []
+        for spec in list_sources():
+            local_path = (PROJECT_ROOT / spec["relpath"]).resolve()
+            ok, detail = verify_source_file(local_path, spec)
+            cache_path = Path(args.cache_dir).expanduser().resolve() if args.cache_dir else default_cache_dir()
+            cache_ok, _ = verify_source_file(cache_path / "downloads" / spec["filename"], spec)
+            rows.append({
+                "id": spec["id"], "filename": spec["filename"], "target": spec["target"],
+                "size_bytes": spec["size_bytes"], "sha256": spec["sha256"],
+                "relpath": spec["relpath"], "local_verified": ok, "cache_verified": cache_ok,
+                "landing_url": spec.get("landing_url"), "search_url": spec.get("search_url"),
+                "attribution": spec.get("attribution"),
+            })
+        if args.json:
+            print(json.dumps({"cache_dir": str(args.cache_dir or default_cache_dir()), "sources": rows},
+                             indent=2, ensure_ascii=False))
+        else:
+            print("=" * 78)
+            print("REGISTERED REAL OBSERVATION SOURCES")
+            for r in rows:
+                print(f"  [{r['id']}] {r['target']}  {r['filename']}  {r['size_bytes']} bytes")
+                print(f"      sha256={r['sha256']}")
+                print(f"      repo path: {r['relpath']}  local_verified={r['local_verified']}  cache_verified={r['cache_verified']}")
+                print(f"      landing: {r['landing_url']}")
+            print("=" * 78)
+        return 0
+
+    targets = ["primary", "extra"] if args.target == "all" else [args.target]
+    results = []
+    failed = False
+    for name in targets:
+        spec = get_source_spec(name)
+        try:
+            if args.offline:
+                local_path = (PROJECT_ROOT / spec["relpath"]).resolve()
+                ok, detail = verify_source_file(local_path, spec)
+                cache_dir = Path(args.cache_dir).expanduser().resolve() if args.cache_dir else default_cache_dir()
+                cache_path = cache_dir / "downloads" / spec["filename"]
+                if not ok:
+                    cok, cdetail = verify_source_file(cache_path, spec)
+                    if cok:
+                        if args.install:
+                            from .sources.registry import _install_verified_file
+                            installed = _install_verified_file(cache_path, local_path)
+                            ok, detail = verify_source_file(installed, spec)
+                        else:
+                            ok, detail = cok, cdetail
+                if not ok:
+                    raise SourceRegistryError(
+                        f"[{name}] no verified local/cache copy for {spec['filename']}; "
+                        f"cache={cache_path}, repo={local_path}. Re-run without --offline or follow manual fallback: "
+                        f"{spec.get('manual_help')}")
+                res = {"target": name, "filename": spec["filename"], "status": "offline_verified",
+                       "path": detail["path"], "verified": True, "detail": detail,
+                       "attribution": spec.get("attribution")}
+            else:
+                res = download_source(
+                    spec, cache_dir=args.cache_dir, url=args.url if len(targets) == 1 else None,
+                    search_url=args.search_url if len(targets) == 1 else None,
+                    install=args.install, retries=args.retries, timeout=args.timeout,
+                    resume=not args.no_resume,
+                )
+            results.append(res)
+        except (SourceRegistryError, SourceChecksumError, SourceAccessError) as exc:
+            failed = True
+            results.append({"target": name, "filename": spec["filename"], "status": "error",
+                            "error": str(exc), "verified": False})
+    if args.json:
+        print(json.dumps({"results": results}, indent=2, ensure_ascii=False))
+    else:
+        for res in results:
+            if res.get("status") == "error":
+                print(f"ERROR [{res['target']}]: {res['error']}", file=sys.stderr)
+            else:
+                print(f"[{res['target']}] {res['status']}: {res['path']}")
+                if res.get("verified"):
+                    print(f"  verified: size/SHA-256 OK ({res['filename']})")
+                if res.get("attribution"):
+                    print(f"  attribution: {res['attribution']}")
+    return 1 if failed else 0
+
+
 def cmd_anniversary(args) -> int:
     try:
         rep = run_anniversary(
@@ -592,6 +752,8 @@ def build_parser() -> argparse.ArgumentParser:
         prog="lightyear-moment",
         description="光年一瞬 / Lightyear Moment — raw pulsar-observation entropy toolkit v1.0.0 "
                     "(also: python -m lightyear_moment; legacy alias: python -m pulsar_entropy)")
+    p.add_argument("--config", default=None, help="optional TOML config file (may also follow generate/batch/acquire)")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
     pi = sub.add_parser("inspect-sources", help="parse metadata and print sliceable time range")
@@ -644,7 +806,20 @@ def build_parser() -> argparse.ArgumentParser:
     pg.add_argument("--report", default=None, help="JSON report path")
     pg.add_argument("--force", action="store_true",
                     help="allow explicitly overwriting a path that matches a protected historical artifact")
+    pg.add_argument("--streaming", choices=["auto", "on", "off"], default="auto",
+                    help="bounded-memory streaming mode for large single-source PSRFITS direct_extract (default auto)")
+    pg.add_argument("--streaming-threshold-mb", type=float, default=64.0,
+                    help="auto streaming threshold in MiB (default 64)")
+    pg.add_argument("--stream-chunk-rows", type=int, default=32,
+                    help="phase-bin rows per streamed chunk (default 32)")
+    pg.add_argument("--config", default=argparse.SUPPRESS, help="optional TOML config file")
     pg.set_defaults(func=cmd_generate)
+
+    pb = sub.add_parser("batch", help="run a TOML [[jobs]] batch queue with optional verified resume cache")
+    pb.add_argument("--config", default=argparse.SUPPRESS, help="TOML batch config file (required)")
+    pb.add_argument("--resume", action="store_true", help="skip jobs whose existing output/report match state+sha256")
+    pb.add_argument("--json", action="store_true", help="emit batch summary JSON")
+    pb.set_defaults(func=cmd_batch)
 
     pv = sub.add_parser("validate-decimal", help="stage-3 decimal randomness validation vs independent os.urandom control")
     pv.add_argument("--pulsar-digits", default=str(OUTPUTS_DIR / "stage2_decimal_100000.txt"))
@@ -666,6 +841,21 @@ def build_parser() -> argparse.ArgumentParser:
     pc.add_argument("--catalog", default=None, help="optional local pulsar catalog JSON/CSV instead of builtin/ATNF")
     pc.add_argument("--json", action="store_true", help="emit catalog as JSON")
     pc.set_defaults(func=cmd_catalog)
+
+    pq = sub.add_parser("acquire", help="list, download, cache and verify registered real observation files")
+    pq.add_argument("--target", choices=["primary", "extra", "all"], default="all")
+    pq.add_argument("--list", action="store_true", help="list the built-in source registry and verification status")
+    pq.add_argument("--cache-dir", default=None, help="download cache directory (default: .cache/lightyear-moment)")
+    pq.add_argument("--install", action="store_true", help="copy verified download into the repository path if missing")
+    pq.add_argument("--offline", action="store_true", help="verify local/cache copies only; never use the network")
+    pq.add_argument("--url", default=None, help="explicit direct URL for a single target (overrides CSIRO lookup)")
+    pq.add_argument("--search-url", default=None, help="explicit CSIRO DAP search URL for a single target")
+    pq.add_argument("--retries", type=int, default=3, help="total download/checksum attempts per target (default 3)")
+    pq.add_argument("--timeout", type=float, default=120.0, help="network timeout seconds")
+    pq.add_argument("--no-resume", action="store_true", help="disable HTTP Range resume for partial .part files")
+    pq.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    pq.add_argument("--config", default=argparse.SUPPRESS, help="optional TOML config file (cache_dir)")
+    pq.set_defaults(func=cmd_acquire, search_url=None)
 
     pa = sub.add_parser("anniversary", help="stage-3 time-anchored / anniversary mode (observed_window or explicit phase_extrapolated)")
     pa.add_argument("--anchor-time", required=True, help="ISO8601 UTC (e.g. 2024-10-17T16:08:40Z) or 'MJD <value>' / numeric MJD")

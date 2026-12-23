@@ -37,6 +37,7 @@ from .core.whiten import csprng_expand_whiten, sha256_counter_whiten_v2
 from .sources import open_source
 from .sources.base import SourceError, mjd_to_iso, sha256_file
 from .sources.merge import FusionError, SourceEntropy, merge_entropy
+from .streaming import StreamingError, generate_entropy_streaming, streaming_eligibility
 from .timeaxis.slicer import SliceError, SliceSpec, slice_source
 
 try:  # scipy is available in the target environment; keep a clear fallback.
@@ -332,6 +333,9 @@ def generate_entropy(
     mad_k: float = 4.0,
     allow_phase_extrapolation: bool = False,
     allow_protected_overwrite: bool = False,
+    streaming: str = "auto",
+    streaming_threshold_bytes: int = 64 * 1024 * 1024,
+    stream_chunk_rows: int = 32,
 ) -> dict:
     """Run the full stage-2 pipeline and write output + JSON report.
 
@@ -348,6 +352,12 @@ def generate_entropy(
         raise GenerateError("expand_mode must be direct_extract|csprng_expand")
     if out_format not in ("decimal", "dice", "range"):
         raise GenerateError("format must be decimal|dice|range")
+    if streaming not in ("auto", "on", "off"):
+        raise GenerateError("streaming must be auto|on|off")
+    if int(stream_chunk_rows) <= 0:
+        raise GenerateError("--stream-chunk-rows must be positive")
+    if int(streaming_threshold_bytes) < 0:
+        raise GenerateError("--streaming-threshold-bytes must be >= 0")
     if take_from_index < 1:
         raise GenerateError("--take-from-index is 1-based and must be >= 1")
     if take_count is not None and output_digits is not None:
@@ -408,6 +418,37 @@ def generate_entropy(
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
 
     prepared = _prepare_sources(paths)
+    stream_reason = ""
+    stream_eligible = False
+    if len(prepared) == 1:
+        stream_eligible, stream_reason = streaming_eligibility(
+            prepared[0], expand_mode=expand_mode, merge_mode=merge_mode,
+            n_sources=len(prepared), mode=streaming, threshold_bytes=int(streaming_threshold_bytes))
+    else:
+        stream_eligible = False
+        stream_reason = f"streaming supports a single source, got {len(prepared)}"
+    if streaming == "on" and not stream_eligible:
+        raise GenerateError(f"--streaming on is not supported for this request: {stream_reason}")
+    if stream_eligible:
+        # Bounded-memory path for large single-source PSRFITS direct_extract.
+        try:
+            return generate_entropy_streaming(
+                prepared, out_path=out_path, report_path=report_path,
+                out_format=out_format, low=low, high=high, layout=layout,
+                preserve_leading_zeros=preserve_leading_zeros,
+                take_from_index=take_from_index, output_count=output_count,
+                total_symbols_needed=total_symbols_needed, budget=budget,
+                per_source_budget=per_source_budget, merge_block_size=merge_block_size,
+                start_time=start_time, end_time=end_time, data_length=data_length,
+                data_length_unit=data_length_unit, duration_seconds=duration_seconds,
+                output_digits=output_digits, mad_k=mad_k,
+                allow_phase_extrapolation=allow_phase_extrapolation,
+                stream_mode=streaming, stream_reason=stream_reason,
+                streaming_threshold_bytes=int(streaming_threshold_bytes),
+                stream_chunk_rows=int(stream_chunk_rows),
+                before_protected=before_protected)
+        except StreamingError as exc:
+            raise GenerateError(f"streaming generation failed: {exc}") from exc
     sliced_records: list[dict] = []
     source_entropies: list[SourceEntropy] = []
     purification_reports: list[dict] = []
@@ -803,6 +844,14 @@ def generate_entropy(
             "checked_before": before_protected,
             "checked_after": after_protected,
             "all_unchanged": all_unchanged,
+        },
+        "streaming": {
+            "enabled": False,
+            "mode": streaming,
+            "eligible": bool(stream_eligible),
+            "reason": stream_reason,
+            "full_raw_payload_loaded_in_memory": True,
+            "note": "in-memory stage-2 path; use --streaming auto/on for large single-source PSRFITS direct_extract",
         },
     }
     with open(report_path, "w", encoding="utf-8") as f:

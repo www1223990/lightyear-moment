@@ -22,6 +22,9 @@ flowchart TD
 | 路径 | 职责 |
 |---|---|
 | `lightyear_moment/config.py` | 仓库路径、版本、受保护历史产物 SHA-256 注册表、v1 域分离标签 |
+| `lightyear_moment/configfile.py` | TOML 配置校验、批处理顺序执行、`--resume` 状态缓存（不保存盐/种子） |
+| `lightyear_moment/streaming.py` | 单源 PSRFITS + `direct_extract` 分块流式规划/读取/净化/白化，报告记录 `streaming.enabled` |
+| `lightyear_moment/sources/registry.py` | 内置源目录、CSIRO DAP 查询、缓存、Range 续传、有限重试、大小/SHA-256 校验、403 回退与安全安装 |
 | `lightyear_moment/sources/base.py` | 数据源抽象、MJD/UTC 工具、SHA-256 文件与时间格式 |
 | `lightyear_moment/sources/psrfits.py` | PSRFITS（`.rf` / `.fits`）SUBINT 解析、头部与覆盖块元数据 |
 | `lightyear_moment/sources/fil.py`, `sigmf.py` | SIGPROC `.fil` 与 SigMF 解析适配器（**仅合成测试夹具验证**） |
@@ -34,7 +37,9 @@ flowchart TD
 | `lightyear_moment/validators/decimal_validator.py` | 十进制频数/2-gram/分段/Gap/自相关/Ljung-Box/游程与双样本比较 |
 | `lightyear_moment/anchor.py` | LST、地平坐标、离线/在线星表、纪念模式诚实边界 |
 | `lightyear_moment/final_summary.py` | 阶段三汇总构造器（历史兼容） |
-| `lightyear_moment/cli.py` | `inspect-sources`, `slice-test`, `generate`, `validate-decimal`, `catalog`, `anniversary`, `final-summary` |
+| `lightyear_moment/cli.py` | `inspect-sources`, `slice-test`, `slice`, `generate`, `validate-decimal`, `catalog`, `anniversary`, `final-summary`, `acquire`, `batch`；全局 `--version`/`--config` |
+| `scripts/build_dist.py` | 构建 wheel/sdist（`--all` 另构建 PyInstaller 单文件可执行程序） |
+| `Dockerfile`, `packaging/lightyear-moment.spec` | 可选容器镜像与单文件 exe 打包定义 |
 | `lightyear_moment/compat_pulsar_entropy.py` | 旧包名 `pulsar_entropy` 内存别名注册 |
 | `pulsar_entropy/` | 兼容包入口 + 历史受保护 data/outputs/reports 原路径归档 |
 | `scripts/build_repo_manifest.py` | 校验 33 个受保护文件并生成 `reports/repo_manifest.json` |
@@ -54,7 +59,11 @@ flowchart TD
 4. `--take-from-index` 是白化流中已接受符号的 1-based 位置；`--take-count` 是随后连续符号数量。
 5. `csprng_expand` 用真实物理熵经 HKDF-Extract 得 PRK，再由 HMAC-SHA256 计数器扩展；报告强制标注非一字节对一字节。
 
-## 5. 域分离与兼容性
+## 5. 流式生成路径
+
+`generate --streaming auto|on|off`（默认 `auto`）仅在单源 PSRFITS、`direct_extract`、`sequential` 且估算需要读取的原始数据量 ≥ 阈值（默认 64 MiB）时自动启用；`on` 可强制，不支持的组合明确报错，`off` 始终走批式路径。流式路径先通过 `slice_source(..., read_data=False)` 不加载载荷完成覆盖/块规划，再按 `phase_bins` 行对齐逐块读取 SUBINT 数据、净化、送入 `StreamingSHA256CounterWhiten`；其输出与批式 `sha256_counter_whiten_v2` 同公式并可逐字节对照。报告 `streaming` 段记录 `enabled`、`chunk_rows`、`blocks_used` 与 `full_raw_payload_loaded_in_memory=false`。该优化只改变读取/内存方式，不改变数据来源、白化公式或诚实标注。
+
+## 6. 域分离与兼容性
 
 - v1.0.0 新生成默认标签：
   - `lightyear-moment:v1:whiten:sha256-ctr`

@@ -1,0 +1,26 @@
+# Example TOML configuration for 光年一瞬 / Lightyear Moment.
+# Pass with: lightyear-moment --config examples/lightyear-moment.toml generate ...
+# or:        lightyear-moment generate --config examples/lightyear-moment.toml ...
+# Relative paths are resolved relative to this config file's directory.
+
+[paths]
+cache_dir = "../.cache/lightyear-moment"
+# output_dir = "../outputs"
+# report_dir = "../reports"
+
+[generate]
+mad_k = 4.0
+streaming = "auto"               # auto | on | off (PSRFITS single-source direct_extract only)
+streaming_threshold_mb = 64.0    # auto switches to chunked streaming above this size
+stream_chunk_rows = 32           # phase-bin rows per streamed chunk
+merge_mode = "sequential"
+expand_mode = "direct_extract"
+format = "decimal"
+
+[[jobs]]
+name = "demo_100_digits"
+sources = ["../data_raw/paf_241017_160822_B02.rf"]
+output_digits = 100
+out = "../outputs/batch_demo_100_digits.txt"
+report = "../reports/batch_demo_100_digits.json"
+streaming = "auto"

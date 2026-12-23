@@ -184,6 +184,123 @@ def sha256_counter_whiten_v2(raw_bytes: bytes, n_output_bytes: int,
     return bytes(out[:n_output_bytes]), info
 
 
+class StreamingSHA256CounterWhiten:
+    """Incremental equivalent of :func:`sha256_counter_whiten_v2`.
+
+    Raw bytes can be fed in arbitrary chunk sizes; the class buffers only up to
+    one ``chunk_bytes`` block plus the requested (small) whitened output.  This
+    lets large observations be purified/whitened chunk-by-chunk without loading
+    the full raw payload or full purified byte stream into memory.
+    """
+
+    def __init__(self, n_output_bytes: int, salt: Optional[bytes] = None,
+                 domain_sep: bytes = b"lightyear-moment:v1:whiten:sha256-ctr",
+                 chunk_bytes: int = DEFAULT_CHUNK_BYTES,
+                 digest_bytes: int = DEFAULT_DIGEST_BYTES):
+        if n_output_bytes <= 0:
+            raise ValueError("n_output_bytes must be positive")
+        if digest_bytes != 32:
+            raise ValueError("SHA-256 digest size is 32 bytes")
+        if chunk_bytes <= 0:
+            raise ValueError("chunk_bytes must be positive")
+        if not isinstance(domain_sep, (bytes, bytearray)) or len(domain_sep) == 0:
+            raise ValueError("domain_sep must be non-empty bytes")
+        if salt is None:
+            salt = os.urandom(DEFAULT_SALT_BYTES)
+            salt_source = "os.urandom(32) generated in memory"
+            salt_generated = True
+        else:
+            salt_source = "caller-provided reproducible salt (value not logged)"
+            salt_generated = False
+        if not isinstance(salt, (bytes, bytearray)) or len(salt) < 16:
+            raise ValueError("salt must be bytes of length >= 16")
+
+        self.n_output_bytes = int(n_output_bytes)
+        self.domain_sep = bytes(domain_sep)
+        self.salt = bytes(salt)
+        self.salt_source = salt_source
+        self.salt_generated = salt_generated
+        self.chunk_bytes = int(chunk_bytes)
+        self.digest_bytes = int(digest_bytes)
+        self.n_blocks = (self.n_output_bytes + self.digest_bytes - 1) // self.digest_bytes
+        self.needed_raw = self.n_blocks * self.chunk_bytes
+        self._buffer = bytearray()
+        self._blocks_done = 0
+        self._raw_fed = 0
+        self._out = bytearray()
+
+    @property
+    def finished(self) -> bool:
+        return self._blocks_done >= self.n_blocks
+
+    @property
+    def bytes_still_needed(self) -> int:
+        if self.finished:
+            return 0
+        return self.needed_raw - self._raw_fed - len(self._buffer)
+
+    def update(self, raw_chunk: bytes | bytearray | memoryview) -> None:
+        if self.finished or not raw_chunk:
+            return
+        view = bytes(raw_chunk)
+        # Only keep bytes that can still contribute to required hash blocks.
+        allowed = self.needed_raw - self._raw_fed
+        if len(view) > allowed:
+            view = view[:allowed]
+        self._raw_fed += len(view)
+        self._buffer.extend(view)
+        while len(self._buffer) >= self.chunk_bytes and self._blocks_done < self.n_blocks:
+            block = bytes(self._buffer[:self.chunk_bytes])
+            del self._buffer[:self.chunk_bytes]
+            h = hashlib.sha256()
+            h.update(self.domain_sep)
+            h.update(block)
+            h.update(self.salt)
+            h.update(struct.pack(">Q", self._blocks_done))
+            self._out.extend(h.digest())
+            self._blocks_done += 1
+        if self.finished:
+            self._buffer.clear()
+
+    def finish(self) -> tuple[bytes, dict]:
+        if self._blocks_done < self.n_blocks:
+            raise ValueError(
+                f"insufficient purified raw bytes: need {self.needed_raw} for {self.n_blocks} hash blocks, "
+                f"got {self._raw_fed} (remaining {self.bytes_still_needed})")
+        out = bytes(self._out[:self.n_output_bytes])
+        info = {
+            "algorithm": "SHA-256 counter mode: SHA256(domain_sep || raw_chunk || salt || counter_be64)",
+            "domain_sep_ascii": self.domain_sep.decode("utf-8", errors="replace"),
+            "digest_bytes": self.digest_bytes,
+            "chunk_bytes": self.chunk_bytes,
+            "hash_blocks": self.n_blocks,
+            "raw_bytes_consumed": self.needed_raw,
+            "output_bytes": self.n_output_bytes,
+            "salt_length_bytes": len(self.salt),
+            "salt_source": self.salt_source,
+            "salt_generated_in_memory": self.salt_generated,
+            "salt_persisted": False,
+            "raw_chunk_reuse": False,
+            "streaming": True,
+        }
+        return out, info
+
+
+def sha256_counter_whiten_v2_stream(chunks, n_output_bytes: int,
+                                    salt: Optional[bytes] = None,
+                                    domain_sep: bytes = b"lightyear-moment:v1:whiten:sha256-ctr",
+                                    chunk_bytes: int = DEFAULT_CHUNK_BYTES,
+                                    digest_bytes: int = DEFAULT_DIGEST_BYTES) -> tuple[bytes, dict]:
+    """Feed an iterable of raw byte chunks to :class:`StreamingSHA256CounterWhiten`."""
+    w = StreamingSHA256CounterWhiten(n_output_bytes, salt=salt, domain_sep=domain_sep,
+                                     chunk_bytes=chunk_bytes, digest_bytes=digest_bytes)
+    for c in chunks:
+        w.update(c)
+        if w.finished:
+            break
+    return w.finish()
+
+
 def csprng_expand_whiten(physical_raw_bytes: bytes, n_output_bytes: int,
                          salt: Optional[bytes] = None,
                          domain_sep: bytes = b"lightyear-moment:v1:csprng-expand:hkdf-sha256") -> tuple[bytes, dict]:

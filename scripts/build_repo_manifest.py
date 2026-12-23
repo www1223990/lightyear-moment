@@ -35,7 +35,10 @@ from lightyear_moment.config import (  # noqa: E402
     WHITEN_DOMAIN_LABEL,
 )
 
-SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+SKIP_DIRS = {
+    ".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache",
+    ".cache", ".venv", "venv", "dist", "build", "lightyear_moment.egg-info",
+}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
 TEXT_SUFFIXES = {".py", ".md", ".json", ".csv", ".toml", ".txt", ".cff", ".yml", ".yaml", ".cfg", ".ini"}
 SCAN_PATTERNS = {

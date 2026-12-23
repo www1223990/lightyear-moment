@@ -173,11 +173,17 @@ def _first_block_at_or_after(adapter: SourceAdapter, t_mjd: float) -> int:
     return len(blocks)
 
 
-def slice_source(adapter: SourceAdapter, spec: Optional[SliceSpec] = None) -> SliceResult:
+def slice_source(adapter: SourceAdapter, spec: Optional[SliceSpec] = None, *,
+                 read_data: bool = True) -> SliceResult:
     """Slice raw samples from ``adapter`` according to ``spec``.
 
     Returns a SliceResult whose ``chunk`` carries the flat raw sample array and
     whose ``summary`` records actual (not requested) UTC/MJD coverage.
+
+    With ``read_data=False`` the selection/coverage planning is identical but
+    the payload array is not loaded; callers can stream the selected
+    ``summary["block_slices"]`` directly and avoid holding the full file in
+    memory.  The summary still reports the planned raw sample/byte counts.
     """
     if spec is None:
         spec = SliceSpec()
@@ -385,9 +391,18 @@ def slice_source(adapter: SourceAdapter, spec: Optional[SliceSpec] = None) -> Sl
                 actual_end_mjd = 0.0
 
     # ---------------- read data ----------------
-    parts = [adapter.read_block(sl["block_index"], sl["start_sample_in_block"], sl["stop_sample_in_block"])
-             for sl in block_slices]
-    data = np.concatenate(parts) if len(parts) > 1 else parts[0].copy()
+    planned_samples = int(sum(int(sl["n_samples_taken"]) for sl in block_slices))
+    if read_data:
+        parts = [adapter.read_block(sl["block_index"], sl["start_sample_in_block"], sl["stop_sample_in_block"])
+                 for sl in block_slices]
+        data = np.concatenate(parts) if len(parts) > 1 else parts[0].copy()
+    else:
+        # Lightweight placeholder array with the correct, endian-normalised dtype.
+        try:
+            dt = np.dtype(md.sample_dtype).newbyteorder("=")
+        except Exception:
+            dt = np.dtype("<i2")
+        data = np.empty(0, dtype=dt)
 
     if has_time:
         start_utc = mjd_to_iso(actual_start_mjd)
@@ -423,6 +438,13 @@ def slice_source(adapter: SourceAdapter, spec: Optional[SliceSpec] = None) -> Sl
         selection=selection, time_end_approximate=time_end_approximate,
         extrapolation_note=extrap_note, extra=extra_info,
     )
+    if not read_data:
+        # Keep summary counts truthful even though chunk.data is not loaded.
+        summary["n_raw_samples"] = planned_samples
+        summary["n_raw_bytes"] = planned_samples * int(adapter.bytes_per_sample)
+        summary["payload_loaded"] = False
+    else:
+        summary["payload_loaded"] = True
     # mode-specific extra fields
     if spec.output_digits is not None:
         summary["requested_digits"] = spec.output_digits
