@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use 光年一瞬 / Lightyear Moment, please cite this project and the Parkes/CSIRO observation provenance."
+title: "光年一瞬 / Lightyear Moment"
+type: software
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+authors:
+  - family-names: "Contributors"
+    given-names: "Lightyear Moment"
+abstract: >-
+  An experimental physical-entropy random number toolkit built from first-hand
+  raw Parkes PSRFITS pulsar observations (not timing residuals), with
+  purification, SHA-256/HKDF whitening, unbiased rejection sampling, decimal
+  randomness validation and a truthful time-anchored Anniversary Mode.
+keywords:
+  - pulsar
+  - PSRFITS
+  - physical entropy
+  - randomness
+  - anniversary mode
+  - lightyear-moment

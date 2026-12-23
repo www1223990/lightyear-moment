@@ -1,0 +1,597 @@
+{
+  "stage": "stage3_anniversary",
+  "package": "pulsar_entropy",
+  "package_version": "0.3.0-stage3",
+  "generated_at_utc": "2026-12-23T14:48:22Z",
+  "python": "3.12.11",
+  "anchor_mode": "phase_extrapolated",
+  "anchor_mode_meaning": "anchor time lies outside real coverage; explicit opt-in phase extrapolation flag set; digits come from a real historical observation block, NOT a real-time waveform at the anchor instant",
+  "anchor_input": {
+    "requested_anchor_time": "2026-12-23T12:00:00Z",
+    "anchor_time_utc": "2026-12-23T12:00:00.000Z",
+    "anchor_time_mjd": 61397.5,
+    "anchor_lat_deg": 23.1291,
+    "anchor_lon_deg_east": 113.2644,
+    "lon_convention": "east-positive longitude in degrees"
+  },
+  "catalog": {
+    "mode": "offline_builtin_known_real_pulsars",
+    "path": null,
+    "psrqpy_available": false,
+    "fallback_reason": "psrqpy is not installed in this environment; using offline curated catalogue of known real pulsars",
+    "source_urls": [
+      "https://www.atnf.csiro.au/research/pulsar/psrcat/",
+      "https://heasarc.gsfc.nasa.gov/W3Browse/all/atnfpulsar.html"
+    ],
+    "provenance_note": "No fabricated catalogue entries: offline table contains only two known real pulsars with published J2000 coordinates (J0437-4715, J1022+1001) and their real stage-1 PSRFITS observation files. psrqpy is not installed in this environment.",
+    "entry_names": [
+      "J0437-4715",
+      "J1022+1001"
+    ],
+    "entries": [
+      {
+        "name": "J0437-4715",
+        "ra_j2000": "04:37:15.883",
+        "dec_j2000": "-47:15:09.03",
+        "ra_deg": 69.31617916666667,
+        "dec_deg": -47.25250833333333,
+        "spin_period_ms": 5.7574518,
+        "coordinate_source": "ATNF Pulsar Catalogue / Verbiest et al. 2008 (MNRAS 427, 664) J2000 RA 04:37:15.883, Dec -47:15:09.03; also arXiv:0808.1594",
+        "coordinate_source_urls": [
+          "https://www.atnf.csiro.au/research/pulsar/psrcat/",
+          "https://academic.oup.com/mnras/article/427/1/664/1033469",
+          "https://arxiv.org/abs/0808.1594"
+        ],
+        "source_paths": [
+          "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf"
+        ]
+      },
+      {
+        "name": "J1022+1001",
+        "ra_j2000": "10:22:57.9957",
+        "dec_j2000": "+10:01:52.765",
+        "ra_deg": 155.74164875,
+        "dec_deg": 10.031323611111112,
+        "spin_period_ms": 16.452982,
+        "coordinate_source": "Deller et al. 2016 (arXiv:1604.02367v3, Table 2) J2000 RA 10:22:57.9957(1), Dec +10:01:52.765(1); catalogue URL ATNF Pulsar Catalogue",
+        "coordinate_source_urls": [
+          "https://arxiv.org/html/1604.02367v3",
+          "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+        ],
+        "source_paths": [
+          "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/data/downloads/paf_241013_233305_B01.rf"
+        ]
+      }
+    ]
+  },
+  "sky_calculation": {
+    "method": "GMST via IAU 1982 polynomial from UTC/MJD + east longitude -> LST; equatorial-to-horizontal using J2000 RA/Dec; no precession/nutation/refraction applied; adequate for selecting the highest pulsar but not for precision pointing.",
+    "gmst_deg": 272.0441466551274,
+    "lst_deg": 25.30854665512743,
+    "lst_hours": 1.687236443675162,
+    "observer_lat_deg": 23.1291,
+    "observer_lon_deg_east": 113.2644,
+    "ranking_rule": "highest altitude_deg (equivalently smallest zenith_deg); ties broken by name"
+  },
+  "candidates_ranked": [
+    {
+      "name": "J0437-4715",
+      "ra_j2000": "04:37:15.883",
+      "dec_j2000": "-47:15:09.03",
+      "ra_deg": 69.31617916666667,
+      "dec_deg": -47.25250833333333,
+      "spin_period_ms": 5.7574518,
+      "coordinate_source": "ATNF Pulsar Catalogue / Verbiest et al. 2008 (MNRAS 427, 664) J2000 RA 04:37:15.883, Dec -47:15:09.03; also arXiv:0808.1594",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/",
+        "https://academic.oup.com/mnras/article/427/1/664/1033469",
+        "https://arxiv.org/abs/0808.1594"
+      ],
+      "source_paths": [
+        "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf"
+      ],
+      "hour_angle_deg": -44.00763251153924,
+      "altitude_deg": 9.236215617352222,
+      "zenith_deg": 80.76378438264777,
+      "azimuth_deg_east_of_north": 151.46003541889945,
+      "above_horizon": true
+    },
+    {
+      "name": "J1022+1001",
+      "ra_j2000": "10:22:57.9957",
+      "dec_j2000": "+10:01:52.765",
+      "ra_deg": 155.74164875,
+      "dec_deg": 10.031323611111112,
+      "spin_period_ms": 16.452982,
+      "coordinate_source": "Deller et al. 2016 (arXiv:1604.02367v3, Table 2) J2000 RA 10:22:57.9957(1), Dec +10:01:52.765(1); catalogue URL ATNF Pulsar Catalogue",
+      "coordinate_source_urls": [
+        "https://arxiv.org/html/1604.02367v3",
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [
+        "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/data/downloads/paf_241013_233305_B01.rf"
+      ],
+      "hour_angle_deg": -130.43310209487257,
+      "altitude_deg": -31.2578825814312,
+      "zenith_deg": 121.2578825814312,
+      "azimuth_deg_east_of_north": 61.25920466969155,
+      "above_horizon": false
+    }
+  ],
+  "selected_pulsar": {
+    "name": "J0437-4715",
+    "ra_j2000": "04:37:15.883",
+    "dec_j2000": "-47:15:09.03",
+    "ra_deg": 69.31617916666667,
+    "dec_deg": -47.25250833333333,
+    "altitude_deg": 9.236215617352222,
+    "zenith_deg": 80.76378438264777,
+    "hour_angle_deg": -44.00763251153924,
+    "azimuth_deg_east_of_north": 151.46003541889945,
+    "above_horizon": true,
+    "spin_period_ms": 5.7574518,
+    "coordinate_source": "ATNF Pulsar Catalogue / Verbiest et al. 2008 (MNRAS 427, 664) J2000 RA 04:37:15.883, Dec -47:15:09.03; also arXiv:0808.1594",
+    "coordinate_source_urls": [
+      "https://www.atnf.csiro.au/research/pulsar/psrcat/",
+      "https://academic.oup.com/mnras/article/427/1/664/1033469",
+      "https://arxiv.org/abs/0808.1594"
+    ],
+    "selection_rule": "highest altitude at anchor time (closest to zenith)",
+    "highest_altitude_selected": true
+  },
+  "source_file": {
+    "path": "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf",
+    "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+    "source_id": "psrfits:J0437-4715:2024-10-17T16:08:22",
+    "target": "J0437-4715",
+    "telescope": "Parkes",
+    "format": "PSRFITS (FITS binary table, SUBINT extension)",
+    "adapter": "psrfits",
+    "start_utc": "2024-10-17T16:08:22.010Z",
+    "end_utc": "2024-10-17T16:09:42.145Z",
+    "start_mjd": 60600.67247696947,
+    "end_mjd": 60600.67340446751,
+    "duration_seconds": 80.13583067804575,
+    "n_blocks": 4,
+    "block_windows": [
+      {
+        "index": 0,
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:08:29.989Z",
+        "start_mjd": 60600.67247696947,
+        "end_mjd": 60600.67256932486,
+        "nominal_duration_seconds": 7.979504999999997
+      },
+      {
+        "index": 1,
+        "start_utc": "2024-10-17T16:08:29.998Z",
+        "end_utc": "2024-10-17T16:08:59.998Z",
+        "start_mjd": 60600.67256942793,
+        "end_mjd": 60600.67291665015,
+        "nominal_duration_seconds": 30.00000000000005
+      },
+      {
+        "index": 2,
+        "start_utc": "2024-10-17T16:08:59.999Z",
+        "end_utc": "2024-10-17T16:09:29.999Z",
+        "start_mjd": 60600.6729166572,
+        "end_mjd": 60600.67326387941,
+        "nominal_duration_seconds": 30.000000000000046
+      },
+      {
+        "index": 3,
+        "start_utc": "2024-10-17T16:09:29.994Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.67326382926,
+        "end_mjd": 60600.67340446751,
+        "nominal_duration_seconds": 12.151144999999994
+      }
+    ],
+    "available_real_coverage_windows": [
+      {
+        "path": "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf",
+        "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "target": "J0437-4715",
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.67247696947,
+        "end_mjd": 60600.67340446751
+      }
+    ]
+  },
+  "source_file_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+  "availability_check": {
+    "anchor_inside_real_coverage": false,
+    "available_real_coverage_windows": [
+      {
+        "path": "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf",
+        "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "target": "J0437-4715",
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.67247696947,
+        "end_mjd": 60600.67340446751
+      }
+    ]
+  },
+  "requested_window": {
+    "anchor_time_utc": "2026-12-23T12:00:00.000Z",
+    "anchor_time_mjd": 61397.5,
+    "requested_data_slice_block_index": 0,
+    "requested_data_slice_start_utc": "2024-10-17T16:08:22.010Z",
+    "requested_data_slice_duration_seconds": 7.979505602270365,
+    "slice_policy": "anchor time is outside real coverage; explicit allow_phase_extrapolation=true was set, so a real historical observation block (earliest block of the selected pulsar) is used; result is forcibly marked phase_extrapolated and is NOT a waveform recorded at the anchor instant."
+  },
+  "actual_sliced_window": {
+    "start_utc": "2024-10-17T16:08:22.010Z",
+    "end_utc": "2024-10-17T16:08:29.989Z",
+    "start_mjd": 60600.6724769695,
+    "end_mjd": 60600.6725693249,
+    "duration_seconds": 7.979506,
+    "block_indices": [
+      0
+    ],
+    "time_selection": "duration: whole blocks overlapping the requested time window (subint/block granularity)",
+    "time_end_approximate": false,
+    "phase_extrapolated_from_slicer": false,
+    "anchor_time_inside_actual_sliced_window": false
+  },
+  "time_end_approximate": false,
+  "phase_extrapolated": true,
+  "observed_waveform_at_anchor": false,
+  "phase_extrapolation": {
+    "anchor_time_utc": "2026-12-23T12:00:00.000Z",
+    "anchor_time_mjd": 61397.5,
+    "real_data_window_start_utc": "2024-10-17T16:08:22.010Z",
+    "real_data_window_end_utc": "2024-10-17T16:08:29.989Z",
+    "real_file_coverage_start_utc": "2024-10-17T16:08:22.010Z",
+    "real_file_coverage_end_utc": "2024-10-17T16:09:42.145Z",
+    "offset_anchor_minus_data_start_seconds": 68845897.98983778,
+    "offset_anchor_minus_data_start_days": 796.8275230305298,
+    "pulsar_spin_period_ms": 5.7574518,
+    "pulsar_spin_period_source": "ATNF Pulsar Catalogue approximate spin period (offline curated value); no local .par timing ephemeris file is present in this project",
+    "par_file_present_locally": false,
+    "approx_abs_spin_cycles_offset": 11957702883.389797,
+    "phase_extrapolation_formula_note": "Illustrative phase-cycle offset only: |Delta_phase_cycles| ~= |t_anchor - t_data_start| / P_spin. No phase-resolved waveform or pulse profile was reconstructed or fabricated; the real historical observation block listed above is the actual entropy source.",
+    "strict_disclaimer_cn": "非该时刻实时原始观测信号：锚点时刻位于真实观测覆盖窗口之外，输出数字来自该脉冲星真实历史观测数据的净化/白化/拒绝采样流；锚点仅通过脉冲周期做说明性相位外推，绝不冒充该时刻实时录制的波形。",
+    "strict_disclaimer_en": "NOT a real-time raw observation signal at the anchor instant. The anchor time is outside the real coverage; digits come from a real historical observation block of this pulsar, and the anchor timestamp is related only by an illustrative spin-phase cycle extrapolation.",
+    "observed_waveform_at_anchor": false
+  },
+  "honesty_note": "非该时刻实时原始观测信号：锚点时刻位于真实观测覆盖窗口之外，输出数字来自该脉冲星真实历史观测数据的净化/白化/拒绝采样流；锚点仅通过脉冲周期做说明性相位外推，绝不冒充该时刻实时录制的波形。",
+  "index_request": {
+    "start_index": 520,
+    "take_count": 8,
+    "index_base": "1-based over accepted decimal output digits of the whitened stream (start_index=520 means the 520th accepted digit)",
+    "digit_mode": "decimal",
+    "take_from_index": 520,
+    "preserve_leading_zeros": true
+  },
+  "generation": {
+    "output_path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/anniversary_phase_extrapolated.txt",
+    "output_format": "decimal",
+    "output_count": 8,
+    "digits": "10823021",
+    "output_sha256": "619275a47c132ff1768d4881f58739ee6b1455969674194c044346bc619556ef",
+    "expand_mode": "direct_extract",
+    "white_source_validation": {
+      "take_from_index": 520,
+      "take_count": 8,
+      "take_index_base": "1-based over accepted output symbols of the whitened stream",
+      "total_accepted_symbols_needed_from_start": 527,
+      "bytes_consumed": 536,
+      "bytes_accepted": 527,
+      "bytes_discarded": 9,
+      "draws_rejected": 9,
+      "leading_zero_rejections": 0,
+      "empirical_discard_rate": 0.016791044776119403
+    },
+    "rejection_bytes_consumed": 536,
+    "rejection_bytes_discarded": 9,
+    "whitening": {
+      "method": "SHA-256 counter mode: SHA256(domain_sep || raw_chunk || salt || counter_be64)",
+      "domain_sep_ascii": "pulsar-entropy:v2:whiten:sha256-ctr",
+      "hash_blocks": 81,
+      "raw_bytes_consumed": 5184,
+      "output_bytes": 2592,
+      "salt_handling": "private 32-byte salt generated with os.urandom in memory for this run; never written to output/report or printed",
+      "salt_value_present": false
+    },
+    "purification": {
+      "method": "per-series mean removal -> first difference along phase/time -> median +/- k*1.4826*MAD clipping -> little-endian int16 bytes",
+      "stats": {
+        "method": "per-series mean removal -> first difference along phase/time -> per-series median +/- k*1.4826*MAD clipping -> little-endian int16 bytes",
+        "mad_k": 4.0,
+        "sigma_factor": 1.4826,
+        "adapter": "psrfits",
+        "raw_payload_samples": 1179648,
+        "after_dc_difference_samples": 1178496,
+        "kept_samples": 1178401,
+        "outliers_removed": 95,
+        "outlier_fraction": 8.061e-05,
+        "difference_boundary_or_unused_samples": 1152,
+        "removed_total_vs_raw": 1247,
+        "retention_fraction": 0.99894291,
+        "output_bytes": 2356802,
+        "usable_entropy_bytes": 2356802,
+        "output_dtype": "<i2 (little-endian int16)",
+        "quantization": {
+          "dtype": "<i2",
+          "byte_order": "little-endian",
+          "itemsize_bytes": 2,
+          "scale": 1.0,
+          "values": 1178401,
+          "saturated": 27330,
+          "mode": "direct_round_to_int16"
+        },
+        "dimensions": {
+          "pols": 4,
+          "channels": 288,
+          "phase_bins": 1024,
+          "blocks": 1
+        },
+        "series_count": 1152,
+        "series_with_outliers": 88,
+        "max_series_outlier_fraction": 0.00293,
+        "worst_series_top10": [
+          {
+            "block_index": 0,
+            "series_index_in_block": 405,
+            "series_length": 1024,
+            "outliers_removed": 3,
+            "outlier_fraction": 0.00293,
+            "pol_index": 1,
+            "channel_index": 117
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 189,
+            "series_length": 1024,
+            "outliers_removed": 2,
+            "outlier_fraction": 0.001953,
+            "pol_index": 0,
+            "channel_index": 189
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 192,
+            "series_length": 1024,
+            "outliers_removed": 2,
+            "outlier_fraction": 0.001953,
+            "pol_index": 0,
+            "channel_index": 192
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 351,
+            "series_length": 1024,
+            "outliers_removed": 2,
+            "outlier_fraction": 0.001953,
+            "pol_index": 1,
+            "channel_index": 63
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 915,
+            "series_length": 1024,
+            "outliers_removed": 2,
+            "outlier_fraction": 0.001953,
+            "pol_index": 3,
+            "channel_index": 51
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 1095,
+            "series_length": 1024,
+            "outliers_removed": 2,
+            "outlier_fraction": 0.001953,
+            "pol_index": 3,
+            "channel_index": 231
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 11,
+            "series_length": 1024,
+            "outliers_removed": 1,
+            "outlier_fraction": 0.000977,
+            "pol_index": 0,
+            "channel_index": 11
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 18,
+            "series_length": 1024,
+            "outliers_removed": 1,
+            "outlier_fraction": 0.000977,
+            "pol_index": 0,
+            "channel_index": 18
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 20,
+            "series_length": 1024,
+            "outliers_removed": 1,
+            "outlier_fraction": 0.000977,
+            "pol_index": 0,
+            "channel_index": 20
+          },
+          {
+            "block_index": 0,
+            "series_index_in_block": 35,
+            "series_length": 1024,
+            "outliers_removed": 1,
+            "outlier_fraction": 0.000977,
+            "pol_index": 0,
+            "channel_index": 35
+          }
+        ],
+        "per_block": [
+          {
+            "block_index": 0,
+            "raw_samples": 1179648,
+            "after_dc_difference_samples": 1178496,
+            "kept_samples": 1178401,
+            "outliers_removed": 95,
+            "outlier_fraction": 8.061e-05,
+            "series_count": 1152,
+            "series_with_outliers": 88,
+            "difference_boundary_or_unused_samples": 1152,
+            "layout": {
+              "segment_samples": 1179648,
+              "layout": "(subint, pol, channel, phase_bin)",
+              "series_definition": "each (pol, channel) row within a SUBINT; difference along phase_bin",
+              "phase_bins": 1024,
+              "series_rows": 1152,
+              "partial_series_rows": 0,
+              "dropped_single_sample_tail": 0,
+              "block_index": 0
+            }
+          }
+        ],
+        "shape_notes": [
+          {
+            "segment_samples": 1179648,
+            "layout": "(subint, pol, channel, phase_bin)",
+            "series_definition": "each (pol, channel) row within a SUBINT; difference along phase_bin",
+            "phase_bins": 1024,
+            "series_rows": 1152,
+            "partial_series_rows": 0,
+            "dropped_single_sample_tail": 0,
+            "block_index": 0
+          }
+        ],
+        "source_byte_order_note": "PSRFITS SUBINT DATA payload only (headers skipped by source adapter); int16 big-endian file order reshaped per (pol, channel) rows over phase_bin.",
+        "header_bytes_included": false
+      },
+      "purified_usable_bytes": 2356802,
+      "bytes_reserved_for_fusion": 5184
+    }
+  },
+  "stage2_internal_report_provenance": {
+    "internal_report_sha256": "79acf37fc475bdd8d1901e405802b9a6c584b566f3daf6f9a2a8f302ae2f6871",
+    "internal_report_deleted_after_aggregation": true,
+    "note": "Temporary stage-2 report used to assemble this anniversary report; not retained as a separate deliverable."
+  },
+  "salt_policy": "Private 32-byte salt generated with os.urandom in memory for this run only; never written to output or report and never printed. Control/validation salt not used.",
+  "raw_observation_content_present": false,
+  "private_salt_present": false,
+  "protected_artifacts": {
+    "checked_after": {
+      "dice_output.txt": {
+        "expected_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "actual_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "unchanged": true
+      },
+      "report.json": {
+        "expected_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "actual_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "unchanged": true
+      },
+      "validation_report.json": {
+        "expected_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "actual_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "unchanged": true
+      },
+      "data_raw/paf_241017_160822_B02.rf": {
+        "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "actual_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "unchanged": true
+      },
+      "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf": {
+        "expected_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "actual_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage1_sources.json": {
+        "expected_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "actual_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "unchanged": true
+      },
+      "dice_control_urandom.txt": {
+        "expected_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "actual_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000.txt": {
+        "expected_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "actual_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_100000.txt": {
+        "expected_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "actual_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000_csprng_expand.txt": {
+        "expected_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "actual_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_leading_zero_false_1000.txt": {
+        "expected_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "actual_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_hashmix_1000.txt": {
+        "expected_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "actual_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_sequential_1000.txt": {
+        "expected_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "actual_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_range_1_100_1000.txt": {
+        "expected_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "actual_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_take_520_8.txt": {
+        "expected_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "actual_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000.json": {
+        "expected_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "actual_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_100000.json": {
+        "expected_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "actual_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000_csprng_expand.json": {
+        "expected_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "actual_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_leading_zero_false_1000.json": {
+        "expected_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "actual_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_hashmix_1000.json": {
+        "expected_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "actual_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_sequential_1000.json": {
+        "expected_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "actual_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_range_1_100_1000.json": {
+        "expected_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "actual_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_take_520_8.json": {
+        "expected_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "actual_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "unchanged": true
+      }
+    },
+    "all_unchanged": true
+  }
+}

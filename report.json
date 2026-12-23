@@ -1,0 +1,89 @@
+{
+  "experiment": "Pulsar raw observation data -> cryptographic whitening -> dice rolls",
+  "data_source": {
+    "file_name": "paf_241017_160822_B02.rf",
+    "file_size_bytes": 9529920,
+    "file_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+    "format": "PSRFITS (FITS binary table, SUBINT extension, DATA column: 1024 phase bins x 288 channels x 4 polarisations, big-endian int16)",
+    "telescope": "Parkes",
+    "source": "J0437-4715",
+    "project_id": "P737",
+    "backend": "Boreas",
+    "frontend": "CRYOPAF",
+    "obs_date": "2024-10-17T16:08:22",
+    "obs_mode": "PSR",
+    "center_freq_mhz": 1413.6,
+    "bandwidth_mhz": 230.4,
+    "archive": "CSIRO Data Access Portal (data.csiro.au), collection csiro:77994, dataObjectId 2981119v001",
+    "provenance_note": "Raw Parkes 64m radio-telescope fold-mode observation file (.rf / PSRFITS), not timing residuals, not synthetic data."
+  },
+  "processing": {
+    "raw_int16_samples": 4718592,
+    "subints": 4,
+    "pols": 4,
+    "channels": 288,
+    "phase_bins": 1024,
+    "dc_removed": "per (subint, pol, channel) mean subtracted",
+    "differencing": "first-order difference along phase-bin axis",
+    "outlier_rejection": "per-series median +/- 4.0 * 1.4826 * MAD (global median=-2, global MAD=9636)",
+    "diff_samples_total": 4713984,
+    "diff_samples_kept": 4713650,
+    "outliers_removed": 334,
+    "outlier_fraction": 7.1e-05,
+    "raw_byte_stream_bytes": 9427300,
+    "whitening": "SHA-256 counter mode over private os.urandom(32) salt + counter + raw-byte chunks; salt kept in memory only and not written to any file",
+    "mapping": "rejection sampling: byte b accepted if b < 252, die = (b % 6) + 1",
+    "whitened_bytes_used_for_mapping": 202048,
+    "bytes_discarded_by_rejection": 1570
+  },
+  "dice": {
+    "sample_size": 100000,
+    "counts": {
+      "1": 16686,
+      "2": 16898,
+      "3": 16592,
+      "4": 16507,
+      "5": 16747,
+      "6": 16570
+    },
+    "expected_per_face": 16666.666666666668
+  },
+  "chi_square_test": {
+    "statistic": 6.0453,
+    "degrees_of_freedom": 5,
+    "critical_value_alpha_0.05": 11.0705,
+    "p_value": 0.301834,
+    "pass_uniformity_at_0.05": true
+  },
+  "autocorrelation": {
+    "lags_1_to_10": {
+      "1": -0.00451,
+      "2": 0.00057,
+      "3": -0.00491,
+      "4": -0.00386,
+      "5": 0.00126,
+      "6": -0.00544,
+      "7": -0.00136,
+      "8": 0.00163,
+      "9": 0.00086,
+      "10": 0.00386
+    },
+    "lag1": -0.00451,
+    "max_abs_acf_lag_1_to_10": 0.00544,
+    "ci95_white_noise_bound": 0.0062,
+    "ljung_box_Q_lags_1_to_10": 11.1025,
+    "ljung_box_p_value": 0.349586,
+    "pass_ljung_box_at_0.05": true,
+    "note": "Ljung-Box overall test on lags 1-10; single-lag p<0.05 lags: none; about 0.5 of 10 lags are expected to fall below 0.05 by chance under the null."
+  },
+  "runs_test": {
+    "method": "Wald-Wolfowitz runs test on binary sequence (die > 3.5 vs <= 3.5)",
+    "runs_observed": 50142,
+    "runs_expected": 50000.38,
+    "z_statistic": 0.8957,
+    "p_value": 0.370415,
+    "pass_at_0.05": true
+  },
+  "overall_randomness_checks_passed": true,
+  "generated_at_utc": "2026-12-23T13:46:24Z"
+}

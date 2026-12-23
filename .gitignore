@@ -1,0 +1,41 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments / build artifacts
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Release archives (generated at release time; checksum text is kept)
+*.tar.gz
+
+# Local temporary outputs (never ignore sealed historical outputs/reports or real raw data)
+outputs/tmp_*
+outputs/demo_*
+reports/tmp_*
+reports/demo_*
+.pulsar_tmp/
+
+# Editor / OS caches
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# NOTE on raw observations:
+# The two real Parkes PSRFITS files (data_raw/paf_241017_160822_B02.rf and
+# pulsar_entropy/data/downloads/paf_241013_233305_B01.rf, ~16.6 MB total) are
+# intentionally tracked in this repository so offline tests and demos work.
+# Do NOT ignore data_raw/ or pulsar_entropy/data/downloads/.
+# Do NOT ignore historical protected outputs/reports: they are part of the
+# sealed provenance record and are checked by tests/test_protected.py.

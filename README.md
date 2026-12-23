@@ -1,0 +1,249 @@
+# 光年一瞬 / Lightyear Moment
+
+> “尽管宇宙有 138 亿年，尽管脉冲星向我们发射了无数次信号，但是唯有那一次跨过数亿光年，见证了我们相遇。”
+
+**光年一瞬（Lightyear Moment）** 是一个实验型物理熵随机数生成器：它直接读取**一手脉冲星原始观测数据**（Parkes 64 m PSRFITS `.rf`，**不是**计时残差、不是合成数据、不是普通随机文件），经过净化、SHA-256/HKDF 白化、拒绝采样，输出十进制数字、骰子点数、任意整数区间值，以及基于时间与天空位置的时间锚定/纪念数字（Anchor / Anniversary Mode）。
+
+- 英文仓库名：`lightyear-moment`
+- Python 主包：`lightyear_moment`（旧包名 `pulsar_entropy` 保留为兼容导入与 CLI 别名）
+- 当前版本：`1.0.0`
+
+---
+
+## 项目理念与处理链路
+
+```
+真实原始脉冲星观测数据（PSRFITS / 可选 .fil / SigMF 适配器）
+        │  identity / hash 溯源、不做任何数据伪造
+        ▼
+净化 purification：去均值 → 一阶差分 → MAD 截尾 → int16 小端字节
+        ▼
+多源融合（sequential / interleave / hash_mix）
+        ▼
+SHA-256 计数器白化（direct_extract）或 HKDF/HMAC 扩展（csprng_expand）
+        │  私密盐仅存在于内存，不落盘、不打印
+        ▼
+无偏拒绝采样：十进制 0–9 / 骰子 1–6 / 任意区间 [min,max]
+        ▼
+十进制随机性验证套件 · urandom 对照组 · 时间锚定纪念模式
+```
+
+时间/长度切片严格落在真实观测覆盖窗口内；多源融合的每个融合块都记录源文件 SHA-256、切片 UTC 窗口、块索引与字节范围，形成可复核的多源溯源链。
+
+---
+
+## 快速开始
+
+要求 Python ≥ 3.10，核心运行依赖 `numpy` 与 `scipy`。
+
+```bash
+python -m pip install -r requirements.txt
+# 可选：以可编辑方式安装命令行入口 lightyear-moment
+python -m pip install -e .
+```
+
+所有示例都可直接在仓库根目录离线运行（两份真实 `.rf` 原始观测已随仓库保留）：
+
+```bash
+# 查看真实观测元数据与可切片时间窗口
+python -m lightyear_moment inspect-sources \
+  --sources data_raw/paf_241017_160822_B02.rf
+
+# 生成 1000 位十进制随机数字（direct_extract，不使用 CSPRNG 扩展）
+python -m lightyear_moment generate \
+  --sources data_raw/paf_241017_160822_B02.rf \
+  --output-digits 1000 --format decimal --expand-mode direct_extract \
+  --out outputs/demo_decimal_1000.txt --report reports/demo_decimal_1000.json
+
+# 生成 100 个 1..100 区间随机数
+python -m lightyear_moment generate \
+  --sources data_raw/paf_241017_160822_B02.rf \
+  --output-digits 100 --format range --range-min 1 --range-max 100 \
+  --out outputs/demo_range_1_100.txt --report reports/demo_range_1_100.json
+
+# 从十进制流第 520 位起取 8 位（1-based）
+python -m lightyear_moment generate \
+  --sources data_raw/paf_241017_160822_B02.rf \
+  --take-from-index 520 --take-count 8 --format decimal \
+  --out outputs/demo_take_520_8.txt --report reports/demo_take_520_8.json
+
+# 多源融合（真实 J0437-4715 + 真实 J1022+1001）
+python -m lightyear_moment generate \
+  --sources data_raw/paf_241017_160822_B02.rf \
+            pulsar_entropy/data/downloads/paf_241013_233305_B01.rf \
+  --merge-mode hash_mix --output-digits 300 --format decimal \
+  --out outputs/demo_multisource.txt --report reports/demo_multisource.json
+
+# 十进制验证套件（100,000 位脉冲星流 vs os.urandom 对照）
+python -m lightyear_moment validate-decimal \
+  --pulsar-digits outputs/stage2_decimal_100000.txt \
+  --control-digits outputs/decimal_control_urandom.txt \
+  --report reports/decimal_validation.json
+
+# 纪念模式：覆盖窗口内 → observed_window
+python -m lightyear_moment anniversary \
+  --anchor-time 2024-10-17T16:08:40Z \
+  --anchor-lat -32.998 --anchor-lon 148.263 \
+  --start-index 520 --take-count 8 --digit-mode decimal \
+  --allow-phase-extrapolation false \
+  --out outputs/anniversary_observed.txt \
+  --report reports/anniversary_observed.json
+
+# 纪念模式：覆盖窗外默认严格报错；显式允许时标记 phase_extrapolated
+python -m lightyear_moment anniversary \
+  --anchor-time 2024-10-18T16:08:40Z \
+  --anchor-lat -32.998 --anchor-lon 148.263 \
+  --start-index 520 --take-count 8 --digit-mode decimal \
+  --allow-phase-extrapolation true \
+  --out outputs/anniversary_phase_extrapolated.txt \
+  --report reports/anniversary_phase_extrapolated.json
+
+# 兼容旧包名/旧命令
+python -m pulsar_entropy --help
+pulsar-entropy --help        # 安装后提供的兼容 console script
+lightyear-moment --help      # 主 console script
+```
+
+> 说明：`outputs/` 与 `reports/` 根目录包含已封存的历史受保护文件副本；运行示例时请使用不同文件名，或在临时目录中试验，避免覆盖历史封存产物。
+
+---
+
+## 模块结构
+
+```
+lightyear-moment/
+├─ README.md / LICENSE / CITATION.cff / PROVENANCE.md / CHANGELOG.md
+├─ pyproject.toml / requirements.txt / .gitignore
+├─ docs/
+│  ├─ architecture.md
+│  ├─ data_sources.md
+│  └─ honesty_boundaries.md
+├─ lightyear_moment/            # 主包（v1.0.0）
+│  ├─ config.py                 # 路径、受保护产物哈希、v1 域分离标签
+│  ├─ cli.py                    # lightyear-moment / python -m 入口
+│  ├─ pipeline.py               # 净化→融合→白化→拒绝采样→报告
+│  ├─ anchor.py                 # 时间锚定 / 纪念模式
+│  ├─ final_summary.py          # 阶段三汇总构造
+│  ├─ compat_pulsar_entropy.py  # 旧包名兼容注册
+│  ├─ sources/                  # PSRFITS / .fil / SigMF / merge
+│  ├─ timeaxis/                 # 时间/长度切片
+│  ├─ core/                     # purify / whiten / map_digits
+│  └─ validators/               # 十进制随机性验证套件与双样本比较
+├─ pulsar_entropy/              # 兼容 shim + 历史受保护 data/outputs/reports 归档
+│  ├─ __init__.py / __main__.py
+│  ├─ data/downloads/           # 第二颗真实脉冲星 J1022+1001 原始观测
+│  ├─ outputs/                  # 历史受保护输出（原路径不变）
+│  └─ reports/                  # 历史受保护报告（原路径不变）
+├─ tests/                       # 70 项 unittest（原 62 项 + 仓库化/兼容测试）
+├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf`
+├─ outputs/                     # 公开输出树（含历史受保护文件副本 + demo）
+├─ reports/                     # 公开报告树（含 repo_manifest.json）
+└─ legacy/stage0/               # 阶段 0 实验脚本与辅助 CSV 的只读归档
+```
+
+---
+
+## 支持的数据格式与诚实标注
+
+| 格式 | 状态 | 说明 |
+|---|---|---|
+| Parkes PSRFITS `.rf` / `.fits` | ✅ 真实文件验证 | 本仓库两份真实观测均为该格式：J0437-4715（主源）与 J1022+1001（第二真实源） |
+| SIGPROC `.fil` | ⚠️ 仅测试夹具验证 | 仅由合成解析夹具验证解析逻辑，**未下载/未使用真实 `.fil` 脉冲星观测** |
+| SigMF `.sigmf-data` + `.sigmf-meta` | ⚠️ 仅测试夹具验证 | 仅由合成解析夹具验证解析逻辑，**未下载/未使用真实 SigMF 脉冲星观测** |
+
+任何 `.fil` / SigMF 解析夹具在流程中都会被标注为 `synthetic_parser_fixture_NOT_real_observation`，绝不冒充一手原始观测。
+
+### 时间与长度切片规则
+
+- 每个源独立按其真实观测覆盖窗口切片；`start_time` 缺省时从该源最早块开始。
+- `end_time`、`data_length`（samples）、`duration_seconds` 三选一控制长度；显式窗口超出真实覆盖会报错，不会静默外扩。
+- 输出长度驱动的 `direct_extract` 在真实覆盖内按几何增长进行 dynamic refill，但绝不越过显式窗口、绝不用其他源替代缺失源。
+- 输出索引 `--take-from-index` 为 **1-based**，作用于白化后接受符号流。
+
+### `direct_extract` vs `csprng_expand`
+
+- **`direct_extract`**：每个白化输出块消耗独立净化原始字节，不使用 CSPRNG 扩展；需要更多输出时只能在真实观测覆盖内扩大切片。
+- **`csprng_expand`**：用真实物理熵承载的最小样本量经 HKDF-Extract 得到 PRK，再以 HMAC-SHA256 计数器模式扩展输出。报告显式标注 `expand_mode="csprng_expand"`、`one_raw_byte_per_output_byte=false`，避免误认为“一字节原始样本对一字节输出”。
+
+### 十进制拒绝采样
+
+对白化后的字节流采用拒绝采样：仅接受 `b < 250`，取 `b % 10` 得到 0–9；被拒绝的字节计数写入报告。骰子采用 `b < 252 → b % 6 + 1`。该过程无偏，且与 `os.urandom` 对照组使用同一映射规则。
+
+### 隐私盐与敏感数据
+
+每次白化在内存中用 `os.urandom(32)` 生成私密盐，仅用于本次运行的域分离哈希；**不写入任何输出文件、报告、日志或终端**，也不输出内部种子或原始观测载荷内容。报告中仅记录盐长度、来源说明和 `salt_persisted=false`。
+
+---
+
+## 统计验证与对照组
+
+`validators/decimal_validator.py` 对 100,000 位十进制序列（阶段二脉冲星流与同长度 `os.urandom` 对照）执行：
+
+1. 0–9 频数卡方（df=9，α=0.05 临界值由 SciPy 计算）；
+2. 2-gram 10×10 整体卡方（df=99）与逐行卡方（df=9）；
+3. 3-gram 仅在样本量 ≥ 500,000 时运行；本次 100,000 位注明“样本量不足，仅保留 2-gram”；
+4. 10 段 × 10,000 位分段稳定性、Bonferroni 校正（α=0.005，df=9，SciPy 精确临界值）、均值/方差范围与线性趋势 p 值；
+5. 十进制 Gap 检验（几何分布 p=0.1，理论均值 9、方差 90，合理分箱卡方）；
+6. 相邻自相关（lag 1–10）、Ljung-Box 与二值化（≥5 vs <5）Wald–Wolfowitz 游程检验；
+7. 双样本比较：2×10 列联表卡方、双样本 KS、2-gram 转移矩阵组间 2×100 卡方。
+
+关键 p 值与结论见 `reports/decimal_validation.json` 和 `reports/repo_manifest.json`。**统计检验未拒绝均匀性/不可区分性只表示“未检出显著差异”，不等于证明真随机**；多重检验还会放大族系假阳性风险。
+
+---
+
+## 时间锚定 / 纪念模式（Anchor / Anniversary Mode）
+
+纪念模式把某个 UTC 时刻与观测者经纬度映射到真实脉冲星原始观测：
+
+1. 候选目录优先尝试 ATNF Pulsar Catalogue / `psrqpy`；离线时使用项目内**已知真实脉冲星**（J0437-4715、J1022+1001，坐标与来源在报告与 `PROVENANCE.md` 中注明），或用户传入的本地目录文件。不伪造星表条目。
+2. 由锚点时间（UTC/MJD）与经纬度计算当地恒星时 LST，将候选脉冲星 J2000 赤道坐标转换到地平坐标（高度角/天顶角），选出地平高度最高的脉冲星。
+3. 查找该星对应的真实本地原始观测文件：
+   - 锚点落在文件真实观测块覆盖窗口内：按真实时间轴切片，标记 `anchor_mode="observed_window"`。
+   - 锚点不在覆盖窗口内：
+     - 默认 `--allow-phase-extrapolation false`：**明确报错**并列出该星可用真实观测窗口，不生成输出文件；
+     - 显式 `true`：基于自转周期/相位做说明性外推，强制标记 `anchor_mode="phase_extrapolated"`、`observed_waveform_at_anchor=false`，并在报告中写明**“非该时刻实时原始观测信号”**。
+4. 使用阶段二白化 + 十进制拒绝采样流，定位 1-based 第 `start-index` 位并取 `take-count` 位。
+5. 终端仅简洁打印这 `take-count` 位数字；详细报告写入 `reports/anniversary_*.json`，含星名、RA/Dec、高度角、源文件与 SHA-256、实际或外推窗口、索引、消耗/拒绝字节数与输出 SHA-256，不含盐。
+
+> 诚实边界：Parkes PSRFITS 的 SUBINT 是折叠/积分数据块；`observed_window` 表示所选真实观测块覆盖锚点时间，不代表在锚点瞬间实时录到了原始时间序列。`phase_extrapolated` 更绝非实时观测。
+
+---
+
+## 诚实边界与密码学定位
+
+- 本项目是**实验型物理熵随机数生成器**，**不是**经过剩余哈希引理（leftover hash lemma）形式化证明的生产级密码学原语。
+- 未形式化评估真实观测数据的**最小熵**，也未建模物理层/望远镜链路攻击、篡改或选择输入攻击。
+- 统计测试通过不等于密码学证明；`os.urandom` 对照未检出差异只说明在本套检验中不可区分。
+- 严禁使用计时残差、合成数据或普通随机文件冒充脉冲星一手原始观测；`.fil` 与 SigMF 适配器仅经测试夹具验证，已在报告与文档中如实标注。
+- 私密盐/内部种子/原始观测载荷不落盘、不打印。
+- 历史受保护文件（阶段 0–3 封存产物）路径与 SHA-256 保持不变；v1.0.0 新生成默认使用带版本的白化域标签 `lightyear-moment:v1:*`，历史封存输出仍对应旧的 `pulsar-entropy:v2:*` 标签，不回溯篡改。
+
+更多细节见 [`docs/honesty_boundaries.md`](docs/honesty_boundaries.md)。
+
+---
+
+## 数据来源与致谢
+
+- **CSIRO Data Access Portal / Parkes 64 m PSRFITS**（原始观测来自 CSIRO Data Access Portal, `data.csiro.au`）。
+- 第二真实源 `paf_241013_233305_B01.rf`（J1022+1001）：CSIRO DAP collection `csiro:77994`，`dataObjectId` `2981037v001`，landing URL `https://data.csiro.au/collection/csiro:77994`；完整 provenance 见 `pulsar_entropy/data/downloads/paf_241013_233305_B01.rf.provenance.json` 与 `PROVENANCE.md`。
+- 主真实源 `paf_241017_160822_B02.rf`（J0437-4715）：Parkes PAF/Boreas PSRFITS，project `P737`，4 个 SUBINT blocks，元数据来自 PSRFITS 头部与阶段一报告；项目内未保存独立 CSIRO sidecar provenance，故不编造 collection/dataObjectId。
+- 星表坐标参考：ATNF Pulsar Catalogue 及文献来源（详见 `lightyear_moment/anchor.py` 内逐条 `coordinate_source` 与 `PROVENANCE.md`）。
+
+完整来源、大小、SHA-256 与声明见 [`PROVENANCE.md`](PROVENANCE.md) 与 [`docs/data_sources.md`](docs/data_sources.md)。
+
+---
+
+## 测试与打包
+
+```bash
+python -m unittest discover -s tests -t . -v
+python scripts/build_repo_manifest.py
+```
+
+测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签与 manifest 校验测试；所有测试在本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库根目录，不包含 `__pycache__`、`.git` 内部对象或临时文件。
+
+---
+
+## 许可证
+
+MIT License，版权归 **光年一瞬 / lightyear-moment contributors**（2026）。详见 [`LICENSE`](LICENSE)。

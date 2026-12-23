@@ -1,0 +1,7 @@
+# Core runtime dependencies actually imported by lightyear_moment:
+numpy>=1.24
+scipy>=1.10
+
+# Optional, only for online ATNF/psrqpy catalogue lookup:
+# psrqpy>=1.2
+# (requests is not required for offline operation; psrqpy may pull it transitively)

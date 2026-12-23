@@ -1,0 +1,46 @@
+# Honesty Boundaries & Threat Model / 诚实边界与威胁模型
+
+**光年一瞬 / Lightyear Moment** 是一个**实验型物理熵随机数生成器**，不是经过剩余哈希引理（leftover hash lemma）形式化证明的生产级密码学原语，也不应未经独立评估直接用于高风险密钥生成。
+
+## 1. 数据来源诚实边界
+
+- **只用一手原始观测**：脉冲星熵源必须是真实原始观测文件（当前为两份 Parkes PSRFITS `.rf`），不得用计时残差、合成数据、普通随机文件冒充。
+- **`.fil` 与 SigMF 仅测试夹具验证**：仓库没有真实 `.fil` 或 SigMF 脉冲星观测；对应解析器只经合成夹具测试，报告中必须继续如实标注。任何夹具传入流程时标记 `synthetic_parser_fixture_NOT_real_observation`。
+- **不编造 provenance / 星表**：主源没有独立 CSIRO sidecar provenance，因此只记录 PSRFITS 头与阶段一报告可核实字段；第二源 provenance 以既有 sidecar JSON 为准；离线星表条目来自真实文献/ATNF 坐标并逐条注明来源。不虚构 collection/dataObjectId/星表条目。
+
+## 2. 密码学定位与限制
+
+- **剩余哈希引理未形式化应用**：虽然使用 SHA-256/HKDF/HMAC 与私密盐做白化和域分离，但项目没有形式化评估原始观测数据的**最小熵**、条件熵或统计偏差上界，也没有给出 leftover-hash-lemma 参数证明。
+- **物理层攻击未纳入**：未考虑望远镜/接收机/后端链路篡改、电磁干扰、数据重放、文件替换、侧信道、供电/时钟故障、供应链攻击等。实际部署需增加可信采集、签名、远程证明与独立熵评估。
+- **统计测试不是密码学证明**：十进制频数卡方、2-gram、分段稳定性、Gap、自相关、Ljung-Box、游程、KS 与 2×10 列联表检验通过，只能说明“在本套检验下未检出显著差异”。多重检验会增加族系假阳性率；Gap 检验最差 p 值等边缘结果在报告中如实保留，不做选择性隐瞒。
+- **样本量限制**：100,000 位十进制小于 3-gram 所需的 500,000 位门槛；报告明确写明“样本量不足，仅保留 2-gram”，不得声称已做 3-gram。
+- **`direct_extract` vs `csprng_expand`**：前者一个白化块消耗独立净化原始字节；后者用 HKDF/HMAC 扩展物理熵种子，输出不是一字节对一字节，报告中必须保留 `expand_mode="csprng_expand"` 与 `one_raw_byte_per_output_byte=false` 的诚实标注。
+- **私密盐/内部种子不泄露**：盐只在每次运行的内存中生成和使用，不写入输出、报告、日志或终端；报告只记录盐长度、来源与 `salt_persisted=false`，也不输出原始观测载荷内容。
+
+## 3. 纪念模式（Anchor / Anniversary Mode）诚实边界
+
+- **`observed_window`**：锚点时间落在所选真实 PSRFITS SUBINT/观测块覆盖窗口内。注意 PSRFITS SUBINT 为折叠/积分数据块（phase bins），不是亚块时间采样波形；`observed_window` 表示真实观测块覆盖锚点时间，不声称是锚点瞬间的实时连续时间序列。
+- **默认严格拒绝**：锚点不在真实观测覆盖窗口内时，`allow_phase_extrapolation=false`（默认）必须明确报错并列出该星可用真实观测窗口，不生成输出文件，绝不假装是锚点时刻实时录到的原始波形。
+- **`phase_extrapolated`**：仅在显式 `--allow-phase-extrapolation true` 时允许基于自转周期/相位做说明性外推；结果与报告强制标记 `anchor_mode="phase_extrapolated"`、`observed_waveform_at_anchor=false`，并写明**“非该时刻实时原始观测信号”**。数字仍来自真实历史观测块的白化流，锚点只通过示意的自转相位周期建立联系。
+- **星表诚实性**：优先尝试在线 ATNF/`psrqpy`；离线使用项目内已知真实脉冲星或用户提供本地目录文件，并在报告写明目录模式与坐标来源；不编造星表数据。
+
+## 4. 完整性与溯源性
+
+- 阶段 0–3 的 33 个历史受保护文件（`PROTECTED_ARTIFACTS`）路径与 SHA-256 保持不变；`protected_artifacts.all_unchanged` 必须为 `true`。
+- v1.0.0 新生成默认使用带版本域标签 `lightyear-moment:v1:*`；历史封存输出使用旧 `pulsar-entropy:v2:*` 标签，其文件与哈希不回溯修改。
+- 仓库根 `outputs/`、`reports/` 保留公开副本，`pulsar_entropy/` 保留原路径归档；校验通过才可发布。
+- 原始观测文件与历史输出会随仓库公开，但其中**不包含**私有盐、内部种子或任何运行时私密材料。
+
+## 5. 威胁模型摘要
+
+| 威胁 | 是否覆盖 | 说明 |
+|---|---|---|
+| 观测文件被替换 | 部分 | SHA-256 与受保护清单可检测仓库内历史文件变化；不防供应链上游 |
+| 物理链路/硬件攻击 | 否 | 未建模 |
+| 多源融合被部分篡改 | 部分 | 溯源映射可定位源哈希/窗口，但无认证签名 |
+| 侧信道（缓存/功耗/时序） | 否 | 未评估 |
+| 统计非随机性（一阶/二阶/Gap） | 实验性检测 | 仅限测试套件覆盖范围，非证明 |
+| 纪念模式时间误标 | 已强制 | 覆盖窗外默认报错；外推强制 `phase_extrapolated` |
+| 私密盐/种子泄露到产物 | 已约束 | 盐仅内存、报告审计与测试断言不落盘 |
+
+If you need a production cryptographic RNG, use a vetted OS CSPRNG or a formally analyzed entropy source with independent assessment; treat this project as an educational/experimental, provenance-rich physical-entropy toolkit.

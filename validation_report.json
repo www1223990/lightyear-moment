@@ -1,0 +1,1352 @@
+{
+  "experiment": "Deep statistical validation and CSPRNG control comparison for pulsar-raw-data dice",
+  "inputs": {
+    "dice_file": "dice_output.txt",
+    "dice_sample_size": 100000,
+    "original_report_file": "report.json",
+    "original_report_summary": {
+      "chi_square_statistic": 6.0453,
+      "chi_square_p_value": 0.301834,
+      "overall_randomness_checks_passed": true
+    },
+    "original_files_untouched": true
+  },
+  "alpha": 0.05,
+  "bonferroni_alpha_10_segments": 0.005,
+  "ngram": {
+    "bigram_2gram": {
+      "total_pairs": 99999,
+      "expected_per_cell": 2777.75,
+      "observed_matrix_rows_from_1_to_6": [
+        [
+          2739,
+          2782,
+          2698,
+          2843,
+          2810,
+          2813
+        ],
+        [
+          2822,
+          2854,
+          2821,
+          2820,
+          2769,
+          2812
+        ],
+        [
+          2765,
+          2779,
+          2845,
+          2719,
+          2802,
+          2682
+        ],
+        [
+          2803,
+          2778,
+          2703,
+          2693,
+          2745,
+          2785
+        ],
+        [
+          2763,
+          2877,
+          2785,
+          2712,
+          2829,
+          2781
+        ],
+        [
+          2794,
+          2828,
+          2740,
+          2719,
+          2792,
+          2697
+        ]
+      ],
+      "pairs_observed_expected": [
+        {
+          "from": 1,
+          "to": 1,
+          "observed": 2739,
+          "expected": 2777.75,
+          "residual": -38.75
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "observed": 2782,
+          "expected": 2777.75,
+          "residual": 4.25
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "observed": 2698,
+          "expected": 2777.75,
+          "residual": -79.75
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "observed": 2843,
+          "expected": 2777.75,
+          "residual": 65.25
+        },
+        {
+          "from": 1,
+          "to": 5,
+          "observed": 2810,
+          "expected": 2777.75,
+          "residual": 32.25
+        },
+        {
+          "from": 1,
+          "to": 6,
+          "observed": 2813,
+          "expected": 2777.75,
+          "residual": 35.25
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "observed": 2822,
+          "expected": 2777.75,
+          "residual": 44.25
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "observed": 2854,
+          "expected": 2777.75,
+          "residual": 76.25
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "observed": 2821,
+          "expected": 2777.75,
+          "residual": 43.25
+        },
+        {
+          "from": 2,
+          "to": 4,
+          "observed": 2820,
+          "expected": 2777.75,
+          "residual": 42.25
+        },
+        {
+          "from": 2,
+          "to": 5,
+          "observed": 2769,
+          "expected": 2777.75,
+          "residual": -8.75
+        },
+        {
+          "from": 2,
+          "to": 6,
+          "observed": 2812,
+          "expected": 2777.75,
+          "residual": 34.25
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "observed": 2765,
+          "expected": 2777.75,
+          "residual": -12.75
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "observed": 2779,
+          "expected": 2777.75,
+          "residual": 1.25
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "observed": 2845,
+          "expected": 2777.75,
+          "residual": 67.25
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "observed": 2719,
+          "expected": 2777.75,
+          "residual": -58.75
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "observed": 2802,
+          "expected": 2777.75,
+          "residual": 24.25
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "observed": 2682,
+          "expected": 2777.75,
+          "residual": -95.75
+        },
+        {
+          "from": 4,
+          "to": 1,
+          "observed": 2803,
+          "expected": 2777.75,
+          "residual": 25.25
+        },
+        {
+          "from": 4,
+          "to": 2,
+          "observed": 2778,
+          "expected": 2777.75,
+          "residual": 0.25
+        },
+        {
+          "from": 4,
+          "to": 3,
+          "observed": 2703,
+          "expected": 2777.75,
+          "residual": -74.75
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "observed": 2693,
+          "expected": 2777.75,
+          "residual": -84.75
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "observed": 2745,
+          "expected": 2777.75,
+          "residual": -32.75
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "observed": 2785,
+          "expected": 2777.75,
+          "residual": 7.25
+        },
+        {
+          "from": 5,
+          "to": 1,
+          "observed": 2763,
+          "expected": 2777.75,
+          "residual": -14.75
+        },
+        {
+          "from": 5,
+          "to": 2,
+          "observed": 2877,
+          "expected": 2777.75,
+          "residual": 99.25
+        },
+        {
+          "from": 5,
+          "to": 3,
+          "observed": 2785,
+          "expected": 2777.75,
+          "residual": 7.25
+        },
+        {
+          "from": 5,
+          "to": 4,
+          "observed": 2712,
+          "expected": 2777.75,
+          "residual": -65.75
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "observed": 2829,
+          "expected": 2777.75,
+          "residual": 51.25
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "observed": 2781,
+          "expected": 2777.75,
+          "residual": 3.25
+        },
+        {
+          "from": 6,
+          "to": 1,
+          "observed": 2794,
+          "expected": 2777.75,
+          "residual": 16.25
+        },
+        {
+          "from": 6,
+          "to": 2,
+          "observed": 2828,
+          "expected": 2777.75,
+          "residual": 50.25
+        },
+        {
+          "from": 6,
+          "to": 3,
+          "observed": 2740,
+          "expected": 2777.75,
+          "residual": -37.75
+        },
+        {
+          "from": 6,
+          "to": 4,
+          "observed": 2719,
+          "expected": 2777.75,
+          "residual": -58.75
+        },
+        {
+          "from": 6,
+          "to": 5,
+          "observed": 2792,
+          "expected": 2777.75,
+          "residual": 14.25
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "observed": 2697,
+          "expected": 2777.75,
+          "residual": -80.75
+        }
+      ],
+      "row_chi_square_tests_df5": [
+        {
+          "from": 1,
+          "row_total": 16685,
+          "expected_per_cell": 2780.83,
+          "chi2": 5.1649,
+          "df": 5,
+          "p_value": 0.396084,
+          "pass_at_0.05": true
+        },
+        {
+          "from": 2,
+          "row_total": 16898,
+          "expected_per_cell": 2816.33,
+          "chi2": 1.3299,
+          "df": 5,
+          "p_value": 0.931829,
+          "pass_at_0.05": true
+        },
+        {
+          "from": 3,
+          "row_total": 16592,
+          "expected_per_cell": 2765.33,
+          "chi2": 6.1365,
+          "df": 5,
+          "p_value": 0.293167,
+          "pass_at_0.05": true
+        },
+        {
+          "from": 4,
+          "row_total": 16507,
+          "expected_per_cell": 2751.17,
+          "chi2": 3.7413,
+          "df": 5,
+          "p_value": 0.587236,
+          "pass_at_0.05": true
+        },
+        {
+          "from": 5,
+          "row_total": 16747,
+          "expected_per_cell": 2791.17,
+          "chi2": 5.7327,
+          "df": 5,
+          "p_value": 0.333106,
+          "pass_at_0.05": true
+        },
+        {
+          "from": 6,
+          "row_total": 16570,
+          "expected_per_cell": 2761.67,
+          "chi2": 4.6484,
+          "df": 5,
+          "p_value": 0.460277,
+          "pass_at_0.05": true
+        }
+      ],
+      "row_tests_all_pass_at_0.05": true,
+      "overall_chi2": 32.7584,
+      "overall_df": 35,
+      "overall_p_value": 0.576772,
+      "overall_pass_at_0.05": true,
+      "critical_value_df35_0.05": 49.8018
+    },
+    "trigram_3gram": {
+      "total_triples": 99998,
+      "n_cells": 216,
+      "expected_per_cell": 462.95,
+      "cells_with_expected_lt_5": 0,
+      "small_expected_note": "所有 216 格的期望频数均 >= 5（期望约 462.95），无需合并分箱，整体卡方检验有效。",
+      "chi2": 201.4792,
+      "df": 215,
+      "p_value": 0.736926,
+      "critical_value_df215_0.05": 250.207,
+      "pass_at_0.05": true,
+      "max_frequency": 519,
+      "max_frequency_triplet": [
+        2,
+        3,
+        4
+      ],
+      "min_frequency": 392,
+      "min_frequency_triplet": [
+        3,
+        6,
+        6
+      ],
+      "frequency_min": 392,
+      "frequency_max": 519,
+      "frequency_mean": 462.954,
+      "frequency_std": 20.829
+    }
+  },
+  "segments": {
+    "n_segments": 10,
+    "segment_length": 10000,
+    "chi2_critical_alpha_0.05_df5": 11.0705,
+    "bonferroni_alpha": 0.005,
+    "chi2_critical_bonferroni_df5": 16.7496,
+    "segments": [
+      {
+        "segment": 1,
+        "start_index_0based": 0,
+        "end_index_0based": 9999,
+        "n": 10000,
+        "count_1": 1658,
+        "count_2": 1713,
+        "count_3": 1648,
+        "count_4": 1690,
+        "count_5": 1675,
+        "count_6": 1616,
+        "mean": 3.4859,
+        "variance": 2.89209,
+        "chi2": 3.4508,
+        "df": 5,
+        "p_value": 0.630845,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 2,
+        "start_index_0based": 10000,
+        "end_index_0based": 19999,
+        "n": 10000,
+        "count_1": 1713,
+        "count_2": 1676,
+        "count_3": 1648,
+        "count_4": 1637,
+        "count_5": 1664,
+        "count_6": 1662,
+        "mean": 3.4849,
+        "variance": 2.943066,
+        "chi2": 2.0948,
+        "df": 5,
+        "p_value": 0.835878,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 3,
+        "start_index_0based": 20000,
+        "end_index_0based": 29999,
+        "n": 10000,
+        "count_1": 1728,
+        "count_2": 1647,
+        "count_3": 1632,
+        "count_4": 1656,
+        "count_5": 1660,
+        "count_6": 1677,
+        "mean": 3.4904,
+        "variance": 2.954603,
+        "chi2": 3.3692,
+        "df": 5,
+        "p_value": 0.643265,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 4,
+        "start_index_0based": 30000,
+        "end_index_0based": 39999,
+        "n": 10000,
+        "count_1": 1679,
+        "count_2": 1712,
+        "count_3": 1697,
+        "count_4": 1610,
+        "count_5": 1682,
+        "count_6": 1620,
+        "mean": 3.4764,
+        "variance": 2.907934,
+        "chi2": 5.2508,
+        "df": 5,
+        "p_value": 0.386045,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 5,
+        "start_index_0based": 40000,
+        "end_index_0based": 49999,
+        "n": 10000,
+        "count_1": 1588,
+        "count_2": 1669,
+        "count_3": 1663,
+        "count_4": 1681,
+        "count_5": 1702,
+        "count_6": 1697,
+        "mean": 3.5331,
+        "variance": 2.894394,
+        "chi2": 5.1488,
+        "df": 5,
+        "p_value": 0.397992,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 6,
+        "start_index_0based": 50000,
+        "end_index_0based": 59999,
+        "n": 10000,
+        "count_1": 1694,
+        "count_2": 1716,
+        "count_3": 1640,
+        "count_4": 1655,
+        "count_5": 1646,
+        "count_6": 1649,
+        "mean": 3.479,
+        "variance": 2.928052,
+        "chi2": 2.8604,
+        "df": 5,
+        "p_value": 0.721497,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 7,
+        "start_index_0based": 60000,
+        "end_index_0based": 69999,
+        "n": 10000,
+        "count_1": 1652,
+        "count_2": 1661,
+        "count_3": 1695,
+        "count_4": 1695,
+        "count_5": 1662,
+        "count_6": 1635,
+        "mean": 3.4959,
+        "variance": 2.887072,
+        "chi2": 1.7264,
+        "df": 5,
+        "p_value": 0.885557,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 8,
+        "start_index_0based": 70000,
+        "end_index_0based": 79999,
+        "n": 10000,
+        "count_1": 1667,
+        "count_2": 1652,
+        "count_3": 1619,
+        "count_4": 1663,
+        "count_5": 1717,
+        "count_6": 1682,
+        "mean": 3.5157,
+        "variance": 2.933247,
+        "chi2": 3.1616,
+        "df": 5,
+        "p_value": 0.675088,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 9,
+        "start_index_0based": 80000,
+        "end_index_0based": 89999,
+        "n": 10000,
+        "count_1": 1672,
+        "count_2": 1738,
+        "count_3": 1706,
+        "count_4": 1580,
+        "count_5": 1625,
+        "count_6": 1679,
+        "mean": 3.4785,
+        "variance": 2.933031,
+        "chi2": 9.638,
+        "df": 5,
+        "p_value": 0.086167,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      },
+      {
+        "segment": 10,
+        "start_index_0based": 90000,
+        "end_index_0based": 99999,
+        "n": 10000,
+        "count_1": 1635,
+        "count_2": 1714,
+        "count_3": 1644,
+        "count_4": 1640,
+        "count_5": 1714,
+        "count_6": 1653,
+        "mean": 3.5043,
+        "variance": 2.908672,
+        "chi2": 4.1372,
+        "df": 5,
+        "p_value": 0.529837,
+        "exceeds_alpha_0.05_crit_11.07": false,
+        "exceeds_bonferroni_alpha_0.005_crit_16.75": false
+      }
+    ],
+    "any_segment_exceeds_0.05_crit": false,
+    "any_segment_violates_bonferroni": false,
+    "segments_violating_bonferroni": [],
+    "stability_summary": {
+      "segment_means": [
+        3.4859,
+        3.4849,
+        3.4904,
+        3.4764,
+        3.5331,
+        3.479,
+        3.4959,
+        3.5157,
+        3.4785,
+        3.5043
+      ],
+      "segment_variances": [
+        2.89209,
+        2.943066,
+        2.954603,
+        2.907934,
+        2.894394,
+        2.928052,
+        2.887072,
+        2.933247,
+        2.933031,
+        2.908672
+      ],
+      "mean_max_minus_min": 0.0567,
+      "variance_min": 2.887072,
+      "variance_max": 2.954603,
+      "variance_range": 0.067531,
+      "theory_mean": 3.5,
+      "theory_variance_population": 2.916667,
+      "mean_linear_trend_slope_per_segment": 0.00152545,
+      "mean_linear_trend_p_value": 0.48401,
+      "mean_trend_significant_at_0.05": false,
+      "chi2_max": 9.638,
+      "chi2_min": 1.7264,
+      "min_p_value": 0.086167
+    },
+    "drift_conclusion": "10 段均值最大差值 0.0567，方差范围 2.8871~2.9546，均值对段序号的线性趋势检验 p=0.4840，未见显著时间漂移或局部偏斜。"
+  },
+  "gap_test": {
+    "definition": "gap = number of intervening rolls between consecutive occurrences of face k (position difference - 1)",
+    "theory": "Geometric distribution on {0,1,2,...} with p=1/6: mean=(1-p)/p=5, variance=(1-p)/p^2=30, P(gap>=m)=(5/6)^m",
+    "bin_edges_note": "bins: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7-8 | 9-10 | 11-12 | 13-15 | 16-20 | 21-25 | 26-29 | >=30 (14 bins, df=13)",
+    "per_face": [
+      {
+        "face": 1,
+        "n_gaps": 16685,
+        "mean_gap": 4.9933,
+        "theory_mean": 5.0,
+        "variance_gap": 30.0691,
+        "theory_variance": 30.0,
+        "max_gap": 60,
+        "tail_probabilities": {
+          "0": {
+            "observed": 1.0,
+            "theory": 1.0
+          },
+          "5": {
+            "observed": 0.39988,
+            "theory": 0.40188
+          },
+          "10": {
+            "observed": 0.15841,
+            "theory": 0.16151
+          },
+          "15": {
+            "observed": 0.06461,
+            "theory": 0.06491
+          },
+          "20": {
+            "observed": 0.02637,
+            "theory": 0.02608
+          },
+          "30": {
+            "observed": 0.00461,
+            "theory": 0.00421
+          }
+        },
+        "chi2_bins": [
+          2739,
+          2319,
+          1931,
+          1632,
+          1392,
+          1089,
+          1726,
+          1214,
+          830,
+          735,
+          638,
+          273,
+          90,
+          77
+        ],
+        "expected_bins": [
+          2780.83,
+          2317.36,
+          1931.13,
+          1609.28,
+          1341.07,
+          1117.55,
+          1707.38,
+          1185.68,
+          823.39,
+          788.39,
+          647.74,
+          260.31,
+          104.61,
+          70.29
+        ],
+        "min_expected_bin": 70.29,
+        "chi2": 11.6102,
+        "df": 13,
+        "p_value": 0.559841,
+        "pass_geometric_at_0.05": true
+      },
+      {
+        "face": 2,
+        "n_gaps": 16897,
+        "mean_gap": 4.9177,
+        "theory_mean": 5.0,
+        "variance_gap": 28.4727,
+        "theory_variance": 30.0,
+        "max_gap": 45,
+        "tail_probabilities": {
+          "0": {
+            "observed": 1.0,
+            "theory": 1.0
+          },
+          "5": {
+            "observed": 0.39782,
+            "theory": 0.40188
+          },
+          "10": {
+            "observed": 0.156,
+            "theory": 0.16151
+          },
+          "15": {
+            "observed": 0.0622,
+            "theory": 0.06491
+          },
+          "20": {
+            "observed": 0.0232,
+            "theory": 0.02608
+          },
+          "30": {
+            "observed": 0.00379,
+            "theory": 0.00421
+          }
+        },
+        "chi2_bins": [
+          2854,
+          2357,
+          1963,
+          1649,
+          1352,
+          1117,
+          1683,
+          1286,
+          802,
+          783,
+          659,
+          239,
+          89,
+          64
+        ],
+        "expected_bins": [
+          2816.17,
+          2346.81,
+          1955.67,
+          1629.73,
+          1358.11,
+          1131.75,
+          1729.07,
+          1200.74,
+          833.85,
+          798.4,
+          655.97,
+          263.62,
+          105.94,
+          71.18
+        ],
+        "min_expected_bin": 71.18,
+        "chi2": 15.5695,
+        "df": 13,
+        "p_value": 0.27316,
+        "pass_geometric_at_0.05": true
+      },
+      {
+        "face": 3,
+        "n_gaps": 16591,
+        "mean_gap": 5.0264,
+        "theory_mean": 5.0,
+        "variance_gap": 30.5803,
+        "theory_variance": 30.0,
+        "max_gap": 65,
+        "tail_probabilities": {
+          "0": {
+            "observed": 1.0,
+            "theory": 1.0
+          },
+          "5": {
+            "observed": 0.40552,
+            "theory": 0.40188
+          },
+          "10": {
+            "observed": 0.1628,
+            "theory": 0.16151
+          },
+          "15": {
+            "observed": 0.06485,
+            "theory": 0.06491
+          },
+          "20": {
+            "observed": 0.02519,
+            "theory": 0.02608
+          },
+          "30": {
+            "observed": 0.00416,
+            "theory": 0.00421
+          }
+        },
+        "chi2_bins": [
+          2845,
+          2246,
+          1882,
+          1546,
+          1344,
+          1093,
+          1719,
+          1215,
+          845,
+          780,
+          658,
+          237,
+          112,
+          69
+        ],
+        "expected_bins": [
+          2765.17,
+          2304.31,
+          1920.25,
+          1600.21,
+          1333.51,
+          1111.26,
+          1697.76,
+          1179.0,
+          818.75,
+          783.94,
+          644.09,
+          258.84,
+          104.02,
+          69.89
+        ],
+        "min_expected_bin": 69.89,
+        "chi2": 11.7552,
+        "df": 13,
+        "p_value": 0.547811,
+        "pass_geometric_at_0.05": true
+      },
+      {
+        "face": 4,
+        "n_gaps": 16506,
+        "mean_gap": 5.0582,
+        "theory_mean": 5.0,
+        "variance_gap": 30.5912,
+        "theory_variance": 30.0,
+        "max_gap": 66,
+        "tail_probabilities": {
+          "0": {
+            "observed": 1.0,
+            "theory": 1.0
+          },
+          "5": {
+            "observed": 0.40809,
+            "theory": 0.40188
+          },
+          "10": {
+            "observed": 0.16303,
+            "theory": 0.16151
+          },
+          "15": {
+            "observed": 0.06507,
+            "theory": 0.06491
+          },
+          "20": {
+            "observed": 0.0266,
+            "theory": 0.02608
+          },
+          "30": {
+            "observed": 0.00466,
+            "theory": 0.00421
+          }
+        },
+        "chi2_bins": [
+          2693,
+          2202,
+          1908,
+          1647,
+          1320,
+          1154,
+          1714,
+          1177,
+          834,
+          783,
+          635,
+          246,
+          116,
+          77
+        ],
+        "expected_bins": [
+          2751.0,
+          2292.5,
+          1910.42,
+          1592.01,
+          1326.68,
+          1105.57,
+          1689.06,
+          1172.96,
+          814.55,
+          779.93,
+          640.79,
+          257.52,
+          103.49,
+          69.54
+        ],
+        "min_expected_bin": 69.54,
+        "chi2": 12.5927,
+        "df": 13,
+        "p_value": 0.479744,
+        "pass_geometric_at_0.05": true
+      },
+      {
+        "face": 5,
+        "n_gaps": 16746,
+        "mean_gap": 4.9708,
+        "theory_mean": 5.0,
+        "variance_gap": 29.1511,
+        "theory_variance": 30.0,
+        "max_gap": 61,
+        "tail_probabilities": {
+          "0": {
+            "observed": 1.0,
+            "theory": 1.0
+          },
+          "5": {
+            "observed": 0.40601,
+            "theory": 0.40188
+          },
+          "10": {
+            "observed": 0.15878,
+            "theory": 0.16151
+          },
+          "15": {
+            "observed": 0.06342,
+            "theory": 0.06491
+          },
+          "20": {
+            "observed": 0.02562,
+            "theory": 0.02608
+          },
+          "30": {
+            "observed": 0.00364,
+            "theory": 0.00421
+          }
+        },
+        "chi2_bins": [
+          2829,
+          2333,
+          1886,
+          1575,
+          1324,
+          1140,
+          1762,
+          1238,
+          825,
+          772,
+          633,
+          265,
+          103,
+          61
+        ],
+        "expected_bins": [
+          2791.0,
+          2325.83,
+          1938.19,
+          1615.16,
+          1345.97,
+          1121.64,
+          1713.62,
+          1190.01,
+          826.4,
+          791.27,
+          650.1,
+          261.26,
+          105.0,
+          70.55
+        ],
+        "min_expected_bin": 70.55,
+        "chi2": 9.2087,
+        "df": 13,
+        "p_value": 0.757005,
+        "pass_geometric_at_0.05": true
+      },
+      {
+        "face": 6,
+        "n_gaps": 16569,
+        "mean_gap": 5.0349,
+        "theory_mean": 5.0,
+        "variance_gap": 30.1984,
+        "theory_variance": 30.0,
+        "max_gap": 55,
+        "tail_probabilities": {
+          "0": {
+            "observed": 1.0,
+            "theory": 1.0
+          },
+          "5": {
+            "observed": 0.40479,
+            "theory": 0.40188
+          },
+          "10": {
+            "observed": 0.16344,
+            "theory": 0.16151
+          },
+          "15": {
+            "observed": 0.06319,
+            "theory": 0.06491
+          },
+          "20": {
+            "observed": 0.02577,
+            "theory": 0.02608
+          },
+          "30": {
+            "observed": 0.00459,
+            "theory": 0.00421
+          }
+        },
+        "chi2_bins": [
+          2697,
+          2370,
+          1894,
+          1557,
+          1344,
+          1079,
+          1681,
+          1239,
+          828,
+          833,
+          620,
+          253,
+          98,
+          76
+        ],
+        "expected_bins": [
+          2761.5,
+          2301.25,
+          1917.71,
+          1598.09,
+          1331.74,
+          1109.78,
+          1695.5,
+          1177.43,
+          817.66,
+          782.9,
+          643.23,
+          258.5,
+          103.89,
+          69.8
+        ],
+        "min_expected_bin": 69.8,
+        "chi2": 14.3964,
+        "df": 13,
+        "p_value": 0.346531,
+        "pass_geometric_at_0.05": true
+      }
+    ],
+    "worst_p_value": 0.27316,
+    "worst_p_face": 2,
+    "min_p_bonferroni_threshold": 0.005,
+    "any_face_fails_at_0.05": false,
+    "any_face_fails_bonferroni": false
+  },
+  "control_group": {
+    "file": "dice_control_urandom.txt",
+    "generation": "os.urandom bytes + rejection sampling (accept b<252, die=(b%6)+1), independent fresh entropy, no pulsar salt or raw data reused",
+    "bytes_consumed": 131072,
+    "bytes_discarded_by_rejection": 2085,
+    "stats": {
+      "n": 100000,
+      "counts": {
+        "1": 16647,
+        "2": 16842,
+        "3": 16701,
+        "4": 16531,
+        "5": 16645,
+        "6": 16634
+      },
+      "mean": 3.49587,
+      "variance": 2.9166121092210924,
+      "chi2": 3.1349599999999995,
+      "chi2_df": 5,
+      "chi2_p": 0.6791879513028611,
+      "autocorr_lags_1_10": {
+        "1": -0.00058,
+        "2": -4e-05,
+        "3": 0.00269,
+        "4": 0.00176,
+        "5": -0.00105,
+        "6": 0.00081,
+        "7": -0.00266,
+        "8": -0.00152,
+        "9": 0.00024,
+        "10": 0.00336
+      },
+      "max_abs_acf_lag_1_10": 0.00336,
+      "acf_ci95_bound": 0.0062,
+      "ljung_box_Q": 3.3206,
+      "ljung_box_df": 10,
+      "ljung_box_p": 0.972842,
+      "runs_observed": 49987,
+      "runs_expected": 50000.28,
+      "runs_z": -0.084,
+      "runs_p": 0.933073,
+      "transition_matrix": [
+        [
+          2807,
+          2831,
+          2812,
+          2707,
+          2749,
+          2741
+        ],
+        [
+          2774,
+          2745,
+          2853,
+          2774,
+          2898,
+          2798
+        ],
+        [
+          2786,
+          2811,
+          2778,
+          2768,
+          2790,
+          2768
+        ],
+        [
+          2735,
+          2804,
+          2736,
+          2758,
+          2734,
+          2764
+        ],
+        [
+          2766,
+          2774,
+          2749,
+          2777,
+          2763,
+          2815
+        ],
+        [
+          2779,
+          2877,
+          2773,
+          2747,
+          2710,
+          2748
+        ]
+      ],
+      "transition_2gram_chi2": 21.8978,
+      "transition_2gram_df": 35,
+      "transition_2gram_p": 0.958818
+    }
+  },
+  "pulsar_group_stats": {
+    "n": 100000,
+    "counts": {
+      "1": 16686,
+      "2": 16898,
+      "3": 16592,
+      "4": 16507,
+      "5": 16747,
+      "6": 16570
+    },
+    "mean": 3.49441,
+    "variance": 2.918257934479345,
+    "chi2": 6.045319999999999,
+    "chi2_df": 5,
+    "chi2_p": 0.30183403517681745,
+    "autocorr_lags_1_10": {
+      "1": -0.00451,
+      "2": 0.00057,
+      "3": -0.00491,
+      "4": -0.00386,
+      "5": 0.00126,
+      "6": -0.00544,
+      "7": -0.00136,
+      "8": 0.00163,
+      "9": 0.00086,
+      "10": 0.00386
+    },
+    "max_abs_acf_lag_1_10": 0.00544,
+    "acf_ci95_bound": 0.0062,
+    "ljung_box_Q": 11.1025,
+    "ljung_box_df": 10,
+    "ljung_box_p": 0.349586,
+    "runs_observed": 50142,
+    "runs_expected": 50000.38,
+    "runs_z": 0.8957,
+    "runs_p": 0.370415,
+    "transition_matrix": [
+      [
+        2739,
+        2782,
+        2698,
+        2843,
+        2810,
+        2813
+      ],
+      [
+        2822,
+        2854,
+        2821,
+        2820,
+        2769,
+        2812
+      ],
+      [
+        2765,
+        2779,
+        2845,
+        2719,
+        2802,
+        2682
+      ],
+      [
+        2803,
+        2778,
+        2703,
+        2693,
+        2745,
+        2785
+      ],
+      [
+        2763,
+        2877,
+        2785,
+        2712,
+        2829,
+        2781
+      ],
+      [
+        2794,
+        2828,
+        2740,
+        2719,
+        2792,
+        2697
+      ]
+    ],
+    "transition_2gram_chi2": 32.7584,
+    "transition_2gram_df": 35,
+    "transition_2gram_p": 0.576772
+  },
+  "comparison": {
+    "side_by_side": {
+      "pulsar": {
+        "counts": {
+          "1": 16686,
+          "2": 16898,
+          "3": 16592,
+          "4": 16507,
+          "5": 16747,
+          "6": 16570
+        },
+        "chi2": 6.0453,
+        "chi2_p": 0.301834,
+        "max_abs_acf_lag_1_10": 0.00544,
+        "ljung_box_Q": 11.1025,
+        "ljung_box_p": 0.349586,
+        "runs_z": 0.8957,
+        "runs_p": 0.370415,
+        "transition_2gram_chi2": 32.7584,
+        "transition_2gram_p": 0.576772
+      },
+      "control_urandom": {
+        "counts": {
+          "1": 16647,
+          "2": 16842,
+          "3": 16701,
+          "4": 16531,
+          "5": 16645,
+          "6": 16634
+        },
+        "chi2": 3.135,
+        "chi2_p": 0.679188,
+        "max_abs_acf_lag_1_10": 0.00336,
+        "ljung_box_Q": 3.3206,
+        "ljung_box_p": 0.972842,
+        "runs_z": -0.084,
+        "runs_p": 0.933073,
+        "transition_2gram_chi2": 21.8978,
+        "transition_2gram_p": 0.958818
+      }
+    },
+    "two_sample_tests": {
+      "contingency_2x6_chi2": 0.9478,
+      "contingency_2x6_df": 5,
+      "contingency_2x6_p": 0.966665,
+      "ks_2samp_statistic": 0.00095,
+      "ks_2samp_p": 1.0,
+      "transition_matrix_6x6x2_chi2": 25.9041,
+      "transition_matrix_6x6x2_df": 35,
+      "transition_matrix_6x6x2_p": 0.868045,
+      "distinguishable_at_0.05": false
+    },
+    "conclusion": "脉冲星组与 os.urandom 对照组在所有比较维度上均无统计显著差异（列联表卡方、KS、转移矩阵卡方 p 值均 > 0.05），在噪声范围内不可区分；这与脉冲星熵源经 SHA-256 计数器模式白化后的均匀随机行为预期一致。"
+  },
+  "commitment": {
+    "algorithm": "SHA-256",
+    "note": "Hashes of final result files computed after all experiments; original dice_output.txt and report.json were only read, never modified.",
+    "sha256": {
+      "dice_output.txt": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+      "dice_control_urandom.txt": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+      "report.json": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143"
+    }
+  },
+  "generated_at_utc": "2026-12-23T13:52:49Z",
+  "generated_at_local_utc8": "2026-12-23 21:52:49 UTC+8"
+}

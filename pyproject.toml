@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightyear-moment"
+version = "1.0.0"
+description = "光年一瞬 / Lightyear Moment — experimental physical-entropy RNG from first-hand raw pulsar observations (not timing residuals)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "光年一瞬 / lightyear-moment contributors" },
+]
+keywords = [
+  "pulsar",
+  "psrfits",
+  "physical entropy",
+  "randomness",
+  "anniversary",
+  "lightyear-moment",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+# Optional online catalogue helper. Offline mode uses the curated real-pulsar
+# table in lightyear_moment.anchor and requires no network access.
+catalogue = [
+  "psrqpy>=1.2",
+]
+
+[project.scripts]
+lightyear-moment = "lightyear_moment.cli:main"
+pulsar-entropy = "lightyear_moment.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lightyear_moment*", "pulsar_entropy*"]
+exclude = ["tests*", "docs*", "legacy*", "scripts*"]
+
+[tool.setuptools.package-data]
+"lightyear_moment" = ["py.typed"]
+"pulsar_entropy" = ["data/downloads/*.json"]

@@ -1,0 +1,3580 @@
+{
+  "stage": "stage3_decimal_validation",
+  "package": "pulsar_entropy",
+  "package_version": "0.3.0-stage3",
+  "generated_at_utc": "2026-12-23T14:47:56Z",
+  "python": "3.12.11",
+  "inputs": {
+    "pulsar": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/stage2_decimal_100000.txt",
+      "sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+      "n": 100000,
+      "role": "stage-2 pulsar raw-observation derived decimal sequence (whitened with an in-memory private salt; salt not persisted)"
+    },
+    "control": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/decimal_control_urandom.txt",
+      "sha256": "4f870915e38a1e7406c164266ddf9462606eb218cb78b1ef1a84bc11617edc99",
+      "n": 100000,
+      "role": "independent os.urandom decimal control using identical rejection sampling b<250 -> b%10; no pulsar salt/raw data reused"
+    }
+  },
+  "control_generation": {
+    "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/decimal_control_urandom.txt",
+    "n": 100000,
+    "sha256": "4f870915e38a1e7406c164266ddf9462606eb218cb78b1ef1a84bc11617edc99",
+    "entropy_source": "os.urandom (fresh independent OS CSPRNG stream; no pulsar salt or raw data reused)",
+    "mapping": "b<250 accepted; digit=b%10 (byte b>=250 rejected and redrawn)",
+    "bytes_consumed": 102360,
+    "bytes_discarded": 2360,
+    "bytes_accepted": 100000,
+    "discard_rate_empirical": 0.023055881203595155,
+    "rejection_acceptance_theory": 0.9765625,
+    "fresh_os_urandom_draws": 1,
+    "salt_used": false,
+    "created_this_run": true
+  },
+  "method_notes": {
+    "frequency": "0..9 counts, Pearson chi-square df=9; critical value computed with scipy.stats.chi2.ppf(0.95, 9)",
+    "bigram": "10x10 adjacent pair counts; overall chi-square df=99; per-row chi-square df=9",
+    "trigram": "run only when n >= 500000; otherwise explicitly marked insufficient and 2-gram retained",
+    "segments": "contiguous 10-segment split; per-segment 0..9 chi-square; Bonferroni alpha=0.005 critical computed by scipy; mean/variance ranges and linear trend p-values",
+    "gaps": "per-digit geometric gap p=0.1 (mean 9, variance 90) binned chi-square df=13; worst p-value reported",
+    "autocorrelation": "digits treated as numeric 0..9; lag 1..10 sample autocorrelation and Ljung-Box Q up to lag 10",
+    "runs": "digit >=5 vs <5 Wald-Wolfowitz two-sided runs test with normal approximation",
+    "multiple_testing_caveat": "Several related tests are reported; individual p-values are not a proof of randomness and multiple comparisons raise family-wise error risk."
+  },
+  "pulsar_validation": {
+    "n": 100000,
+    "alpha": 0.05,
+    "frequencies": {
+      "n": 100000,
+      "counts": {
+        "0": 10089,
+        "1": 10031,
+        "2": 9972,
+        "3": 10034,
+        "4": 9922,
+        "5": 10000,
+        "6": 9926,
+        "7": 10052,
+        "8": 10029,
+        "9": 9945
+      },
+      "counts_list": [
+        10089,
+        10031,
+        9972,
+        10034,
+        9922,
+        10000,
+        9926,
+        10052,
+        10029,
+        9945
+      ],
+      "expected_per_digit": 10000.0,
+      "min_count": 9922,
+      "max_count": 10089,
+      "chi_square": {
+        "statistic": 2.8952,
+        "df": 9,
+        "p_value": 0.9683052334267971,
+        "alpha": 0.05,
+        "critical_value_alpha_0.05": 16.918977604620448,
+        "pass_at_0.05": true,
+        "min_expected": 10000.0,
+        "note": "Pearson chi-square goodness-of-fit against discrete uniform on 0..9"
+      }
+    },
+    "bigram": {
+      "n_pairs": 99999,
+      "table_shape": [
+        10,
+        10
+      ],
+      "counts_matrix": [
+        [
+          1036,
+          970,
+          993,
+          1010,
+          995,
+          1016,
+          1038,
+          993,
+          1015,
+          1023
+        ],
+        [
+          963,
+          1083,
+          1009,
+          978,
+          1002,
+          942,
+          1031,
+          1004,
+          1010,
+          1009
+        ],
+        [
+          1035,
+          1021,
+          977,
+          977,
+          967,
+          1014,
+          950,
+          995,
+          1030,
+          1006
+        ],
+        [
+          1031,
+          925,
+          1002,
+          986,
+          1039,
+          1009,
+          975,
+          1022,
+          1013,
+          1032
+        ],
+        [
+          1008,
+          990,
+          1038,
+          1000,
+          939,
+          1022,
+          967,
+          1025,
+          947,
+          986
+        ],
+        [
+          989,
+          1035,
+          959,
+          1055,
+          993,
+          967,
+          1000,
+          983,
+          1038,
+          981
+        ],
+        [
+          1014,
+          1043,
+          984,
+          977,
+          969,
+          1011,
+          984,
+          996,
+          974,
+          973
+        ],
+        [
+          997,
+          1036,
+          994,
+          1021,
+          986,
+          963,
+          1006,
+          1051,
+          1000,
+          998
+        ],
+        [
+          1018,
+          983,
+          1014,
+          1016,
+          1022,
+          1018,
+          969,
+          1031,
+          975,
+          983
+        ],
+        [
+          998,
+          945,
+          1002,
+          1013,
+          1010,
+          1038,
+          1006,
+          952,
+          1027,
+          954
+        ]
+      ],
+      "expected_per_cell_uniform": 999.99,
+      "overall": {
+        "statistic": 82.41581415814159,
+        "df": 99,
+        "p_value": 0.8856260036673091,
+        "alpha": 0.05,
+        "critical_value_alpha_0.05": 123.2252214533618,
+        "pass_at_0.05": true,
+        "min_expected": 999.99,
+        "note": "10x10 pair-cell Pearson chi-square against uniform pair probabilities"
+      },
+      "per_row": [
+        {
+          "from_digit": 0,
+          "row_total": 10089,
+          "counts": [
+            1036,
+            970,
+            993,
+            1010,
+            995,
+            1016,
+            1038,
+            993,
+            1015,
+            1023
+          ],
+          "expected_per_cell": 1008.9,
+          "chi_square": 4.044900386559619,
+          "df": 9,
+          "p_value": 0.9084324918996484,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1008.9
+        },
+        {
+          "from_digit": 1,
+          "row_total": 10031,
+          "counts": [
+            963,
+            1083,
+            1009,
+            978,
+            1002,
+            942,
+            1031,
+            1004,
+            1010,
+            1009
+          ],
+          "expected_per_cell": 1003.1,
+          "chi_square": 13.211942976772006,
+          "df": 9,
+          "p_value": 0.15324824032664908,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1003.1
+        },
+        {
+          "from_digit": 2,
+          "row_total": 9972,
+          "counts": [
+            1035,
+            1021,
+            977,
+            977,
+            967,
+            1014,
+            950,
+            995,
+            1030,
+            1006
+          ],
+          "expected_per_cell": 997.2,
+          "chi_square": 7.412354592860007,
+          "df": 9,
+          "p_value": 0.5942694281034262,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 997.2
+        },
+        {
+          "from_digit": 3,
+          "row_total": 10034,
+          "counts": [
+            1031,
+            925,
+            1002,
+            986,
+            1039,
+            1009,
+            975,
+            1022,
+            1013,
+            1032
+          ],
+          "expected_per_cell": 1003.4,
+          "chi_square": 10.538568865856092,
+          "df": 9,
+          "p_value": 0.3086670903821233,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1003.4
+        },
+        {
+          "from_digit": 4,
+          "row_total": 9922,
+          "counts": [
+            1008,
+            990,
+            1038,
+            1000,
+            939,
+            1022,
+            967,
+            1025,
+            947,
+            986
+          ],
+          "expected_per_cell": 992.2,
+          "chi_square": 10.00161257810925,
+          "df": 9,
+          "p_value": 0.3503546804452861,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 992.2
+        },
+        {
+          "from_digit": 5,
+          "row_total": 10000,
+          "counts": [
+            989,
+            1035,
+            959,
+            1055,
+            993,
+            967,
+            1000,
+            983,
+            1038,
+            981
+          ],
+          "expected_per_cell": 1000.0,
+          "chi_square": 9.283999999999999,
+          "df": 9,
+          "p_value": 0.4114823570435015,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1000.0
+        },
+        {
+          "from_digit": 6,
+          "row_total": 9925,
+          "counts": [
+            1014,
+            1043,
+            984,
+            977,
+            969,
+            1011,
+            984,
+            996,
+            974,
+            973
+          ],
+          "expected_per_cell": 992.5,
+          "chi_square": 5.06448362720403,
+          "df": 9,
+          "p_value": 0.8286512034687241,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 992.5
+        },
+        {
+          "from_digit": 7,
+          "row_total": 10052,
+          "counts": [
+            997,
+            1036,
+            994,
+            1021,
+            986,
+            963,
+            1006,
+            1051,
+            1000,
+            998
+          ],
+          "expected_per_cell": 1005.2,
+          "chi_square": 5.688022284122562,
+          "df": 9,
+          "p_value": 0.7706905112694193,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1005.2
+        },
+        {
+          "from_digit": 8,
+          "row_total": 10029,
+          "counts": [
+            1018,
+            983,
+            1014,
+            1016,
+            1022,
+            1018,
+            969,
+            1031,
+            975,
+            983
+          ],
+          "expected_per_cell": 1002.9,
+          "chi_square": 4.6115265729384785,
+          "df": 9,
+          "p_value": 0.8667736611157356,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1002.9
+        },
+        {
+          "from_digit": 9,
+          "row_total": 9945,
+          "counts": [
+            998,
+            945,
+            1002,
+            1013,
+            1010,
+            1038,
+            1006,
+            952,
+            1027,
+            954
+          ],
+          "expected_per_cell": 994.5,
+          "chi_square": 9.681749622926093,
+          "df": 9,
+          "p_value": 0.3768582881877289,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 994.5
+        }
+      ],
+      "min_row_p_value": 0.15324824032664908,
+      "per_row_note": "Each row tests uniformity of the next digit conditional on the current digit (df=9; 10 rows -> see multiple-testing caveat)."
+    },
+    "trigram": {
+      "run": false,
+      "required_min_samples": 500000,
+      "n": 100000,
+      "reason": "样本量不足，仅保留 2-gram",
+      "reason_en": "Insufficient sample size for 3-gram; 2-gram retained only."
+    },
+    "segment_stability": {
+      "requested_segments": 10,
+      "actual_segments": 10,
+      "segment_sizes": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "bonferroni": {
+        "family_alpha": 0.05,
+        "alpha_bonferroni": 0.005,
+        "df": 9,
+        "critical_value": 23.589350781257387,
+        "computed_with": "scipy.stats.chi2.ppf(1 - alpha/n_segments, df=9)"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "start_index_1based": 1,
+          "end_index_1based": 10000,
+          "n": 10000,
+          "counts": {
+            "0": 1040,
+            "1": 964,
+            "2": 965,
+            "3": 1031,
+            "4": 1014,
+            "5": 1012,
+            "6": 1004,
+            "7": 1006,
+            "8": 987,
+            "9": 977
+          },
+          "counts_list": [
+            1040,
+            964,
+            965,
+            1031,
+            1014,
+            1012,
+            1004,
+            1006,
+            987,
+            977
+          ],
+          "mean": 4.4858,
+          "variance": 8.21459836,
+          "chi_square": 6.172,
+          "df": 9,
+          "p_value": 0.7225880210024894,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 2,
+          "start_index_1based": 10001,
+          "end_index_1based": 20000,
+          "n": 10000,
+          "counts": {
+            "0": 1013,
+            "1": 984,
+            "2": 1036,
+            "3": 1009,
+            "4": 1003,
+            "5": 996,
+            "6": 986,
+            "7": 992,
+            "8": 975,
+            "9": 1006
+          },
+          "counts_list": [
+            1013,
+            984,
+            1036,
+            1009,
+            1003,
+            996,
+            986,
+            992,
+            975,
+            1006
+          ],
+          "mean": 4.4789,
+          "variance": 8.254154790000001,
+          "chi_square": 2.748,
+          "df": 9,
+          "p_value": 0.9734539925450417,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 3,
+          "start_index_1based": 20001,
+          "end_index_1based": 30000,
+          "n": 10000,
+          "counts": {
+            "0": 978,
+            "1": 1055,
+            "2": 1015,
+            "3": 1009,
+            "4": 946,
+            "5": 1025,
+            "6": 984,
+            "7": 1019,
+            "8": 961,
+            "9": 1008
+          },
+          "counts_list": [
+            978,
+            1055,
+            1015,
+            1009,
+            946,
+            1025,
+            984,
+            1019,
+            961,
+            1008
+          ],
+          "mean": 4.4818,
+          "variance": 8.25986876,
+          "chi_square": 9.558,
+          "df": 9,
+          "p_value": 0.3874367617742376,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 4,
+          "start_index_1based": 30001,
+          "end_index_1based": 40000,
+          "n": 10000,
+          "counts": {
+            "0": 1010,
+            "1": 984,
+            "2": 1016,
+            "3": 1037,
+            "4": 1028,
+            "5": 970,
+            "6": 971,
+            "7": 986,
+            "8": 984,
+            "9": 1014
+          },
+          "counts_list": [
+            1010,
+            984,
+            1016,
+            1037,
+            1028,
+            970,
+            971,
+            986,
+            984,
+            1014
+          ],
+          "mean": 4.4815,
+          "variance": 8.26205775,
+          "chi_square": 5.154,
+          "df": 9,
+          "p_value": 0.820682299283296,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 5,
+          "start_index_1based": 40001,
+          "end_index_1based": 50000,
+          "n": 10000,
+          "counts": {
+            "0": 976,
+            "1": 1043,
+            "2": 945,
+            "3": 983,
+            "4": 974,
+            "5": 1004,
+            "6": 1028,
+            "7": 976,
+            "8": 1067,
+            "9": 1004
+          },
+          "counts_list": [
+            976,
+            1043,
+            945,
+            983,
+            974,
+            1004,
+            1028,
+            976,
+            1067,
+            1004
+          ],
+          "mean": 4.537,
+          "variance": 8.295430999999999,
+          "chi_square": 12.296000000000001,
+          "df": 9,
+          "p_value": 0.19713192827432152,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 6,
+          "start_index_1based": 50001,
+          "end_index_1based": 60000,
+          "n": 10000,
+          "counts": {
+            "0": 1056,
+            "1": 985,
+            "2": 998,
+            "3": 941,
+            "4": 967,
+            "5": 1036,
+            "6": 989,
+            "7": 1027,
+            "8": 1012,
+            "9": 989
+          },
+          "counts_list": [
+            1056,
+            985,
+            998,
+            941,
+            967,
+            1036,
+            989,
+            1027,
+            1012,
+            989
+          ],
+          "mean": 4.4972,
+          "variance": 8.33739216,
+          "chi_square": 10.346,
+          "df": 9,
+          "p_value": 0.32320743131005186,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 7,
+          "start_index_1based": 60001,
+          "end_index_1based": 70000,
+          "n": 10000,
+          "counts": {
+            "0": 1000,
+            "1": 1040,
+            "2": 1000,
+            "3": 1038,
+            "4": 981,
+            "5": 926,
+            "6": 984,
+            "7": 1056,
+            "8": 1012,
+            "9": 963
+          },
+          "counts_list": [
+            1000,
+            1040,
+            1000,
+            1038,
+            981,
+            926,
+            984,
+            1056,
+            1012,
+            963
+          ],
+          "mean": 4.4767,
+          "variance": 8.27585711,
+          "chi_square": 13.786,
+          "df": 9,
+          "p_value": 0.13014384639717136,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 8,
+          "start_index_1based": 70001,
+          "end_index_1based": 80000,
+          "n": 10000,
+          "counts": {
+            "0": 1011,
+            "1": 1020,
+            "2": 1022,
+            "3": 998,
+            "4": 1016,
+            "5": 1044,
+            "6": 974,
+            "7": 988,
+            "8": 990,
+            "9": 937
+          },
+          "counts_list": [
+            1011,
+            1020,
+            1022,
+            998,
+            1016,
+            1044,
+            974,
+            988,
+            990,
+            937
+          ],
+          "mean": 4.4455,
+          "variance": 8.155429750000001,
+          "chi_square": 8.09,
+          "df": 9,
+          "p_value": 0.5251024869918669,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 9,
+          "start_index_1based": 80001,
+          "end_index_1based": 90000,
+          "n": 10000,
+          "counts": {
+            "0": 987,
+            "1": 993,
+            "2": 1028,
+            "3": 980,
+            "4": 978,
+            "5": 963,
+            "6": 987,
+            "7": 1016,
+            "8": 1026,
+            "9": 1042
+          },
+          "counts_list": [
+            987,
+            993,
+            1028,
+            980,
+            978,
+            963,
+            987,
+            1016,
+            1026,
+            1042
+          ],
+          "mean": 4.5336,
+          "variance": 8.34947104,
+          "chi_square": 6.12,
+          "df": 9,
+          "p_value": 0.7278506992125441,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 10,
+          "start_index_1based": 90001,
+          "end_index_1based": 100000,
+          "n": 10000,
+          "counts": {
+            "0": 1018,
+            "1": 963,
+            "2": 947,
+            "3": 1008,
+            "4": 1015,
+            "5": 1024,
+            "6": 1019,
+            "7": 986,
+            "8": 1015,
+            "9": 1005
+          },
+          "counts_list": [
+            1018,
+            963,
+            947,
+            1008,
+            1015,
+            1024,
+            1019,
+            986,
+            1015,
+            1005
+          ],
+          "mean": 4.5242,
+          "variance": 8.234214360000001,
+          "chi_square": 6.174,
+          "df": 9,
+          "p_value": 0.7223852350779751,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        }
+      ],
+      "any_segment_exceeds_bonferroni": false,
+      "n_segments_exceeding_bonferroni": 0,
+      "mean_range": [
+        4.4455,
+        4.537
+      ],
+      "variance_range": [
+        8.155429750000001,
+        8.34947104
+      ],
+      "mean_trend": {
+        "slope_per_segment": 0.002986666666666677,
+        "intercept": 4.48078,
+        "r_value": 0.3113643778606352,
+        "p_value": 0.38117014620508494,
+        "stderr": 0.0032227696852931407,
+        "alpha": 0.05,
+        "pass_at_0.05": true
+      },
+      "variance_trend": {
+        "slope_per_segment": 0.002454072363636393,
+        "intercept": 8.252804182363636,
+        "r_value": 0.13077334745396807,
+        "p_value": 0.718775525597375,
+        "stderr": 0.006577751002583469,
+        "alpha": 0.05,
+        "pass_at_0.05": true
+      },
+      "trend_p_value": 0.38117014620508494,
+      "trend_note": "Linear regression of per-segment mean digit vs segment order (two-sided test of zero slope); variance trend also reported."
+    },
+    "gap_test": {
+      "definition": "gap = number of other digits strictly between two consecutive occurrences of digit d (supports 0,1,2,...)",
+      "theoretical": {
+        "distribution": "geometric with p=0.1",
+        "pmf": "P(G=g)=0.1*0.9^g, g>=0",
+        "mean": 9.0,
+        "variance": 90.0
+      },
+      "bins": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10-14",
+        "15-19",
+        "20-29",
+        ">=30"
+      ],
+      "bin_edges_inclusive": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          30,
+          null
+        ]
+      ],
+      "df": 13,
+      "alpha": 0.05,
+      "critical_value_alpha_0.05": 22.362032494826934,
+      "per_digit": [
+        {
+          "digit": 0,
+          "n_occurrences": 10089,
+          "n_gaps": 10088,
+          "mean_gap": 8.912371134020619,
+          "variance_gap": 87.08133783529682,
+          "observed_bins": [
+            1036,
+            924,
+            800,
+            718,
+            683,
+            620,
+            507,
+            486,
+            451,
+            367,
+            1437,
+            841,
+            797,
+            421
+          ],
+          "expected_bins": [
+            1008.7999999999997,
+            907.9199999999997,
+            817.1279999999996,
+            735.4152000000007,
+            661.8736799999995,
+            595.6863120000002,
+            536.1176807999997,
+            482.5059127199998,
+            434.2553214480001,
+            390.8297893031999,
+            1440.4383631579813,
+            850.5644490611562,
+            798.8232868292822,
+            427.6420046803814
+          ],
+          "min_expected": 390.8297893031999,
+          "chi_square": 7.384779392951737,
+          "df": 13,
+          "p_value": 0.8812491987570965,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 1,
+          "n_occurrences": 10031,
+          "n_gaps": 10030,
+          "mean_gap": 8.96889332003988,
+          "variance_gap": 89.178693391411,
+          "observed_bins": [
+            1083,
+            850,
+            798,
+            741,
+            605,
+            589,
+            520,
+            486,
+            448,
+            402,
+            1488,
+            834,
+            774,
+            412
+          ],
+          "expected_bins": [
+            1002.9999999999998,
+            902.6999999999997,
+            812.4299999999996,
+            731.1870000000008,
+            658.0682999999995,
+            592.2614700000001,
+            533.0353229999997,
+            479.7317906999998,
+            431.7586116300001,
+            388.5827504669999,
+            1432.1566992936707,
+            845.6742093659196,
+            794.2305280429918,
+            425.18331750041887
+          ],
+          "min_expected": 388.5827504669999,
+          "chi_square": 18.880630376912347,
+          "df": 13,
+          "p_value": 0.12685148525113468,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 2,
+          "n_occurrences": 9972,
+          "n_gaps": 9971,
+          "mean_gap": 9.025173001704944,
+          "variance_gap": 89.3592098662694,
+          "observed_bins": [
+            977,
+            866,
+            797,
+            714,
+            688,
+            613,
+            560,
+            460,
+            413,
+            388,
+            1419,
+            898,
+            770,
+            408
+          ],
+          "expected_bins": [
+            997.0999999999998,
+            897.3899999999996,
+            807.6509999999996,
+            726.8859000000008,
+            654.1973099999994,
+            588.7775790000002,
+            529.8998210999997,
+            476.9098389899998,
+            429.2188550910001,
+            386.29696958189993,
+            1423.732248121355,
+            840.699655193179,
+            789.5585837603859,
+            422.6822391621811
+          ],
+          "min_expected": 386.29696958189993,
+          "chi_square": 12.460632880138194,
+          "df": 13,
+          "p_value": 0.49028127403905997,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 3,
+          "n_occurrences": 10034,
+          "n_gaps": 10033,
+          "mean_gap": 8.96601215987242,
+          "variance_gap": 86.80149607759559,
+          "observed_bins": [
+            986,
+            870,
+            845,
+            749,
+            658,
+            601,
+            539,
+            489,
+            421,
+            374,
+            1425,
+            843,
+            841,
+            392
+          ],
+          "expected_bins": [
+            1003.2999999999997,
+            902.9699999999997,
+            812.6729999999997,
+            731.4057000000007,
+            658.2651299999994,
+            592.4386170000001,
+            533.1947552999998,
+            479.8752797699998,
+            431.8877517930001,
+            388.6989766136999,
+            1432.5850612176869,
+            845.9271527984318,
+            794.4680845319377,
+            425.3104909752445
+          ],
+          "min_expected": 388.6989766136999,
+          "chi_square": 9.7867148981329,
+          "df": 13,
+          "p_value": 0.7112755018916672,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 4,
+          "n_occurrences": 9922,
+          "n_gaps": 9921,
+          "mean_gap": 9.074286866243321,
+          "variance_gap": 89.96252903735297,
+          "observed_bins": [
+            939,
+            892,
+            837,
+            722,
+            642,
+            567,
+            531,
+            449,
+            445,
+            392,
+            1424,
+            859,
+            806,
+            416
+          ],
+          "expected_bins": [
+            992.0999999999998,
+            892.8899999999996,
+            803.6009999999997,
+            723.2409000000008,
+            650.9168099999995,
+            585.8251290000002,
+            527.2426160999997,
+            474.5183544899998,
+            427.0665190410001,
+            384.35986713689994,
+            1416.5928827210876,
+            836.4839313179749,
+            785.5993089446182,
+            420.5626812484203
+          ],
+          "min_expected": 384.35986713689994,
+          "chi_square": 8.488381282071895,
+          "df": 13,
+          "p_value": 0.8103934864198391,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 5,
+          "n_occurrences": 10000,
+          "n_gaps": 9999,
+          "mean_gap": 8.998299829982999,
+          "variance_gap": 88.62775988569956,
+          "observed_bins": [
+            967,
+            886,
+            811,
+            761,
+            644,
+            588,
+            565,
+            470,
+            405,
+            420,
+            1419,
+            845,
+            807,
+            411
+          ],
+          "expected_bins": [
+            999.8999999999997,
+            899.9099999999997,
+            809.9189999999996,
+            728.9271000000008,
+            656.0343899999995,
+            590.4309510000002,
+            531.3878558999997,
+            478.2490703099998,
+            430.4241632790001,
+            387.3817469510999,
+            1427.7302927455048,
+            843.0604605632931,
+            791.7757776572158,
+            423.86919159388714
+          ],
+          "min_expected": 387.3817469510999,
+          "chi_square": 10.198885558838345,
+          "df": 13,
+          "p_value": 0.6775955255029418,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 6,
+          "n_occurrences": 9926,
+          "n_gaps": 9925,
+          "mean_gap": 9.07506297229219,
+          "variance_gap": 93.13703557537957,
+          "observed_bins": [
+            984,
+            877,
+            817,
+            695,
+            657,
+            601,
+            486,
+            504,
+            447,
+            387,
+            1412,
+            858,
+            772,
+            428
+          ],
+          "expected_bins": [
+            992.4999999999998,
+            893.2499999999997,
+            803.9249999999996,
+            723.5325000000007,
+            651.1792499999995,
+            586.0613250000001,
+            527.4551924999997,
+            474.7096732499998,
+            427.2387059250001,
+            384.5148353324999,
+            1417.1640319531089,
+            836.8211892279912,
+            785.9160509298796,
+            420.7322458815211
+          ],
+          "min_expected": 384.5148353324999,
+          "chi_square": 9.061348496498564,
+          "df": 13,
+          "p_value": 0.7682945265400529,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 7,
+          "n_occurrences": 10052,
+          "n_gaps": 10051,
+          "mean_gap": 8.94726892846483,
+          "variance_gap": 89.79803527331474,
+          "observed_bins": [
+            1051,
+            866,
+            833,
+            794,
+            683,
+            511,
+            525,
+            436,
+            438,
+            385,
+            1477,
+            862,
+            787,
+            403
+          ],
+          "expected_bins": [
+            1005.0999999999998,
+            904.5899999999997,
+            814.1309999999996,
+            732.7179000000008,
+            659.4461099999994,
+            593.5014990000002,
+            534.1513490999997,
+            480.7362141899998,
+            432.6625927710001,
+            389.39633349389993,
+            1435.1552327617833,
+            847.4448133935052,
+            795.8934234656141,
+            426.07353182419837
+          ],
+          "min_expected": 389.39633349389993,
+          "chi_square": 28.869066746074328,
+          "df": 13,
+          "p_value": 0.006831622902895114,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": false,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 8,
+          "n_occurrences": 10029,
+          "n_gaps": 10028,
+          "mean_gap": 8.969485440765856,
+          "variance_gap": 90.25734568656506,
+          "observed_bins": [
+            975,
+            929,
+            807,
+            701,
+            670,
+            598,
+            542,
+            463,
+            455,
+            380,
+            1453,
+            895,
+            756,
+            404
+          ],
+          "expected_bins": [
+            1002.7999999999997,
+            902.5199999999996,
+            812.2679999999996,
+            731.0412000000008,
+            657.9370799999995,
+            592.1433720000002,
+            532.9290347999997,
+            479.6361313199998,
+            431.6725181880001,
+            388.50526636919994,
+            1431.8711246776602,
+            845.5055804109114,
+            794.072157050361,
+            425.0985351838684
+          ],
+          "min_expected": 388.50526636919994,
+          "chi_square": 11.355249598239036,
+          "df": 13,
+          "p_value": 0.5810837940305229,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 9,
+          "n_occurrences": 9945,
+          "n_gaps": 9944,
+          "mean_gap": 9.055209171359614,
+          "variance_gap": 91.85445395866086,
+          "observed_bins": [
+            954,
+            887,
+            817,
+            705,
+            670,
+            601,
+            559,
+            462,
+            413,
+            377,
+            1473,
+            796,
+            817,
+            413
+          ],
+          "expected_bins": [
+            994.3999999999997,
+            894.9599999999997,
+            805.4639999999996,
+            724.9176000000008,
+            652.4258399999994,
+            587.1832560000001,
+            528.4649303999997,
+            475.6184373599998,
+            428.0565936240001,
+            385.2509342615999,
+            1419.8769908052107,
+            838.4231643005687,
+            787.4205753598713,
+            421.53767788875024
+          ],
+          "min_expected": 385.2509342615999,
+          "chi_square": 11.501878384330167,
+          "df": 13,
+          "p_value": 0.5688499882823868,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        }
+      ],
+      "overall_mean_gap": 8.9989198919892,
+      "overall_variance_gap": 89.60151898538189,
+      "worst_digit": 7,
+      "worst_p_value": 0.006831622902895114,
+      "worst_chi_square": 28.869066746074328,
+      "worst_direction": "more_long_gaps_or_mixed",
+      "pass_at_0.05": false,
+      "bonferroni_alpha_0.005": 0.005,
+      "pass_bonferroni_alpha_0.005": true,
+      "note": "Ten digits are tested separately; worst p-value controls overall pass at alpha=0.05, Bonferroni threshold alpha=0.005 also reported. Chi-square with fixed theoretical p=0.1 has df=13."
+    },
+    "autocorrelation": {
+      "numeric_encoding": "digits treated as numeric values 0..9",
+      "n": 100000,
+      "max_lag": 10,
+      "lags": [
+        {
+          "lag": 1,
+          "r": -0.0028181509278077895,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.8911775721989365,
+          "p_value_approx": 0.37283391439505287,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 2,
+          "r": 0.0020142514162442763,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 0.6369622255551796,
+          "p_value_approx": 0.5241494490732321,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 3,
+          "r": -0.003014660689061119,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.953319415000579,
+          "p_value_approx": 0.3404282574137648,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 4,
+          "r": 0.002142586034483698,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 0.6775451951836556,
+          "p_value_approx": 0.49806010496636144,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 5,
+          "r": -0.0014562148769007481,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.4604955773628083,
+          "p_value_approx": 0.6451605452497182,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 6,
+          "r": -0.003371977031892664,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -1.066312763855505,
+          "p_value_approx": 0.2862822815452314,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 7,
+          "r": -0.002000768428033148,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.6326985303139431,
+          "p_value_approx": 0.5269305297994229,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 8,
+          "r": -0.008893118052028526,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -2.8122508545169946,
+          "p_value_approx": 0.004919611926360567,
+          "pass_at_0.05_approx": false
+        },
+        {
+          "lag": 9,
+          "r": -0.0006571008730500931,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.2077935411323448,
+          "p_value_approx": 0.8353901759757405,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 10,
+          "r": -0.0019224643744069573,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.60793661436567,
+          "p_value_approx": 0.5432295143837207,
+          "pass_at_0.05_approx": true
+        }
+      ],
+      "degenerate_constant_sequence": false,
+      "ljung_box": {
+        "statistic": 12.639805137997119,
+        "df": 10,
+        "alpha": 0.05,
+        "critical_value_alpha_0.05": 18.307038053275146,
+        "p_value": 0.24451358310855617,
+        "pass_at_0.05": true,
+        "lags_tested": 10,
+        "formula": "Q = n(n+2) * sum_{k=1..m} r_k^2 / (n-k)"
+      }
+    },
+    "runs_test": {
+      "binarization": ">=5 -> 1, <5 -> 0",
+      "n": 100000,
+      "n_ge5": 49952,
+      "n_lt5": 50048,
+      "runs": 50148,
+      "expected_runs": 50000.95392,
+      "variance_runs": 24999.70391752121,
+      "z": 0.9300065747880102,
+      "alpha": 0.05,
+      "p_value": 0.3523676803314938,
+      "pass_at_0.05": true,
+      "note": "Wald-Wolfowitz two-sided normal approximation runs test"
+    },
+    "summary": {
+      "n": 100000,
+      "chi2_p_value": 0.9683052334267971,
+      "chi2_pass_at_0.05": true,
+      "bigram_overall_p_value": 0.8856260036673091,
+      "bigram_overall_pass_at_0.05": true,
+      "bigram_min_row_p_value": 0.15324824032664908,
+      "trigram_run": false,
+      "trigram_p_value": null,
+      "segment_any_exceed_bonferroni": false,
+      "segment_bonferroni_alpha": 0.005,
+      "segment_bonferroni_critical": 23.589350781257387,
+      "segment_mean_trend_p_value": 0.38117014620508494,
+      "segment_variance_trend_p_value": 0.718775525597375,
+      "gap_worst_p_value": 0.006831622902895114,
+      "gap_worst_digit": 7,
+      "gap_pass_at_0.05": false,
+      "ljung_box_p_value": 0.24451358310855617,
+      "ljung_box_pass_at_0.05": true,
+      "runs_p_value": 0.3523676803314938,
+      "runs_pass_at_0.05": true
+    }
+  },
+  "control_validation": {
+    "n": 100000,
+    "alpha": 0.05,
+    "frequencies": {
+      "n": 100000,
+      "counts": {
+        "0": 9984,
+        "1": 10037,
+        "2": 10091,
+        "3": 10037,
+        "4": 10038,
+        "5": 10045,
+        "6": 9922,
+        "7": 10037,
+        "8": 9921,
+        "9": 9888
+      },
+      "counts_list": [
+        9984,
+        10037,
+        10091,
+        10037,
+        10038,
+        10045,
+        9922,
+        10037,
+        9921,
+        9888
+      ],
+      "expected_per_digit": 10000.0,
+      "min_count": 9888,
+      "max_count": 10091,
+      "chi_square": {
+        "statistic": 4.0982,
+        "df": 9,
+        "p_value": 0.9048310699605687,
+        "alpha": 0.05,
+        "critical_value_alpha_0.05": 16.918977604620448,
+        "pass_at_0.05": true,
+        "min_expected": 10000.0,
+        "note": "Pearson chi-square goodness-of-fit against discrete uniform on 0..9"
+      }
+    },
+    "bigram": {
+      "n_pairs": 99999,
+      "table_shape": [
+        10,
+        10
+      ],
+      "counts_matrix": [
+        [
+          963,
+          974,
+          1003,
+          996,
+          1044,
+          1003,
+          1067,
+          1007,
+          961,
+          966
+        ],
+        [
+          1056,
+          953,
+          1017,
+          994,
+          1011,
+          995,
+          1013,
+          1006,
+          1018,
+          974
+        ],
+        [
+          1059,
+          1007,
+          989,
+          1009,
+          1007,
+          1025,
+          982,
+          1047,
+          982,
+          984
+        ],
+        [
+          1002,
+          1092,
+          923,
+          1013,
+          1050,
+          1012,
+          929,
+          1050,
+          982,
+          984
+        ],
+        [
+          967,
+          976,
+          1051,
+          981,
+          1002,
+          1011,
+          1001,
+          1035,
+          989,
+          1025
+        ],
+        [
+          989,
+          1022,
+          1037,
+          1002,
+          982,
+          1023,
+          1025,
+          1005,
+          959,
+          1001
+        ],
+        [
+          1003,
+          998,
+          1061,
+          981,
+          959,
+          1014,
+          939,
+          995,
+          971,
+          1001
+        ],
+        [
+          976,
+          1002,
+          969,
+          1067,
+          959,
+          993,
+          1018,
+          1039,
+          1033,
+          980
+        ],
+        [
+          1023,
+          1021,
+          1010,
+          977,
+          1018,
+          980,
+          978,
+          923,
+          1010,
+          981
+        ],
+        [
+          946,
+          991,
+          1031,
+          1017,
+          1006,
+          989,
+          970,
+          930,
+          1016,
+          992
+        ]
+      ],
+      "expected_per_cell_uniform": 999.99,
+      "overall": {
+        "statistic": 104.36403364033639,
+        "df": 99,
+        "p_value": 0.3366143448015704,
+        "alpha": 0.05,
+        "critical_value_alpha_0.05": 123.2252214533618,
+        "pass_at_0.05": true,
+        "min_expected": 999.99,
+        "note": "10x10 pair-cell Pearson chi-square against uniform pair probabilities"
+      },
+      "per_row": [
+        {
+          "from_digit": 0,
+          "row_total": 9984,
+          "counts": [
+            963,
+            974,
+            1003,
+            996,
+            1044,
+            1003,
+            1067,
+            1007,
+            961,
+            966
+          ],
+          "expected_per_cell": 998.4,
+          "chi_square": 11.22235576923077,
+          "df": 9,
+          "p_value": 0.260775039749289,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 998.4
+        },
+        {
+          "from_digit": 1,
+          "row_total": 10037,
+          "counts": [
+            1056,
+            953,
+            1017,
+            994,
+            1011,
+            995,
+            1013,
+            1006,
+            1018,
+            974
+          ],
+          "expected_per_cell": 1003.7,
+          "chi_square": 6.8587227259141175,
+          "df": 9,
+          "p_value": 0.6518256350028768,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1003.7
+        },
+        {
+          "from_digit": 2,
+          "row_total": 10091,
+          "counts": [
+            1059,
+            1007,
+            989,
+            1009,
+            1007,
+            1025,
+            982,
+            1047,
+            982,
+            984
+          ],
+          "expected_per_cell": 1009.1,
+          "chi_square": 6.630561886829849,
+          "df": 9,
+          "p_value": 0.6755211139658266,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1009.1
+        },
+        {
+          "from_digit": 3,
+          "row_total": 10037,
+          "counts": [
+            1002,
+            1092,
+            923,
+            1013,
+            1050,
+            1012,
+            929,
+            1050,
+            982,
+            984
+          ],
+          "expected_per_cell": 1003.7,
+          "chi_square": 25.101225465776626,
+          "df": 9,
+          "p_value": 0.00286122260015334,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": false,
+          "min_expected": 1003.7
+        },
+        {
+          "from_digit": 4,
+          "row_total": 10038,
+          "counts": [
+            967,
+            976,
+            1051,
+            981,
+            1002,
+            1011,
+            1001,
+            1035,
+            989,
+            1025
+          ],
+          "expected_per_cell": 1003.8,
+          "chi_square": 6.554692169754931,
+          "df": 9,
+          "p_value": 0.6833719326265224,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1003.8
+        },
+        {
+          "from_digit": 5,
+          "row_total": 10045,
+          "counts": [
+            989,
+            1022,
+            1037,
+            1002,
+            982,
+            1023,
+            1025,
+            1005,
+            959,
+            1001
+          ],
+          "expected_per_cell": 1004.5,
+          "chi_square": 4.93827775012444,
+          "df": 9,
+          "p_value": 0.8396551938566011,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1004.5
+        },
+        {
+          "from_digit": 6,
+          "row_total": 9922,
+          "counts": [
+            1003,
+            998,
+            1061,
+            981,
+            959,
+            1014,
+            939,
+            995,
+            971,
+            1001
+          ],
+          "expected_per_cell": 992.2,
+          "chi_square": 10.029832695021165,
+          "df": 9,
+          "p_value": 0.348075488639977,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 992.2
+        },
+        {
+          "from_digit": 7,
+          "row_total": 10036,
+          "counts": [
+            976,
+            1002,
+            969,
+            1067,
+            959,
+            993,
+            1018,
+            1039,
+            1033,
+            980
+          ],
+          "expected_per_cell": 1003.6,
+          "chi_square": 10.925069748903946,
+          "df": 9,
+          "p_value": 0.2808800324146556,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 1003.6
+        },
+        {
+          "from_digit": 8,
+          "row_total": 9921,
+          "counts": [
+            1023,
+            1021,
+            1010,
+            977,
+            1018,
+            980,
+            978,
+            923,
+            1010,
+            981
+          ],
+          "expected_per_cell": 992.1,
+          "chi_square": 8.641165205120451,
+          "df": 9,
+          "p_value": 0.47103482054555057,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 992.1
+        },
+        {
+          "from_digit": 9,
+          "row_total": 9888,
+          "counts": [
+            946,
+            991,
+            1031,
+            1017,
+            1006,
+            989,
+            970,
+            930,
+            1016,
+            992
+          ],
+          "expected_per_cell": 988.8,
+          "chi_square": 9.374595469255665,
+          "df": 9,
+          "p_value": 0.4034385126398976,
+          "critical_value_alpha_0.05": 16.918977604620448,
+          "pass_at_0.05": true,
+          "min_expected": 988.8
+        }
+      ],
+      "min_row_p_value": 0.00286122260015334,
+      "per_row_note": "Each row tests uniformity of the next digit conditional on the current digit (df=9; 10 rows -> see multiple-testing caveat)."
+    },
+    "trigram": {
+      "run": false,
+      "required_min_samples": 500000,
+      "n": 100000,
+      "reason": "样本量不足，仅保留 2-gram",
+      "reason_en": "Insufficient sample size for 3-gram; 2-gram retained only."
+    },
+    "segment_stability": {
+      "requested_segments": 10,
+      "actual_segments": 10,
+      "segment_sizes": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "bonferroni": {
+        "family_alpha": 0.05,
+        "alpha_bonferroni": 0.005,
+        "df": 9,
+        "critical_value": 23.589350781257387,
+        "computed_with": "scipy.stats.chi2.ppf(1 - alpha/n_segments, df=9)"
+      },
+      "segments": [
+        {
+          "segment": 1,
+          "start_index_1based": 1,
+          "end_index_1based": 10000,
+          "n": 10000,
+          "counts": {
+            "0": 992,
+            "1": 1037,
+            "2": 995,
+            "3": 1032,
+            "4": 1027,
+            "5": 1016,
+            "6": 965,
+            "7": 985,
+            "8": 995,
+            "9": 956
+          },
+          "counts_list": [
+            992,
+            1037,
+            995,
+            1032,
+            1027,
+            1016,
+            965,
+            985,
+            995,
+            956
+          ],
+          "mean": 4.456,
+          "variance": 8.169864,
+          "chi_square": 6.878,
+          "df": 9,
+          "p_value": 0.6498197494585103,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 2,
+          "start_index_1based": 10001,
+          "end_index_1based": 20000,
+          "n": 10000,
+          "counts": {
+            "0": 963,
+            "1": 987,
+            "2": 1037,
+            "3": 989,
+            "4": 988,
+            "5": 988,
+            "6": 1033,
+            "7": 994,
+            "8": 943,
+            "9": 1078
+          },
+          "counts_list": [
+            963,
+            987,
+            1037,
+            989,
+            988,
+            988,
+            1033,
+            994,
+            943,
+            1078
+          ],
+          "mean": 4.5322,
+          "variance": 8.26996316,
+          "chi_square": 13.774,
+          "df": 9,
+          "p_value": 0.1305946479503253,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 3,
+          "start_index_1based": 20001,
+          "end_index_1based": 30000,
+          "n": 10000,
+          "counts": {
+            "0": 1035,
+            "1": 1022,
+            "2": 984,
+            "3": 970,
+            "4": 1025,
+            "5": 1000,
+            "6": 969,
+            "7": 1040,
+            "8": 952,
+            "9": 1003
+          },
+          "counts_list": [
+            1035,
+            1022,
+            984,
+            970,
+            1025,
+            1000,
+            969,
+            1040,
+            952,
+            1003
+          ],
+          "mean": 4.4737,
+          "variance": 8.296308309999999,
+          "chi_square": 8.364,
+          "df": 9,
+          "p_value": 0.49792035516183575,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 4,
+          "start_index_1based": 30001,
+          "end_index_1based": 40000,
+          "n": 10000,
+          "counts": {
+            "0": 978,
+            "1": 999,
+            "2": 1025,
+            "3": 1032,
+            "4": 1010,
+            "5": 1038,
+            "6": 973,
+            "7": 988,
+            "8": 1025,
+            "9": 932
+          },
+          "counts_list": [
+            978,
+            999,
+            1025,
+            1032,
+            1010,
+            1038,
+            973,
+            988,
+            1025,
+            932
+          ],
+          "mean": 4.4717,
+          "variance": 8.10679911,
+          "chi_square": 9.8,
+          "df": 9,
+          "p_value": 0.3669177991127526,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 5,
+          "start_index_1based": 40001,
+          "end_index_1based": 50000,
+          "n": 10000,
+          "counts": {
+            "0": 1021,
+            "1": 1014,
+            "2": 1021,
+            "3": 1053,
+            "4": 1002,
+            "5": 992,
+            "6": 1006,
+            "7": 969,
+            "8": 988,
+            "9": 934
+          },
+          "counts_list": [
+            1021,
+            1014,
+            1021,
+            1053,
+            1002,
+            992,
+            1006,
+            969,
+            988,
+            934
+          ],
+          "mean": 4.4312,
+          "variance": 8.163466560000002,
+          "chi_square": 9.452,
+          "df": 9,
+          "p_value": 0.39663850657575006,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 6,
+          "start_index_1based": 50001,
+          "end_index_1based": 60000,
+          "n": 10000,
+          "counts": {
+            "0": 975,
+            "1": 1002,
+            "2": 1032,
+            "3": 1000,
+            "4": 985,
+            "5": 987,
+            "6": 989,
+            "7": 1003,
+            "8": 1036,
+            "9": 991
+          },
+          "counts_list": [
+            975,
+            1002,
+            1032,
+            1000,
+            985,
+            987,
+            989,
+            1003,
+            1036,
+            991
+          ],
+          "mean": 4.5103,
+          "variance": 8.246293909999999,
+          "chi_square": 3.554,
+          "df": 9,
+          "p_value": 0.9382460438084728,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 7,
+          "start_index_1based": 60001,
+          "end_index_1based": 70000,
+          "n": 10000,
+          "counts": {
+            "0": 986,
+            "1": 1005,
+            "2": 1032,
+            "3": 978,
+            "4": 970,
+            "5": 1012,
+            "6": 989,
+            "7": 1037,
+            "8": 981,
+            "9": 1010
+          },
+          "counts_list": [
+            986,
+            1005,
+            1032,
+            978,
+            970,
+            1012,
+            989,
+            1037,
+            981,
+            1010
+          ],
+          "mean": 4.5074,
+          "variance": 8.25994524,
+          "chi_square": 4.723999999999999,
+          "df": 9,
+          "p_value": 0.8576737494863672,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 8,
+          "start_index_1based": 70001,
+          "end_index_1based": 80000,
+          "n": 10000,
+          "counts": {
+            "0": 1017,
+            "1": 951,
+            "2": 988,
+            "3": 1005,
+            "4": 1019,
+            "5": 981,
+            "6": 990,
+            "7": 1044,
+            "8": 999,
+            "9": 1006
+          },
+          "counts_list": [
+            1017,
+            951,
+            988,
+            1005,
+            1019,
+            981,
+            990,
+            1044,
+            999,
+            1006
+          ],
+          "mean": 4.5217,
+          "variance": 8.25372911,
+          "chi_square": 5.654,
+          "df": 9,
+          "p_value": 0.7739854669009317,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 9,
+          "start_index_1based": 80001,
+          "end_index_1based": 90000,
+          "n": 10000,
+          "counts": {
+            "0": 978,
+            "1": 1030,
+            "2": 1023,
+            "3": 996,
+            "4": 1002,
+            "5": 1016,
+            "6": 993,
+            "7": 996,
+            "8": 966,
+            "9": 1000
+          },
+          "counts_list": [
+            978,
+            1030,
+            1023,
+            996,
+            1002,
+            1016,
+            993,
+            996,
+            966,
+            1000
+          ],
+          "mean": 4.481,
+          "variance": 8.210039,
+          "chi_square": 3.41,
+          "df": 9,
+          "p_value": 0.9458033095369932,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        },
+        {
+          "segment": 10,
+          "start_index_1based": 90001,
+          "end_index_1based": 100000,
+          "n": 10000,
+          "counts": {
+            "0": 1039,
+            "1": 990,
+            "2": 954,
+            "3": 982,
+            "4": 1010,
+            "5": 1015,
+            "6": 1015,
+            "7": 981,
+            "8": 1036,
+            "9": 978
+          },
+          "counts_list": [
+            1039,
+            990,
+            954,
+            982,
+            1010,
+            1015,
+            1015,
+            981,
+            1036,
+            978
+          ],
+          "mean": 4.5006,
+          "variance": 8.275599640000001,
+          "chi_square": 6.752,
+          "df": 9,
+          "p_value": 0.6629218756696096,
+          "pass_at_0.05": true,
+          "alpha_bonferroni": 0.005,
+          "critical_value_alpha_bonferroni": 23.589350781257387,
+          "exceeds_bonferroni": false
+        }
+      ],
+      "any_segment_exceeds_bonferroni": false,
+      "n_segments_exceeding_bonferroni": 0,
+      "mean_range": [
+        4.4312,
+        4.5322
+      ],
+      "variance_range": [
+        8.10679911,
+        8.296308309999999
+      ],
+      "mean_trend": {
+        "slope_per_segment": 0.002843636363636368,
+        "intercept": 4.475783636363636,
+        "r_value": 0.2739706213121093,
+        "p_value": 0.4436837702679669,
+        "stderr": 0.0035292455432688664,
+        "alpha": 0.05,
+        "pass_at_0.05": true
+      },
+      "variance_trend": {
+        "slope_per_segment": 0.0052213416969697675,
+        "intercept": 8.201704766363637,
+        "r_value": 0.26032633492971735,
+        "p_value": 0.4675846735454056,
+        "stderr": 0.006846689007475605,
+        "alpha": 0.05,
+        "pass_at_0.05": true
+      },
+      "trend_p_value": 0.4436837702679669,
+      "trend_note": "Linear regression of per-segment mean digit vs segment order (two-sided test of zero slope); variance trend also reported."
+    },
+    "gap_test": {
+      "definition": "gap = number of other digits strictly between two consecutive occurrences of digit d (supports 0,1,2,...)",
+      "theoretical": {
+        "distribution": "geometric with p=0.1",
+        "pmf": "P(G=g)=0.1*0.9^g, g>=0",
+        "mean": 9.0,
+        "variance": 90.0
+      },
+      "bins": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10-14",
+        "15-19",
+        "20-29",
+        ">=30"
+      ],
+      "bin_edges_inclusive": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          30,
+          null
+        ]
+      ],
+      "df": 13,
+      "alpha": 0.05,
+      "critical_value_alpha_0.05": 22.362032494826934,
+      "per_digit": [
+        {
+          "digit": 0,
+          "n_occurrences": 9984,
+          "n_gaps": 9983,
+          "mean_gap": 9.014925373134329,
+          "variance_gap": 90.5245693798861,
+          "observed_bins": [
+            963,
+            874,
+            826,
+            765,
+            708,
+            596,
+            521,
+            472,
+            413,
+            378,
+            1402,
+            836,
+            807,
+            422
+          ],
+          "expected_bins": [
+            998.2999999999997,
+            898.4699999999997,
+            808.6229999999996,
+            727.7607000000007,
+            654.9846299999995,
+            589.4861670000001,
+            530.5375502999997,
+            477.4837952699998,
+            429.7354157430001,
+            386.76187416869993,
+            1425.4456958174194,
+            841.7114289232279,
+            790.5088097161702,
+            423.1909330614837
+          ],
+          "min_expected": 386.76187416869993,
+          "chi_square": 10.413163174612912,
+          "df": 13,
+          "p_value": 0.6598496697355841,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 1,
+          "n_occurrences": 10037,
+          "n_gaps": 10036,
+          "mean_gap": 8.963830211239538,
+          "variance_gap": 86.78615687192905,
+          "observed_bins": [
+            953,
+            894,
+            864,
+            739,
+            671,
+            588,
+            510,
+            480,
+            440,
+            392,
+            1446,
+            844,
+            810,
+            405
+          ],
+          "expected_bins": [
+            1003.5999999999998,
+            903.2399999999997,
+            812.9159999999996,
+            731.6244000000007,
+            658.4619599999994,
+            592.6157640000001,
+            533.3541875999997,
+            480.0187688399998,
+            432.0168919560001,
+            388.8152027603999,
+            1433.013423141703,
+            846.1800962309441,
+            794.7056410208838,
+            425.43766445007014
+          ],
+          "min_expected": 388.8152027603999,
+          "chi_square": 8.800571373681967,
+          "df": 13,
+          "p_value": 0.7878331152565134,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 2,
+          "n_occurrences": 10091,
+          "n_gaps": 10090,
+          "mean_gap": 8.90822596630327,
+          "variance_gap": 87.07403540582725,
+          "observed_bins": [
+            989,
+            925,
+            831,
+            712,
+            678,
+            602,
+            518,
+            485,
+            432,
+            442,
+            1436,
+            847,
+            794,
+            399
+          ],
+          "expected_bins": [
+            1008.9999999999998,
+            908.0999999999997,
+            817.2899999999996,
+            735.5610000000007,
+            662.0048999999995,
+            595.8044100000002,
+            536.2239689999997,
+            482.6015720999998,
+            434.3414148900001,
+            390.90727340099994,
+            1440.7239377739918,
+            850.7330780161644,
+            798.9816578219129,
+            427.7267869969318
+          ],
+          "min_expected": 390.90727340099994,
+          "chi_square": 11.460645867151248,
+          "df": 13,
+          "p_value": 0.5722866970840609,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 3,
+          "n_occurrences": 10037,
+          "n_gaps": 10036,
+          "mean_gap": 8.961737744121164,
+          "variance_gap": 90.74385285908154,
+          "observed_bins": [
+            1013,
+            924,
+            821,
+            723,
+            661,
+            613,
+            527,
+            482,
+            445,
+            379,
+            1380,
+            843,
+            799,
+            426
+          ],
+          "expected_bins": [
+            1003.5999999999998,
+            903.2399999999997,
+            812.9159999999996,
+            731.6244000000007,
+            658.4619599999994,
+            592.6157640000001,
+            533.3541875999997,
+            480.0187688399998,
+            432.0168919560001,
+            388.8152027603999,
+            1433.013423141703,
+            846.1800962309441,
+            794.7056410208838,
+            425.43766445007014
+          ],
+          "min_expected": 388.8152027603999,
+          "chi_square": 4.177108461268926,
+          "df": 13,
+          "p_value": 0.9891573489172113,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 4,
+          "n_occurrences": 10038,
+          "n_gaps": 10037,
+          "mean_gap": 8.962040450333765,
+          "variance_gap": 87.7304510721906,
+          "observed_bins": [
+            1002,
+            856,
+            831,
+            782,
+            667,
+            571,
+            574,
+            450,
+            419,
+            397,
+            1428,
+            845,
+            794,
+            421
+          ],
+          "expected_bins": [
+            1003.6999999999998,
+            903.3299999999997,
+            812.9969999999996,
+            731.6973000000007,
+            658.5275699999995,
+            592.6748130000002,
+            533.4073316999998,
+            480.0665985299998,
+            432.0599386770001,
+            388.85394480929995,
+            1433.1562104497082,
+            846.2644107084482,
+            794.7848265171992,
+            425.48005560834537
+          ],
+          "min_expected": 388.85394480929995,
+          "chi_square": 12.847285734364279,
+          "df": 13,
+          "p_value": 0.4596758465807834,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 5,
+          "n_occurrences": 10045,
+          "n_gaps": 10044,
+          "mean_gap": 8.95489844683393,
+          "variance_gap": 89.6227169450832,
+          "observed_bins": [
+            1023,
+            893,
+            840,
+            772,
+            661,
+            595,
+            505,
+            467,
+            429,
+            391,
+            1402,
+            833,
+            797,
+            436
+          ],
+          "expected_bins": [
+            1004.3999999999997,
+            903.9599999999997,
+            813.5639999999996,
+            732.2076000000008,
+            658.9868399999995,
+            593.0881560000001,
+            533.7793403999997,
+            480.4014063599998,
+            432.3612657240001,
+            389.1251391515999,
+            1434.1557216057456,
+            846.8546120509767,
+            795.3391249914067,
+            425.77679371627187
+          ],
+          "min_expected": 389.1251391515999,
+          "chi_square": 6.668461791891993,
+          "df": 13,
+          "p_value": 0.9184193452357747,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 6,
+          "n_occurrences": 9922,
+          "n_gaps": 9921,
+          "mean_gap": 9.078217921580485,
+          "variance_gap": 92.1585830957417,
+          "observed_bins": [
+            939,
+            890,
+            781,
+            726,
+            666,
+            591,
+            545,
+            488,
+            435,
+            437,
+            1388,
+            789,
+            801,
+            445
+          ],
+          "expected_bins": [
+            992.0999999999998,
+            892.8899999999996,
+            803.6009999999997,
+            723.2409000000008,
+            650.9168099999995,
+            585.8251290000002,
+            527.2426160999997,
+            474.5183544899998,
+            427.0665190410001,
+            384.35986713689994,
+            1416.5928827210876,
+            836.4839313179749,
+            785.5993089446182,
+            420.5626812484203
+          ],
+          "min_expected": 384.35986713689994,
+          "chi_square": 17.22510483511075,
+          "df": 13,
+          "p_value": 0.1892168839037007,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 7,
+          "n_occurrences": 10037,
+          "n_gaps": 10036,
+          "mean_gap": 8.963929852530889,
+          "variance_gap": 89.85661046299484,
+          "observed_bins": [
+            1039,
+            954,
+            745,
+            713,
+            655,
+            622,
+            559,
+            491,
+            403,
+            383,
+            1407,
+            834,
+            805,
+            426
+          ],
+          "expected_bins": [
+            1003.5999999999998,
+            903.2399999999997,
+            812.9159999999996,
+            731.6244000000007,
+            658.4619599999994,
+            592.6157640000001,
+            533.3541875999997,
+            480.0187688399998,
+            432.0168919560001,
+            388.8152027603999,
+            1433.013423141703,
+            846.1800962309441,
+            794.7056410208838,
+            425.43766445007014
+          ],
+          "min_expected": 388.8152027603999,
+          "chi_square": 16.02660428582505,
+          "df": 13,
+          "p_value": 0.2476962188662873,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 8,
+          "n_occurrences": 9921,
+          "n_gaps": 9920,
+          "mean_gap": 9.077318548387098,
+          "variance_gap": 90.09573555175274,
+          "observed_bins": [
+            1010,
+            877,
+            764,
+            725,
+            676,
+            573,
+            539,
+            459,
+            434,
+            368,
+            1418,
+            842,
+            789,
+            446
+          ],
+          "expected_bins": [
+            991.9999999999998,
+            892.7999999999997,
+            803.5199999999996,
+            723.1680000000008,
+            650.8511999999995,
+            585.7660800000002,
+            527.1894719999997,
+            474.4705247999998,
+            427.0234723200001,
+            384.3211250879999,
+            1416.4500954130822,
+            836.3996168404708,
+            785.5201234483029,
+            420.52029009014507
+          ],
+          "min_expected": 384.3211250879999,
+          "chi_square": 6.979136535921674,
+          "df": 13,
+          "p_value": 0.9032235326745309,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        },
+        {
+          "digit": 9,
+          "n_occurrences": 9888,
+          "n_gaps": 9887,
+          "mean_gap": 9.111459492262567,
+          "variance_gap": 92.89118758364788,
+          "observed_bins": [
+            992,
+            884,
+            779,
+            715,
+            615,
+            582,
+            538,
+            479,
+            429,
+            380,
+            1447,
+            791,
+            829,
+            427
+          ],
+          "expected_bins": [
+            988.6999999999998,
+            889.8299999999997,
+            800.8469999999996,
+            720.7623000000008,
+            648.6860699999995,
+            583.8174630000002,
+            525.4357166999997,
+            472.8921450299998,
+            425.6029305270001,
+            383.0426374742999,
+            1411.7381142489055,
+            833.6172390828362,
+            782.9070020698962,
+            419.12138186706295
+          ],
+          "min_expected": 383.0426374742999,
+          "chi_square": 8.798118862024621,
+          "df": 13,
+          "p_value": 0.7880140075498964,
+          "critical_value_alpha_0.05": 22.362032494826934,
+          "pass_at_0.05": true,
+          "insufficient_occurrences": false
+        }
+      ],
+      "overall_mean_gap": 8.9992499249925,
+      "overall_variance_gap": 89.74270370781454,
+      "worst_digit": 6,
+      "worst_p_value": 0.1892168839037007,
+      "worst_chi_square": 17.22510483511075,
+      "worst_direction": "more_short_gaps_than_geometric",
+      "pass_at_0.05": true,
+      "bonferroni_alpha_0.005": 0.005,
+      "pass_bonferroni_alpha_0.005": true,
+      "note": "Ten digits are tested separately; worst p-value controls overall pass at alpha=0.05, Bonferroni threshold alpha=0.005 also reported. Chi-square with fixed theoretical p=0.1 has df=13."
+    },
+    "autocorrelation": {
+      "numeric_encoding": "digits treated as numeric values 0..9",
+      "n": 100000,
+      "max_lag": 10,
+      "lags": [
+        {
+          "lag": 1,
+          "r": -0.0005315774232366569,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.16809954101511518,
+          "p_value_approx": 0.8665049704299057,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 2,
+          "r": -0.0013974619764956578,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.4419162789206968,
+          "p_value_approx": 0.6585497902364155,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 3,
+          "r": 0.0015787948764137275,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 0.4992587767671428,
+          "p_value_approx": 0.6175970921299172,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 4,
+          "r": 0.001439299519293896,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 0.45514647161541755,
+          "p_value_approx": 0.6490038670957599,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 5,
+          "r": 0.002704495186088629,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 0.8552364709000996,
+          "p_value_approx": 0.39242024951205134,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 6,
+          "r": 0.0037199453353903554,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 1.1763500031152492,
+          "p_value_approx": 0.23945504193445166,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 7,
+          "r": -0.00194394896464886,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.6147306383416541,
+          "p_value_approx": 0.5387326226142282,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 8,
+          "r": 0.002842430212929344,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 0.8988553562934114,
+          "p_value_approx": 0.3687297100462077,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 9,
+          "r": 0.002118776058222359,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": 0.6700158195816184,
+          "p_value_approx": 0.5028477056677104,
+          "pass_at_0.05_approx": true
+        },
+        {
+          "lag": 10,
+          "r": -0.0009510718503768266,
+          "std_error_approx": 0.003162277660168379,
+          "z_approx": -0.30075532656616427,
+          "p_value_approx": 0.7636010762504908,
+          "pass_at_0.05_approx": true
+        }
+      ],
+      "degenerate_constant_sequence": false,
+      "ljung_box": {
+        "statistic": 4.520774035980677,
+        "df": 10,
+        "alpha": 0.05,
+        "critical_value_alpha_0.05": 18.307038053275146,
+        "p_value": 0.9208120863069236,
+        "pass_at_0.05": true,
+        "lags_tested": 10,
+        "formula": "Q = n(n+2) * sum_{k=1..m} r_k^2 / (n-k)"
+      }
+    },
+    "runs_test": {
+      "binarization": ">=5 -> 1, <5 -> 0",
+      "n": 100000,
+      "n_ge5": 49813,
+      "n_lt5": 50187,
+      "runs": 50096,
+      "expected_runs": 50000.30062,
+      "variance_runs": 24999.050622391347,
+      "z": 0.6052675155895585,
+      "alpha": 0.05,
+      "p_value": 0.5450012618090425,
+      "pass_at_0.05": true,
+      "note": "Wald-Wolfowitz two-sided normal approximation runs test"
+    },
+    "summary": {
+      "n": 100000,
+      "chi2_p_value": 0.9048310699605687,
+      "chi2_pass_at_0.05": true,
+      "bigram_overall_p_value": 0.3366143448015704,
+      "bigram_overall_pass_at_0.05": true,
+      "bigram_min_row_p_value": 0.00286122260015334,
+      "trigram_run": false,
+      "trigram_p_value": null,
+      "segment_any_exceed_bonferroni": false,
+      "segment_bonferroni_alpha": 0.005,
+      "segment_bonferroni_critical": 23.589350781257387,
+      "segment_mean_trend_p_value": 0.4436837702679669,
+      "segment_variance_trend_p_value": 0.4675846735454056,
+      "gap_worst_p_value": 0.1892168839037007,
+      "gap_worst_digit": 6,
+      "gap_pass_at_0.05": true,
+      "ljung_box_p_value": 0.9208120863069236,
+      "ljung_box_pass_at_0.05": true,
+      "runs_p_value": 0.5450012618090425,
+      "runs_pass_at_0.05": true
+    }
+  },
+  "two_sample_comparison": {
+    "alpha": 0.05,
+    "contingency_2x10": {
+      "table_2x10": [
+        [
+          10089,
+          10031,
+          9972,
+          10034,
+          9922,
+          10000,
+          9926,
+          10052,
+          10029,
+          9945
+        ],
+        [
+          9984,
+          10037,
+          10091,
+          10037,
+          10038,
+          10045,
+          9922,
+          10037,
+          9921,
+          9888
+        ]
+      ],
+      "rows": [
+        "pulsar",
+        "control_urandom"
+      ],
+      "columns": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "chi_square_statistic": 2.7929710245744106,
+      "df": 9,
+      "p_value": 0.9719404295845316,
+      "alpha": 0.05,
+      "critical_value_alpha_0.05": 16.918977604620448,
+      "pass_at_0.05": true,
+      "min_expected": 9916.5,
+      "sparse_cells_lt5": 0,
+      "note": "2x10 contingency chi-square (no Yates correction) comparing digit frequency distributions"
+    },
+    "ks_two_sample": {
+      "sample_sizes": {
+        "pulsar": 100000,
+        "control": 100000
+      },
+      "statistic": 0.0018399999999999528,
+      "p_value": 0.9957314143910181,
+      "method": "auto",
+      "alpha": 0.05,
+      "critical_value_asymptotic_alpha_0.05": 0.006073614619083053,
+      "pass_at_0.05": true,
+      "note": "Two-sample Kolmogorov-Smirnov test on integer digits 0..9; discreteness/ties make the test conservative."
+    },
+    "bigram_transition_between": {
+      "table_shape": [
+        2,
+        10,
+        10
+      ],
+      "flattened_contingency_shape": [
+        2,
+        100
+      ],
+      "rows": [
+        "pulsar",
+        "control_urandom"
+      ],
+      "columns": "100 ordered pairs 00..99 (row-major from_digit*10+to_digit)",
+      "pulsar_pair_total": 99999,
+      "control_pair_total": 99999,
+      "chi_square_statistic": 88.41172516204047,
+      "df": 99,
+      "p_value": 0.7683045436335757,
+      "alpha": 0.05,
+      "critical_value_alpha_0.05": 123.2252214533618,
+      "pass_at_0.05": true,
+      "min_expected": 941.0,
+      "sparse_cells_lt5": 0,
+      "max_abs_probability_difference": 0.0016700167001670006,
+      "note": "Group comparison of 10x10 transition matrices via 2x100 contingency chi-square (df=99)"
+    },
+    "tests_passed_at_alpha": {
+      "contingency_2x10": true,
+      "ks_two_sample": true,
+      "bigram_transition_between": true
+    },
+    "all_comparison_tests_pass_at_alpha": true,
+    "indistinguishable_at_alpha_0.05": true,
+    "conclusion": "At alpha=0.05, none of the three two-sample comparisons detected a statistically significant difference between the pulsar-derived decimal stream and the independent os.urandom decimal control. This is absence of evidence against indistinguishability in these tests, not a proof of true randomness; multiple tests also inflate family-wise false-positive risk."
+  },
+  "key_results": {
+    "pulsar_n": 100000,
+    "pulsar_chi2_statistic": 2.8952,
+    "pulsar_chi2_df": 9,
+    "pulsar_chi2_p_value": 0.9683052334267971,
+    "pulsar_chi2_critical_alpha_0.05": 16.918977604620448,
+    "pulsar_bigram_statistic": 82.41581415814159,
+    "pulsar_bigram_df": 99,
+    "pulsar_bigram_p_value": 0.8856260036673091,
+    "pulsar_bigram_critical_alpha_0.05": 123.2252214533618,
+    "pulsar_bigram_min_row_p_value": 0.15324824032664908,
+    "pulsar_trigram_run": false,
+    "pulsar_trigram_reason": "样本量不足，仅保留 2-gram",
+    "pulsar_segment_bonferroni_alpha": 0.005,
+    "pulsar_segment_bonferroni_critical": 23.589350781257387,
+    "pulsar_segment_any_exceed_bonferroni": false,
+    "pulsar_segment_mean_range": [
+      4.4455,
+      4.537
+    ],
+    "pulsar_segment_variance_range": [
+      8.155429750000001,
+      8.34947104
+    ],
+    "pulsar_segment_mean_trend_p_value": 0.38117014620508494,
+    "pulsar_gap_worst_p_value": 0.006831622902895114,
+    "pulsar_gap_worst_digit": 7,
+    "pulsar_gap_pass_at_0.05": false,
+    "pulsar_ljung_box_p_value": 0.24451358310855617,
+    "pulsar_runs_p_value": 0.3523676803314938,
+    "control_chi2_p_value": 0.9048310699605687,
+    "control_bigram_p_value": 0.3366143448015704,
+    "control_gap_worst_p_value": 0.1892168839037007,
+    "comparison_contingency_chi2_statistic": 2.7929710245744106,
+    "comparison_contingency_2x10_p_value": 0.9719404295845316,
+    "comparison_ks_statistic": 0.0018399999999999528,
+    "comparison_ks_p_value": 0.9957314143910181,
+    "comparison_bigram_between_statistic": 88.41172516204047,
+    "comparison_bigram_between_df": 99,
+    "comparison_bigram_between_p_value": 0.7683045436335757
+  },
+  "conclusion": {
+    "alpha": 0.05,
+    "pulsar_uniform_tests_all_pass_at_alpha": false,
+    "pulsar_vs_urandom_indistinguishable_in_tests_at_alpha": true,
+    "statement": "At alpha=0.05, none of the three two-sample comparisons detected a statistically significant difference between the pulsar-derived decimal stream and the independent os.urandom decimal control. This is absence of evidence against indistinguishability in these tests, not a proof of true randomness; multiple tests also inflate family-wise false-positive risk.",
+    "honesty_note": "Statistical tests can find evidence against a model, but cannot prove randomness; the 100,000-digit stream is below the 500,000 threshold for the 3-gram test, so only 2-gram is reported."
+  },
+  "output_files": {
+    "control_sequence": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/decimal_control_urandom.txt",
+      "sha256": "4f870915e38a1e7406c164266ddf9462606eb218cb78b1ef1a84bc11617edc99"
+    },
+    "csv_2gram": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/decimal_validation_2gram.csv",
+      "sha256": "52c80e0784158de8e468aaf86fca4e804bd939e521728a8d85938ad2aae5ff1b"
+    },
+    "csv_segments": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/decimal_validation_segments.csv",
+      "sha256": "415650a822d1d5f58c5117007c4ba7d3b8e11c8afb65fc38a5a3565a1f0128dd"
+    },
+    "csv_gaps": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/decimal_validation_gaps.csv",
+      "sha256": "42b4f6e2afe30232824066e02103c14d8e5f94d0b61c7b5fc051785709ce993d"
+    }
+  },
+  "salt_policy": "No private salt is generated, persisted or reported by this validator. The control stream uses fresh os.urandom bytes only and does not reuse any pulsar salt, seed or raw observation payload.",
+  "raw_observation_content_present": false,
+  "protected_artifacts": {
+    "checked_before": {
+      "dice_output.txt": {
+        "expected_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "actual_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "unchanged": true
+      },
+      "report.json": {
+        "expected_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "actual_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "unchanged": true
+      },
+      "validation_report.json": {
+        "expected_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "actual_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "unchanged": true
+      },
+      "data_raw/paf_241017_160822_B02.rf": {
+        "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "actual_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "unchanged": true
+      },
+      "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf": {
+        "expected_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "actual_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage1_sources.json": {
+        "expected_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "actual_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "unchanged": true
+      },
+      "dice_control_urandom.txt": {
+        "expected_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "actual_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000.txt": {
+        "expected_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "actual_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_100000.txt": {
+        "expected_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "actual_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000_csprng_expand.txt": {
+        "expected_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "actual_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_leading_zero_false_1000.txt": {
+        "expected_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "actual_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_hashmix_1000.txt": {
+        "expected_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "actual_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_sequential_1000.txt": {
+        "expected_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "actual_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_range_1_100_1000.txt": {
+        "expected_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "actual_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_take_520_8.txt": {
+        "expected_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "actual_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000.json": {
+        "expected_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "actual_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_100000.json": {
+        "expected_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "actual_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000_csprng_expand.json": {
+        "expected_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "actual_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_leading_zero_false_1000.json": {
+        "expected_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "actual_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_hashmix_1000.json": {
+        "expected_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "actual_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_sequential_1000.json": {
+        "expected_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "actual_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_range_1_100_1000.json": {
+        "expected_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "actual_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_take_520_8.json": {
+        "expected_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "actual_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "unchanged": true
+      }
+    },
+    "checked_after": {
+      "dice_output.txt": {
+        "expected_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "actual_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "unchanged": true
+      },
+      "report.json": {
+        "expected_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "actual_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "unchanged": true
+      },
+      "validation_report.json": {
+        "expected_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "actual_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "unchanged": true
+      },
+      "data_raw/paf_241017_160822_B02.rf": {
+        "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "actual_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "unchanged": true
+      },
+      "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf": {
+        "expected_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "actual_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage1_sources.json": {
+        "expected_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "actual_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "unchanged": true
+      },
+      "dice_control_urandom.txt": {
+        "expected_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "actual_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000.txt": {
+        "expected_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "actual_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_100000.txt": {
+        "expected_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "actual_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000_csprng_expand.txt": {
+        "expected_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "actual_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_leading_zero_false_1000.txt": {
+        "expected_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "actual_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_hashmix_1000.txt": {
+        "expected_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "actual_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_sequential_1000.txt": {
+        "expected_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "actual_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_range_1_100_1000.txt": {
+        "expected_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "actual_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_take_520_8.txt": {
+        "expected_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "actual_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000.json": {
+        "expected_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "actual_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_100000.json": {
+        "expected_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "actual_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000_csprng_expand.json": {
+        "expected_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "actual_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_leading_zero_false_1000.json": {
+        "expected_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "actual_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_hashmix_1000.json": {
+        "expected_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "actual_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_sequential_1000.json": {
+        "expected_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "actual_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_range_1_100_1000.json": {
+        "expected_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "actual_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_take_520_8.json": {
+        "expected_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "actual_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "unchanged": true
+      }
+    },
+    "all_unchanged": true
+  }
+}

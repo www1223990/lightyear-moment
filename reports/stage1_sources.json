@@ -1,0 +1,1109 @@
+{
+  "stage": "stage1_sources",
+  "package": "pulsar_entropy",
+  "package_version": "0.1.0-stage1",
+  "generated_at_utc": "2026-12-23T14:25:31Z",
+  "python": "3.12.11",
+  "primary_source": {
+    "source_id": "psrfits:J0437-4715:2024-10-17T16:08:22",
+    "adapter": "psrfits",
+    "path": "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf",
+    "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+    "filesize_bytes": 9529920,
+    "format": "PSRFITS (FITS binary table, SUBINT extension)",
+    "format_version": "6.7",
+    "telescope": "Parkes",
+    "target": "J0437-4715",
+    "project": "P737",
+    "backend": "Boreas",
+    "obs_mode": "PSR",
+    "start_mjd": 60600.67247696947,
+    "end_mjd": 60600.67340446751,
+    "start_utc": "2024-10-17T16:08:22.010Z",
+    "end_utc": "2024-10-17T16:09:42.145Z",
+    "duration_seconds": 80.13583067804575,
+    "n_blocks": 4,
+    "channels": 288,
+    "pols": 4,
+    "phase_bins": 1024,
+    "samples_per_block": 1179648,
+    "sample_dtype": ">i2",
+    "byte_order": "big-endian",
+    "payload_bytes_per_block": 2359296,
+    "data_column_offset_bytes": 12780,
+    "blocks": [
+      {
+        "index": 0,
+        "start_mjd": 60600.67247696947,
+        "end_mjd": 60600.67256932486,
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:08:29.989Z",
+        "n_samples": 1179648,
+        "nominal_duration_seconds": 7.979504999999997,
+        "extra": {
+          "tsubint_seconds": 7.979504999999997,
+          "offs_sub_seconds": -0.005757169006684215,
+          "center_mjd": 60600.672523147165,
+          "shape": [
+            4,
+            288,
+            1024
+          ],
+          "dtype": ">i2",
+          "itemsize": 2,
+          "subint_row": 0,
+          "subint_ext_index": 0
+        }
+      },
+      {
+        "index": 1,
+        "start_mjd": 60600.67256942793,
+        "end_mjd": 60600.67291665015,
+        "start_utc": "2024-10-17T16:08:29.998Z",
+        "end_utc": "2024-10-17T16:08:59.998Z",
+        "n_samples": 1179648,
+        "nominal_duration_seconds": 30.00000000000005,
+        "extra": {
+          "tsubint_seconds": 30.00000000000005,
+          "offs_sub_seconds": 18.992901070030417,
+          "center_mjd": 60600.67274303904,
+          "shape": [
+            4,
+            288,
+            1024
+          ],
+          "dtype": ">i2",
+          "itemsize": 2,
+          "subint_row": 1,
+          "subint_ext_index": 0
+        }
+      },
+      {
+        "index": 2,
+        "start_mjd": 60600.6729166572,
+        "end_mjd": 60600.67326387941,
+        "start_utc": "2024-10-17T16:08:59.999Z",
+        "end_utc": "2024-10-17T16:09:29.999Z",
+        "n_samples": 1179648,
+        "nominal_duration_seconds": 30.000000000000046,
+        "extra": {
+          "tsubint_seconds": 30.000000000000046,
+          "offs_sub_seconds": 48.99350937973594,
+          "center_mjd": 60600.673090268305,
+          "shape": [
+            4,
+            288,
+            1024
+          ],
+          "dtype": ">i2",
+          "itemsize": 2,
+          "subint_row": 2,
+          "subint_ext_index": 0
+        }
+      },
+      {
+        "index": 3,
+        "start_mjd": 60600.67326382926,
+        "end_mjd": 60600.67340446751,
+        "start_utc": "2024-10-17T16:09:29.994Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "n_samples": 1179648,
+        "nominal_duration_seconds": 12.151144999999994,
+        "extra": {
+          "tsubint_seconds": 12.151144999999994,
+          "offs_sub_seconds": 70.06474823041935,
+          "center_mjd": 60600.673334148385,
+          "shape": [
+            4,
+            288,
+            1024
+          ],
+          "dtype": ">i2",
+          "itemsize": 2,
+          "subint_row": 3,
+          "subint_ext_index": 0
+        }
+      }
+    ],
+    "extra": {
+      "primary_header": {
+        "FITSTYPE": "PSRFITS",
+        "HDRVER": "6.7",
+        "DATE": "2024-10-17T16:11:26",
+        "DATE-OBS": "2024-10-17T16:08:22",
+        "TELESCOP": "Parkes",
+        "PROJID": "P737",
+        "BACKEND": "Boreas",
+        "FRONTEND": "CRYOPAF",
+        "SRC_NAME": "J0437-4715",
+        "OBS_MODE": "PSR",
+        "OBSFREQ": 1413.6,
+        "OBSBW": 230.4,
+        "OBSNCHAN": 288,
+        "STT_IMJD": 60600,
+        "STT_SMJD": 58106,
+        "STT_OFFS": 0.00567200370278442,
+        "RA": "04:37:00.000",
+        "DEC": "-47:15:00.000",
+        "IBEAM": "2"
+      },
+      "subint_extensions": [
+        {
+          "ext_index": 3,
+          "header_offset": 31680,
+          "header_end_offset": 40320,
+          "naxis1_bytes": 2372076,
+          "naxis2_rows": 4,
+          "data_column_offset_bytes": 12780,
+          "data_tform": "1179648I",
+          "tdim": "(1024,288,4)",
+          "array_shape": [
+            4,
+            288,
+            1024
+          ],
+          "dtype": ">i2",
+          "byte_order": "big-endian",
+          "int_type": "TIME",
+          "epochs": "VALID"
+        }
+      ],
+      "n_subint_extensions": 1,
+      "data_column_offset_bytes_per_ext": [
+        12780
+      ],
+      "naxis1_bytes": 2372076,
+      "payload_bytes_per_block": 2359296,
+      "block_layout_note": "Each SUBINT row = fixed header columns + DATA column; rows are strided by NAXIS1."
+    },
+    "coverage": {
+      "start_utc": "2024-10-17T16:08:22.010Z",
+      "end_utc": "2024-10-17T16:09:42.145Z",
+      "start_mjd": 60600.67247696947,
+      "end_mjd": 60600.67340446751,
+      "duration_seconds": 80.13583067804575
+    },
+    "blocks_summary": {
+      "count": 4,
+      "first": {
+        "index": 0,
+        "start_mjd": 60600.67247696947,
+        "end_mjd": 60600.67256932486,
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:08:29.989Z",
+        "n_samples": 1179648,
+        "nominal_duration_seconds": 7.979504999999997,
+        "extra": {
+          "tsubint_seconds": 7.979504999999997,
+          "offs_sub_seconds": -0.005757169006684215,
+          "center_mjd": 60600.672523147165,
+          "shape": [
+            4,
+            288,
+            1024
+          ],
+          "dtype": ">i2",
+          "itemsize": 2,
+          "subint_row": 0,
+          "subint_ext_index": 0
+        }
+      },
+      "last": {
+        "index": 3,
+        "start_mjd": 60600.67326382926,
+        "end_mjd": 60600.67340446751,
+        "start_utc": "2024-10-17T16:09:29.994Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "n_samples": 1179648,
+        "nominal_duration_seconds": 12.151144999999994,
+        "extra": {
+          "tsubint_seconds": 12.151144999999994,
+          "offs_sub_seconds": 70.06474823041935,
+          "center_mjd": 60600.673334148385,
+          "shape": [
+            4,
+            288,
+            1024
+          ],
+          "dtype": ">i2",
+          "itemsize": 2,
+          "subint_row": 3,
+          "subint_ext_index": 0
+        }
+      }
+    }
+  },
+  "sources_inspected": [
+    {
+      "source_id": "psrfits:J0437-4715:2024-10-17T16:08:22",
+      "adapter": "psrfits",
+      "path": "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf",
+      "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+      "filesize_bytes": 9529920,
+      "format": "PSRFITS (FITS binary table, SUBINT extension)",
+      "format_version": "6.7",
+      "telescope": "Parkes",
+      "target": "J0437-4715",
+      "project": "P737",
+      "backend": "Boreas",
+      "obs_mode": "PSR",
+      "start_mjd": 60600.67247696947,
+      "end_mjd": 60600.67340446751,
+      "start_utc": "2024-10-17T16:08:22.010Z",
+      "end_utc": "2024-10-17T16:09:42.145Z",
+      "duration_seconds": 80.13583067804575,
+      "n_blocks": 4,
+      "channels": 288,
+      "pols": 4,
+      "phase_bins": 1024,
+      "samples_per_block": 1179648,
+      "sample_dtype": ">i2",
+      "byte_order": "big-endian",
+      "payload_bytes_per_block": 2359296,
+      "data_column_offset_bytes": 12780,
+      "blocks": [
+        {
+          "index": 0,
+          "start_mjd": 60600.67247696947,
+          "end_mjd": 60600.67256932486,
+          "start_utc": "2024-10-17T16:08:22.010Z",
+          "end_utc": "2024-10-17T16:08:29.989Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 7.979504999999997,
+          "extra": {
+            "tsubint_seconds": 7.979504999999997,
+            "offs_sub_seconds": -0.005757169006684215,
+            "center_mjd": 60600.672523147165,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 0,
+            "subint_ext_index": 0
+          }
+        },
+        {
+          "index": 1,
+          "start_mjd": 60600.67256942793,
+          "end_mjd": 60600.67291665015,
+          "start_utc": "2024-10-17T16:08:29.998Z",
+          "end_utc": "2024-10-17T16:08:59.998Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 30.00000000000005,
+          "extra": {
+            "tsubint_seconds": 30.00000000000005,
+            "offs_sub_seconds": 18.992901070030417,
+            "center_mjd": 60600.67274303904,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 1,
+            "subint_ext_index": 0
+          }
+        },
+        {
+          "index": 2,
+          "start_mjd": 60600.6729166572,
+          "end_mjd": 60600.67326387941,
+          "start_utc": "2024-10-17T16:08:59.999Z",
+          "end_utc": "2024-10-17T16:09:29.999Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 30.000000000000046,
+          "extra": {
+            "tsubint_seconds": 30.000000000000046,
+            "offs_sub_seconds": 48.99350937973594,
+            "center_mjd": 60600.673090268305,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 2,
+            "subint_ext_index": 0
+          }
+        },
+        {
+          "index": 3,
+          "start_mjd": 60600.67326382926,
+          "end_mjd": 60600.67340446751,
+          "start_utc": "2024-10-17T16:09:29.994Z",
+          "end_utc": "2024-10-17T16:09:42.145Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 12.151144999999994,
+          "extra": {
+            "tsubint_seconds": 12.151144999999994,
+            "offs_sub_seconds": 70.06474823041935,
+            "center_mjd": 60600.673334148385,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 3,
+            "subint_ext_index": 0
+          }
+        }
+      ],
+      "extra": {
+        "primary_header": {
+          "FITSTYPE": "PSRFITS",
+          "HDRVER": "6.7",
+          "DATE": "2024-10-17T16:11:26",
+          "DATE-OBS": "2024-10-17T16:08:22",
+          "TELESCOP": "Parkes",
+          "PROJID": "P737",
+          "BACKEND": "Boreas",
+          "FRONTEND": "CRYOPAF",
+          "SRC_NAME": "J0437-4715",
+          "OBS_MODE": "PSR",
+          "OBSFREQ": 1413.6,
+          "OBSBW": 230.4,
+          "OBSNCHAN": 288,
+          "STT_IMJD": 60600,
+          "STT_SMJD": 58106,
+          "STT_OFFS": 0.00567200370278442,
+          "RA": "04:37:00.000",
+          "DEC": "-47:15:00.000",
+          "IBEAM": "2"
+        },
+        "subint_extensions": [
+          {
+            "ext_index": 3,
+            "header_offset": 31680,
+            "header_end_offset": 40320,
+            "naxis1_bytes": 2372076,
+            "naxis2_rows": 4,
+            "data_column_offset_bytes": 12780,
+            "data_tform": "1179648I",
+            "tdim": "(1024,288,4)",
+            "array_shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "byte_order": "big-endian",
+            "int_type": "TIME",
+            "epochs": "VALID"
+          }
+        ],
+        "n_subint_extensions": 1,
+        "data_column_offset_bytes_per_ext": [
+          12780
+        ],
+        "naxis1_bytes": 2372076,
+        "payload_bytes_per_block": 2359296,
+        "block_layout_note": "Each SUBINT row = fixed header columns + DATA column; rows are strided by NAXIS1."
+      },
+      "coverage": {
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.67247696947,
+        "end_mjd": 60600.67340446751,
+        "duration_seconds": 80.13583067804575
+      },
+      "blocks_summary": {
+        "count": 4,
+        "first": {
+          "index": 0,
+          "start_mjd": 60600.67247696947,
+          "end_mjd": 60600.67256932486,
+          "start_utc": "2024-10-17T16:08:22.010Z",
+          "end_utc": "2024-10-17T16:08:29.989Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 7.979504999999997,
+          "extra": {
+            "tsubint_seconds": 7.979504999999997,
+            "offs_sub_seconds": -0.005757169006684215,
+            "center_mjd": 60600.672523147165,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 0,
+            "subint_ext_index": 0
+          }
+        },
+        "last": {
+          "index": 3,
+          "start_mjd": 60600.67326382926,
+          "end_mjd": 60600.67340446751,
+          "start_utc": "2024-10-17T16:09:29.994Z",
+          "end_utc": "2024-10-17T16:09:42.145Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 12.151144999999994,
+          "extra": {
+            "tsubint_seconds": 12.151144999999994,
+            "offs_sub_seconds": 70.06474823041935,
+            "center_mjd": 60600.673334148385,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 3,
+            "subint_ext_index": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "psrfits:J1022+1001:2024-10-13T23:33:05",
+      "adapter": "psrfits",
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+      "sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+      "filesize_bytes": 7156800,
+      "format": "PSRFITS (FITS binary table, SUBINT extension)",
+      "format_version": "6.7",
+      "telescope": "Parkes",
+      "target": "J1022+1001",
+      "project": "P737",
+      "backend": "Boreas",
+      "obs_mode": "PSR",
+      "start_mjd": 60596.98130793529,
+      "end_mjd": 60596.98199188552,
+      "start_utc": "2024-10-13T23:33:05.005Z",
+      "end_utc": "2024-10-13T23:34:04.098Z",
+      "duration_seconds": 59.093299973756075,
+      "n_blocks": 3,
+      "channels": 288,
+      "pols": 4,
+      "phase_bins": 1024,
+      "samples_per_block": 1179648,
+      "sample_dtype": ">i2",
+      "byte_order": "big-endian",
+      "payload_bytes_per_block": 2359296,
+      "data_column_offset_bytes": 12780,
+      "blocks": [
+        {
+          "index": 0,
+          "start_mjd": 60596.98130793529,
+          "end_mjd": 60596.98159705581,
+          "start_utc": "2024-10-13T23:33:05.005Z",
+          "end_utc": "2024-10-13T23:33:29.985Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 24.980012500000043,
+          "extra": {
+            "tsubint_seconds": 24.980012500000043,
+            "offs_sub_seconds": 0.0,
+            "center_mjd": 60596.98145249555,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 0,
+            "subint_ext_index": 0
+          }
+        },
+        {
+          "index": 1,
+          "start_mjd": 60596.98159703459,
+          "end_mjd": 60596.981944256804,
+          "start_utc": "2024-10-13T23:33:29.983Z",
+          "end_utc": "2024-10-13T23:33:59.983Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 30.00000000000007,
+          "extra": {
+            "tsubint_seconds": 30.00000000000007,
+            "offs_sub_seconds": 27.488172353812843,
+            "center_mjd": 60596.981770645696,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 1,
+            "subint_ext_index": 0
+          }
+        },
+        {
+          "index": 2,
+          "start_mjd": 60596.9819442852,
+          "end_mjd": 60596.98199188552,
+          "start_utc": "2024-10-13T23:33:59.986Z",
+          "end_utc": "2024-10-13T23:34:04.098Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 4.1126675000000015,
+          "extra": {
+            "tsubint_seconds": 4.1126675000000015,
+            "offs_sub_seconds": 44.546959938365035,
+            "center_mjd": 60596.98196808536,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 2,
+            "subint_ext_index": 0
+          }
+        }
+      ],
+      "extra": {
+        "primary_header": {
+          "FITSTYPE": "PSRFITS",
+          "HDRVER": "6.7",
+          "DATE": "2024-10-13T23:34:07",
+          "DATE-OBS": "2024-10-13T23:33:05",
+          "TELESCOP": "Parkes",
+          "PROJID": "P737",
+          "BACKEND": "Boreas",
+          "FRONTEND": "CRYOPAF",
+          "SRC_NAME": "J1022+1001",
+          "OBS_MODE": "PSR",
+          "OBSFREQ": 1413.6,
+          "OBSBW": 230.4,
+          "OBSNCHAN": 288,
+          "STT_IMJD": 60596,
+          "STT_SMJD": 84797,
+          "STT_OFFS": 0.495615531835938,
+          "RA": "10:22:00.000",
+          "DEC": "+10:01:00.000",
+          "IBEAM": "1"
+        },
+        "subint_extensions": [
+          {
+            "ext_index": 3,
+            "header_offset": 31680,
+            "header_end_offset": 40320,
+            "naxis1_bytes": 2372076,
+            "naxis2_rows": 3,
+            "data_column_offset_bytes": 12780,
+            "data_tform": "1179648I",
+            "tdim": "(1024,288,4)",
+            "array_shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "byte_order": "big-endian",
+            "int_type": "TIME",
+            "epochs": "VALID"
+          }
+        ],
+        "n_subint_extensions": 1,
+        "data_column_offset_bytes_per_ext": [
+          12780
+        ],
+        "naxis1_bytes": 2372076,
+        "payload_bytes_per_block": 2359296,
+        "block_layout_note": "Each SUBINT row = fixed header columns + DATA column; rows are strided by NAXIS1."
+      },
+      "coverage": {
+        "start_utc": "2024-10-13T23:33:05.005Z",
+        "end_utc": "2024-10-13T23:34:04.098Z",
+        "start_mjd": 60596.98130793529,
+        "end_mjd": 60596.98199188552,
+        "duration_seconds": 59.093299973756075
+      },
+      "blocks_summary": {
+        "count": 3,
+        "first": {
+          "index": 0,
+          "start_mjd": 60596.98130793529,
+          "end_mjd": 60596.98159705581,
+          "start_utc": "2024-10-13T23:33:05.005Z",
+          "end_utc": "2024-10-13T23:33:29.985Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 24.980012500000043,
+          "extra": {
+            "tsubint_seconds": 24.980012500000043,
+            "offs_sub_seconds": 0.0,
+            "center_mjd": 60596.98145249555,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 0,
+            "subint_ext_index": 0
+          }
+        },
+        "last": {
+          "index": 2,
+          "start_mjd": 60596.9819442852,
+          "end_mjd": 60596.98199188552,
+          "start_utc": "2024-10-13T23:33:59.986Z",
+          "end_utc": "2024-10-13T23:34:04.098Z",
+          "n_samples": 1179648,
+          "nominal_duration_seconds": 4.1126675000000015,
+          "extra": {
+            "tsubint_seconds": 4.1126675000000015,
+            "offs_sub_seconds": 44.546959938365035,
+            "center_mjd": 60596.98196808536,
+            "shape": [
+              4,
+              288,
+              1024
+            ],
+            "dtype": ">i2",
+            "itemsize": 2,
+            "subint_row": 2,
+            "subint_ext_index": 0
+          }
+        }
+      }
+    }
+  ],
+  "extra_sources": [
+    {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+      "source_id": "psrfits:J1022+1001:2024-10-13T23:33:05",
+      "target": "J1022+1001",
+      "telescope": "Parkes",
+      "project": "P737",
+      "start_utc": "2024-10-13T23:33:05.005Z",
+      "end_utc": "2024-10-13T23:34:04.098Z",
+      "duration_seconds": 59.093,
+      "sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+      "n_blocks": 3,
+      "channels": 288,
+      "pols": 4,
+      "phase_bins": 1024,
+      "status": "parsed_ok",
+      "dap_provenance": {
+        "filename": "paf_241013_233305_B01.rf",
+        "fileSize": 7156800.0,
+        "obsType": "raw",
+        "obsMode": "PSR",
+        "embargoed": false,
+        "projectId": "P737",
+        "collection": "csiro:77994",
+        "dataObjectId": "2981037v001",
+        "filepath": "/raw/paf_241013_233305_B01.rf",
+        "source": "J1022+1001",
+        "obsDate": "2024-10-13T23:33:05",
+        "backend": "Boreas",
+        "frontend": "CRYOPAF",
+        "nchan": 288,
+        "npol": 4,
+        "bw": 230,
+        "frequency": 1413,
+        "sttImjd": 60596,
+        "startTime": "2024-10-13T23:33",
+        "telescope": "Parkes",
+        "archive": "CSIRO Data Access Portal (data.csiro.au)",
+        "landing_url": "https://data.csiro.au/collection/csiro:77994",
+        "query_url": "https://data.csiro.au/dap/ws/v2/domains/pulsarObservations/search?pulsarName=J1022%2B1001&p=1&r=25"
+      },
+      "multi_source_note": "independent real observation of a different pulsar (not a shard of the primary file)"
+    }
+  ],
+  "slice_tests": {
+    "time_window": {
+      "source_id": "psrfits:J0437-4715:2024-10-17T16:08:22",
+      "request": {
+        "start_time": "2024-10-17T16:08:28.421Z",
+        "end_time": "2024-10-17T16:09:13.421Z",
+        "data_length": null,
+        "data_length_unit": "samples",
+        "duration_seconds": null,
+        "output_digits": null,
+        "allow_phase_extrapolation": false
+      },
+      "requested_start_utc": "2024-10-17T16:08:28.421Z",
+      "requested_start_mjd": 60600.672551169,
+      "requested_end_utc": "2024-10-17T16:09:13.421Z",
+      "requested_end_mjd": 60600.6730720023,
+      "actual_start_utc": "2024-10-17T16:08:22.010Z",
+      "actual_start_mjd": 60600.6724769695,
+      "actual_end_utc": "2024-10-17T16:09:29.999Z",
+      "actual_end_mjd": 60600.6732638794,
+      "actual_duration_seconds": 67.989019,
+      "subint_index_range": {
+        "first": 0,
+        "last": 2,
+        "count": 3
+      },
+      "block_indices": [
+        0,
+        1,
+        2
+      ],
+      "block_slices": [
+        {
+          "block_index": 0,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 1179648,
+          "n_samples_taken": 1179648,
+          "truncated": false,
+          "block_start_utc": "2024-10-17T16:08:22.010Z",
+          "block_end_utc": "2024-10-17T16:08:29.989Z"
+        },
+        {
+          "block_index": 1,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 1179648,
+          "n_samples_taken": 1179648,
+          "truncated": false,
+          "block_start_utc": "2024-10-17T16:08:29.998Z",
+          "block_end_utc": "2024-10-17T16:08:59.998Z"
+        },
+        {
+          "block_index": 2,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 1179648,
+          "n_samples_taken": 1179648,
+          "truncated": false,
+          "block_start_utc": "2024-10-17T16:08:59.999Z",
+          "block_end_utc": "2024-10-17T16:09:29.999Z"
+        }
+      ],
+      "n_blocks_selected": 3,
+      "n_raw_samples": 3538944,
+      "n_raw_bytes": 7077888,
+      "sample_dtype": "int16",
+      "phase_extrapolated": false,
+      "time_selection": "time_window: whole blocks overlapping the requested time window (subint/block granularity)",
+      "time_end_approximate": false,
+      "extrapolation_note": null,
+      "available_coverage": {
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.6724769695,
+        "end_mjd": 60600.6734044675,
+        "duration_seconds": 80.135831
+      },
+      "label": "start_time + end_time",
+      "raw_array_shape": [
+        3538944
+      ],
+      "raw_array_dtype": "int16",
+      "raw_data_min": -32751,
+      "raw_data_max": 32750
+    },
+    "data_length": {
+      "source_id": "psrfits:J0437-4715:2024-10-17T16:08:22",
+      "request": {
+        "start_time": "60600.67247696947",
+        "end_time": null,
+        "data_length": 131072,
+        "data_length_unit": "samples",
+        "duration_seconds": null,
+        "output_digits": null,
+        "allow_phase_extrapolation": false
+      },
+      "requested_start_utc": "2024-10-17T16:08:22.010Z",
+      "requested_start_mjd": 60600.6724769695,
+      "requested_end_utc": null,
+      "requested_end_mjd": null,
+      "actual_start_utc": "2024-10-17T16:08:22.010Z",
+      "actual_start_mjd": 60600.6724769695,
+      "actual_end_utc": "2024-10-17T16:08:22.896Z",
+      "actual_end_mjd": 60600.6724872312,
+      "actual_duration_seconds": 0.886612,
+      "subint_index_range": {
+        "first": 0,
+        "last": 0,
+        "count": 1
+      },
+      "block_indices": [
+        0
+      ],
+      "block_slices": [
+        {
+          "block_index": 0,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 131072,
+          "n_samples_taken": 131072,
+          "truncated": true,
+          "block_total_samples": 1179648,
+          "block_start_utc": "2024-10-17T16:08:22.010Z",
+          "block_end_utc": "2024-10-17T16:08:29.989Z"
+        }
+      ],
+      "n_blocks_selected": 1,
+      "n_raw_samples": 131072,
+      "n_raw_bytes": 262144,
+      "sample_dtype": "int16",
+      "phase_extrapolated": false,
+      "time_selection": "data_length_samples: sequential from first block at/after start_time (last block truncated by raw sample count)",
+      "time_end_approximate": true,
+      "extrapolation_note": null,
+      "available_coverage": {
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.6724769695,
+        "end_mjd": 60600.6734044675,
+        "duration_seconds": 80.135831
+      },
+      "requested_data_length": 131072,
+      "requested_data_length_unit": "samples",
+      "label": "data_length=131072 samples",
+      "raw_array_shape": [
+        131072
+      ],
+      "raw_array_dtype": "int16",
+      "raw_data_min": -32751,
+      "raw_data_max": 32750
+    },
+    "duration_seconds": {
+      "source_id": "psrfits:J0437-4715:2024-10-17T16:08:22",
+      "request": {
+        "start_time": "2024-10-17T16:08:28.421Z",
+        "end_time": null,
+        "data_length": null,
+        "data_length_unit": "samples",
+        "duration_seconds": 35.0,
+        "output_digits": null,
+        "allow_phase_extrapolation": false
+      },
+      "requested_start_utc": "2024-10-17T16:08:28.421Z",
+      "requested_start_mjd": 60600.672551169,
+      "requested_end_utc": "2024-10-17T16:09:03.421Z",
+      "requested_end_mjd": 60600.6729562616,
+      "actual_start_utc": "2024-10-17T16:08:22.010Z",
+      "actual_start_mjd": 60600.6724769695,
+      "actual_end_utc": "2024-10-17T16:09:29.999Z",
+      "actual_end_mjd": 60600.6732638794,
+      "actual_duration_seconds": 67.989019,
+      "subint_index_range": {
+        "first": 0,
+        "last": 2,
+        "count": 3
+      },
+      "block_indices": [
+        0,
+        1,
+        2
+      ],
+      "block_slices": [
+        {
+          "block_index": 0,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 1179648,
+          "n_samples_taken": 1179648,
+          "truncated": false,
+          "block_start_utc": "2024-10-17T16:08:22.010Z",
+          "block_end_utc": "2024-10-17T16:08:29.989Z"
+        },
+        {
+          "block_index": 1,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 1179648,
+          "n_samples_taken": 1179648,
+          "truncated": false,
+          "block_start_utc": "2024-10-17T16:08:29.998Z",
+          "block_end_utc": "2024-10-17T16:08:59.998Z"
+        },
+        {
+          "block_index": 2,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 1179648,
+          "n_samples_taken": 1179648,
+          "truncated": false,
+          "block_start_utc": "2024-10-17T16:08:59.999Z",
+          "block_end_utc": "2024-10-17T16:09:29.999Z"
+        }
+      ],
+      "n_blocks_selected": 3,
+      "n_raw_samples": 3538944,
+      "n_raw_bytes": 7077888,
+      "sample_dtype": "int16",
+      "phase_extrapolated": false,
+      "time_selection": "duration: whole blocks overlapping the requested time window (subint/block granularity)",
+      "time_end_approximate": false,
+      "extrapolation_note": null,
+      "available_coverage": {
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.6724769695,
+        "end_mjd": 60600.6734044675,
+        "duration_seconds": 80.135831
+      },
+      "label": "duration_seconds=35",
+      "raw_array_shape": [
+        3538944
+      ],
+      "raw_array_dtype": "int16",
+      "raw_data_min": -32751,
+      "raw_data_max": 32750
+    },
+    "output_digits_100000": {
+      "source_id": "psrfits:J0437-4715:2024-10-17T16:08:22",
+      "request": {
+        "start_time": "60600.67247696947",
+        "end_time": null,
+        "data_length": null,
+        "data_length_unit": "samples",
+        "duration_seconds": null,
+        "output_digits": 100000,
+        "allow_phase_extrapolation": false
+      },
+      "requested_start_utc": "2024-10-17T16:08:22.010Z",
+      "requested_start_mjd": 60600.6724769695,
+      "requested_end_utc": null,
+      "requested_end_mjd": null,
+      "actual_start_utc": "2024-10-17T16:08:22.010Z",
+      "actual_start_mjd": 60600.6724769695,
+      "actual_end_utc": "2024-10-17T16:08:22.711Z",
+      "actual_end_mjd": 60600.6724850841,
+      "actual_duration_seconds": 0.701107,
+      "subint_index_range": {
+        "first": 0,
+        "last": 0,
+        "count": 1
+      },
+      "block_indices": [
+        0
+      ],
+      "block_slices": [
+        {
+          "block_index": 0,
+          "start_sample_in_block": 0,
+          "stop_sample_in_block": 103648,
+          "n_samples_taken": 103648,
+          "truncated": true,
+          "block_total_samples": 1179648,
+          "block_start_utc": "2024-10-17T16:08:22.010Z",
+          "block_end_utc": "2024-10-17T16:08:29.989Z"
+        }
+      ],
+      "n_blocks_selected": 1,
+      "n_raw_samples": 103648,
+      "n_raw_bytes": 207296,
+      "sample_dtype": "int16",
+      "phase_extrapolated": false,
+      "time_selection": "output_digits: sequential from first block at/after start_time (last block truncated by raw sample count)",
+      "time_end_approximate": true,
+      "extrapolation_note": null,
+      "available_coverage": {
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "start_mjd": 60600.6724769695,
+        "end_mjd": 60600.6734044675,
+        "duration_seconds": 80.135831
+      },
+      "output_digits_estimate": {
+        "output_digits": 100000,
+        "acceptance_rate": 0.984375,
+        "whitened_bytes_for_accepts": 101588,
+        "whitened_bytes_with_margin": 103636,
+        "hash_blocks": 3239,
+        "raw_bytes_needed": 207296,
+        "bytes_per_sample": 2,
+        "raw_samples_needed": 103648,
+        "formula": "raw_samples = ceil(ceil((ceil(digits/acceptance)+margin_blocks*digest_bytes)/digest_bytes)*chunk_bytes/bytes_per_sample)"
+      },
+      "requested_digits": 100000,
+      "estimated_raw_samples": 103648,
+      "label": "output_digits=100000 (reverse length)",
+      "raw_array_shape": [
+        103648
+      ],
+      "raw_array_dtype": "int16",
+      "raw_data_min": -32751,
+      "raw_data_max": 32750
+    }
+  },
+  "negative_checks": {
+    "out_of_coverage_without_flag": {
+      "raised": true,
+      "error": "requested start_time 2035-01-01T00:00:00.000Z (MJD 64328.00000000) is outside real observation coverage [2024-10-17T16:08:22.010Z (MJD 60600.67247697) .. 2024-10-17T16:09:42.145Z (MJD 60600.67340447)]. No data exist for that time; refusing to fabricate."
+    },
+    "out_of_coverage_with_flag": {
+      "raised": false,
+      "phase_extrapolated": true,
+      "actual_start_utc": "2024-10-17T16:08:22.010Z",
+      "actual_end_utc": "2024-10-17T16:08:59.998Z",
+      "n_raw_samples": 2359296,
+      "extrapolation_note": "requested start_time is outside real coverage; clipped to available real observation and marked phase_extrapolated=True (data are NOT from the requested timestamp)."
+    }
+  },
+  "adapter_support": {
+    "psrfits": {
+      "status": "implemented_full_parser",
+      "magic": "FITSTYPE='PSRFITS', SIMPLE=T, .rf/.fits",
+      "payload": "SUBINT BINTABLE DATA column, big-endian int16, TDIM-based reshape"
+    },
+    "fil": {
+      "status": "implemented_header_parser_and_8/16/32bit_reader",
+      "magic": "HEADER_START ... HEADER_END",
+      "packed_1_2_4bit": "recognised, decoding not implemented"
+    },
+    "sigmf": {
+      "status": "implemented_stdlib_json_parser",
+      "magic": ".sigmf-meta JSON global.datatype + .sigmf-data",
+      "external_sigmf_package_required": false
+    }
+  },
+  "time_slicing_rules": {
+    "end_condition_priority": "mutually exclusive: only one of end_time / data_length / duration_seconds / output_digits",
+    "default_start": "earliest available coverage",
+    "default_end": "latest available coverage",
+    "time_granularity_note": "PSRFITS fold-mode is sliced at SUBINT blocks (whole blocks overlapping the window are included); partial last block by sample count marks time_end_approximate=true",
+    "out_of_coverage": "raises SliceError with coverage range; allow_phase_extrapolation=True clips to real data and sets phase_extrapolated=true"
+  },
+  "protected_artifacts": {
+    "checked_before": {
+      "dice_output.txt": {
+        "expected_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "actual_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "unchanged": true
+      },
+      "report.json": {
+        "expected_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "actual_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "unchanged": true
+      },
+      "validation_report.json": {
+        "expected_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "actual_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "unchanged": true
+      },
+      "data_raw/paf_241017_160822_B02.rf": {
+        "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "actual_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "unchanged": true
+      }
+    },
+    "checked_after": {
+      "dice_output.txt": {
+        "expected_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "actual_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "unchanged": true
+      },
+      "report.json": {
+        "expected_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "actual_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "unchanged": true
+      },
+      "validation_report.json": {
+        "expected_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "actual_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "unchanged": true
+      },
+      "data_raw/paf_241017_160822_B02.rf": {
+        "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "actual_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "unchanged": true
+      }
+    },
+    "all_unchanged": true
+  }
+}

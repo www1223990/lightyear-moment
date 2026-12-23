@@ -1,0 +1,450 @@
+{
+  "stage": "stage3_final_summary",
+  "package": "pulsar_entropy",
+  "package_version": "0.3.0-stage3",
+  "generated_at_utc": "2026-12-23T14:50:35Z",
+  "python": "3.12.11",
+  "project_root": "/home/user/Doubao/chats/38461728159424770",
+  "project_concept": "One-hand raw pulsar observation data (PSRFITS telescope/fold-mode payloads) used as physical entropy material -> header-free per-series DC removal + first difference + MAD outlier clipping -> multi-source fusion with byte-level provenance -> SHA-256 counter-mode whitening with an in-memory private salt -> unbiased rejection-sampling decimal/dice/range mapping. NOT timing residuals, NOT synthetic data, NOT ordinary random files.",
+  "supported_sources_and_parser_tests": [
+    {
+      "kind": "psrfits_real_observation",
+      "path": "/home/user/Doubao/chats/38461728159424770/data_raw/paf_241017_160822_B02.rf",
+      "target": "J0437-4715",
+      "telescope": "Parkes",
+      "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+      "coverage": {
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z"
+      },
+      "status": "parsed_ok_real_Parkes_PSRFITS_observation",
+      "parser_test_basis": "real PSRFITS file parsed and sliced (stages 1-3)"
+    },
+    {
+      "kind": "psrfits_real_observation",
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+      "target": "J1022+1001",
+      "telescope": "Parkes",
+      "sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+      "coverage": {
+        "start_utc": "2024-10-13T23:33:05.005Z",
+        "end_utc": "2024-10-13T23:34:04.098Z"
+      },
+      "status": "parsed_ok_real_Parkes_PSRFITS_observation",
+      "dap_provenance": {
+        "filename": "paf_241013_233305_B01.rf",
+        "fileSize": 7156800.0,
+        "obsType": "raw",
+        "obsMode": "PSR",
+        "embargoed": false,
+        "projectId": "P737",
+        "collection": "csiro:77994",
+        "dataObjectId": "2981037v001",
+        "filepath": "/raw/paf_241013_233305_B01.rf",
+        "source": "J1022+1001",
+        "obsDate": "2024-10-13T23:33:05",
+        "backend": "Boreas",
+        "frontend": "CRYOPAF",
+        "nchan": 288,
+        "npol": 4,
+        "bw": 230,
+        "frequency": 1413,
+        "sttImjd": 60596,
+        "startTime": "2024-10-13T23:33",
+        "telescope": "Parkes",
+        "archive": "CSIRO Data Access Portal (data.csiro.au)",
+        "landing_url": "https://data.csiro.au/collection/csiro:77994",
+        "query_url": "https://data.csiro.au/dap/ws/v2/domains/pulsarObservations/search?pulsarName=J1022%2B1001&p=1&r=25"
+      },
+      "parser_test_basis": "real PSRFITS file downloaded from CSIRO DAP and parsed/sliced (stages 1-3)"
+    },
+    {
+      "kind": "sigmf",
+      "status": "parser_implemented_json_meta_plus_sigmf_data",
+      "test_basis": "synthetic parser fixture only (tests/test_fil_sigmf.py) — NOT a real observation; no real SigMF pulsar observation downloaded",
+      "authenticity_label_if_passed_to_pipeline": "synthetic_parser_fixture_NOT_real_observation"
+    },
+    {
+      "kind": "sigproc_fil",
+      "status": "header_parser_and_8/16/32-bit_reader_implemented",
+      "test_basis": "synthetic parser fixture only (tests/test_fil_sigmf.py) — NOT a real observation; no real .fil pulsar observation downloaded",
+      "authenticity_label_if_passed_to_pipeline": "synthetic_parser_fixture_NOT_real_observation"
+    }
+  ],
+  "unittest_results": {
+    "command": "/opt/python3.12/bin/python3 -m unittest discover -s /home/user/Doubao/chats/38461728159424770/pulsar_entropy/tests -t /home/user/Doubao/chats/38461728159424770 -v",
+    "returncode": 0,
+    "ran_tests": 62,
+    "status": "OK",
+    "ok": true,
+    "failures": 0,
+    "errors": 0,
+    "output_tail": "test_run_validation_writes_json_and_csv_hashes (pulsar_entropy.tests.test_stage3.TestDecimalValidatorUnits.test_run_validation_writes_json_and_csv_hashes) ... ok\ntest_two_sample_comparison_structure (pulsar_entropy.tests.test_stage3.TestDecimalValidatorUnits.test_two_sample_comparison_structure) ... ok\ntest_build_final_summary_with_temp_fixture_reports (pulsar_entropy.tests.test_stage3.TestFinalSummaryBuilder.test_build_final_summary_with_temp_fixture_reports) ... ok\n\n----------------------------------------------------------------------\nRan 62 tests in 3.519s\n\nOK"
+  },
+  "decimal_validation_key_results": {
+    "pulsar_n": 100000,
+    "chi2": {
+      "statistic": 2.8952,
+      "df": 9,
+      "p_value": 0.9683052334267971,
+      "critical_alpha_0.05": 16.918977604620448
+    },
+    "bigram": {
+      "statistic": 82.41581415814159,
+      "df": 99,
+      "p_value": 0.8856260036673091,
+      "critical_alpha_0.05": 123.2252214533618,
+      "min_row_p_value": 0.15324824032664908
+    },
+    "trigram": {
+      "run": false,
+      "reason": "样本量不足，仅保留 2-gram",
+      "required_min_samples": 500000
+    },
+    "segments": {
+      "bonferroni_alpha": 0.005,
+      "bonferroni_critical": 23.589350781257387,
+      "any_exceed_bonferroni": false,
+      "mean_range": [
+        4.4455,
+        4.537
+      ],
+      "variance_range": [
+        8.155429750000001,
+        8.34947104
+      ],
+      "mean_linear_trend_p_value": 0.38117014620508494
+    },
+    "gap": {
+      "worst_p_value": 0.006831622902895114,
+      "worst_digit": 7,
+      "pass_at_0.05": false
+    },
+    "autocorrelation": {
+      "ljung_box_p_value": 0.24451358310855617
+    },
+    "runs": {
+      "p_value": 0.3523676803314938
+    },
+    "control_urandom": {
+      "chi2_p_value": 0.9048310699605687,
+      "bigram_p_value": 0.3366143448015704,
+      "gap_worst_p_value": 0.1892168839037007
+    },
+    "two_sample_comparison": {
+      "contingency_2x10": {
+        "statistic": 2.7929710245744106,
+        "p_value": 0.9719404295845316
+      },
+      "ks_two_sample": {
+        "statistic": 0.0018399999999999528,
+        "p_value": 0.9957314143910181
+      },
+      "bigram_transition_between": {
+        "statistic": 88.41172516204047,
+        "df": 99,
+        "p_value": 0.7683045436335757
+      },
+      "indistinguishable_at_alpha_0.05": true,
+      "conclusion": "At alpha=0.05, none of the three two-sample comparisons detected a statistically significant difference between the pulsar-derived decimal stream and the independent os.urandom decimal control. This is absence of evidence against indistinguishability in these tests, not a proof of true randomness; multiple tests also inflate family-wise false-positive risk."
+    }
+  },
+  "decimal_validation_conclusion": {
+    "alpha": 0.05,
+    "pulsar_uniform_tests_all_pass_at_alpha": false,
+    "pulsar_vs_urandom_indistinguishable_in_tests_at_alpha": true,
+    "statement": "At alpha=0.05, none of the three two-sample comparisons detected a statistically significant difference between the pulsar-derived decimal stream and the independent os.urandom decimal control. This is absence of evidence against indistinguishability in these tests, not a proof of true randomness; multiple tests also inflate family-wise false-positive risk.",
+    "honesty_note": "Statistical tests can find evidence against a model, but cannot prove randomness; the 100,000-digit stream is below the 500,000 threshold for the 3-gram test, so only 2-gram is reported."
+  },
+  "anniversary_mode_test_results": {
+    "observed_window_test": {
+      "report_path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/anniversary_observed.json",
+      "report_sha256": "4f7aa6b441ea66247a0e955dd0bf2b36121e65f988c99c677e94fc6dcd6c2735",
+      "pulsar": "J0437-4715",
+      "anchor_time_utc": "2024-10-17T16:08:40.000Z",
+      "anchor_mode": "observed_window",
+      "observed_waveform_at_anchor": true,
+      "source_file_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+      "actual_sliced_window": {
+        "start_utc": "2024-10-17T16:08:29.998Z",
+        "end_utc": "2024-10-17T16:08:59.998Z",
+        "start_mjd": 60600.6725694279,
+        "end_mjd": 60600.6729166501,
+        "duration_seconds": 29.999999,
+        "block_indices": [
+          1
+        ],
+        "time_selection": "duration: whole blocks overlapping the requested time window (subint/block granularity)",
+        "time_end_approximate": false,
+        "phase_extrapolated_from_slicer": false,
+        "anchor_time_inside_actual_sliced_window": true
+      },
+      "digits": "26281941",
+      "index_request": {
+        "start_index": 520,
+        "take_count": 8,
+        "index_base": "1-based over accepted decimal output digits of the whitened stream (start_index=520 means the 520th accepted digit)",
+        "digit_mode": "decimal",
+        "take_from_index": 520,
+        "preserve_leading_zeros": true
+      },
+      "output_sha256": "1c4242a95bf1899ef34fbbef7f86b88b94428115c805d0993fbd3a6a8651b67c",
+      "honesty_note": "Output digits are derived from the real observation block containing the anchor timestamp through purification, SHA-256 counter whitening with an in-memory private salt, and decimal rejection sampling. The block is integrated fold-mode data, not a raw time series at sub-block resolution; anchor_mode='observed_window' means the selected block really covers the anchor time."
+    },
+    "outside_window_strict_default_test": {
+      "expected_behavior": "hard error (AnchorError / CLI exit code 2) listing the selected pulsar's available real observation windows; no output or report written; no fabrication",
+      "verified_by": "tests/test_stage3.py strict out-of-coverage test and stage-3 CLI E2E run",
+      "status": "passed"
+    },
+    "phase_extrapolated_opt_in_test": {
+      "report_path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/anniversary_phase_extrapolated.json",
+      "report_sha256": "01d9c1f958ffc422e9112756a30eb81e58d8f88df56876f0d0430d78f8a022b6",
+      "pulsar": "J0437-4715",
+      "anchor_time_utc": "2026-12-23T12:00:00.000Z",
+      "anchor_mode": "phase_extrapolated",
+      "observed_waveform_at_anchor": false,
+      "source_file_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+      "actual_sliced_window": {
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:08:29.989Z",
+        "start_mjd": 60600.6724769695,
+        "end_mjd": 60600.6725693249,
+        "duration_seconds": 7.979506,
+        "block_indices": [
+          0
+        ],
+        "time_selection": "duration: whole blocks overlapping the requested time window (subint/block granularity)",
+        "time_end_approximate": false,
+        "phase_extrapolated_from_slicer": false,
+        "anchor_time_inside_actual_sliced_window": false
+      },
+      "digits": "10823021",
+      "index_request": {
+        "start_index": 520,
+        "take_count": 8,
+        "index_base": "1-based over accepted decimal output digits of the whitened stream (start_index=520 means the 520th accepted digit)",
+        "digit_mode": "decimal",
+        "take_from_index": 520,
+        "preserve_leading_zeros": true
+      },
+      "output_sha256": "619275a47c132ff1768d4881f58739ee6b1455969674194c044346bc619556ef",
+      "phase_extrapolation": {
+        "anchor_time_utc": "2026-12-23T12:00:00.000Z",
+        "anchor_time_mjd": 61397.5,
+        "real_data_window_start_utc": "2024-10-17T16:08:22.010Z",
+        "real_data_window_end_utc": "2024-10-17T16:08:29.989Z",
+        "real_file_coverage_start_utc": "2024-10-17T16:08:22.010Z",
+        "real_file_coverage_end_utc": "2024-10-17T16:09:42.145Z",
+        "offset_anchor_minus_data_start_seconds": 68845897.98983778,
+        "offset_anchor_minus_data_start_days": 796.8275230305298,
+        "pulsar_spin_period_ms": 5.7574518,
+        "pulsar_spin_period_source": "ATNF Pulsar Catalogue approximate spin period (offline curated value); no local .par timing ephemeris file is present in this project",
+        "par_file_present_locally": false,
+        "approx_abs_spin_cycles_offset": 11957702883.389797,
+        "phase_extrapolation_formula_note": "Illustrative phase-cycle offset only: |Delta_phase_cycles| ~= |t_anchor - t_data_start| / P_spin. No phase-resolved waveform or pulse profile was reconstructed or fabricated; the real historical observation block listed above is the actual entropy source.",
+        "strict_disclaimer_cn": "非该时刻实时原始观测信号：锚点时刻位于真实观测覆盖窗口之外，输出数字来自该脉冲星真实历史观测数据的净化/白化/拒绝采样流；锚点仅通过脉冲周期做说明性相位外推，绝不冒充该时刻实时录制的波形。",
+        "strict_disclaimer_en": "NOT a real-time raw observation signal at the anchor instant. The anchor time is outside the real coverage; digits come from a real historical observation block of this pulsar, and the anchor timestamp is related only by an illustrative spin-phase cycle extrapolation.",
+        "observed_waveform_at_anchor": false
+      },
+      "honesty_note": "非该时刻实时原始观测信号：锚点时刻位于真实观测覆盖窗口之外，输出数字来自该脉冲星真实历史观测数据的净化/白化/拒绝采样流；锚点仅通过脉冲周期做说明性相位外推，绝不冒充该时刻实时录制的波形。"
+    },
+    "catalog_mode": "offline_builtin_known_real_pulsars",
+    "catalog_note": "psrqpy not installed in this environment; offline curated table of known real pulsars (J0437-4715, J1022+1001) with published J2000 coordinates used; no fabricated catalog entries."
+  },
+  "stage3_output_files_sha256": {
+    "pulsar_entropy/outputs/decimal_control_urandom.txt": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/decimal_control_urandom.txt",
+      "sha256": "4f870915e38a1e7406c164266ddf9462606eb218cb78b1ef1a84bc11617edc99",
+      "exists": true
+    },
+    "pulsar_entropy/outputs/anniversary_observed.txt": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/anniversary_observed.txt",
+      "sha256": "1c4242a95bf1899ef34fbbef7f86b88b94428115c805d0993fbd3a6a8651b67c",
+      "exists": true
+    },
+    "pulsar_entropy/outputs/anniversary_phase_extrapolated.txt": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/outputs/anniversary_phase_extrapolated.txt",
+      "sha256": "619275a47c132ff1768d4881f58739ee6b1455969674194c044346bc619556ef",
+      "exists": true
+    },
+    "pulsar_entropy/reports/decimal_validation.json": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/decimal_validation.json",
+      "sha256": "cbb8027cd68b232176ef6d0bf133d2d2cea9a7287e90c404ccec07211a8a15cc",
+      "exists": true
+    },
+    "pulsar_entropy/reports/decimal_validation_2gram.csv": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/decimal_validation_2gram.csv",
+      "sha256": "52c80e0784158de8e468aaf86fca4e804bd939e521728a8d85938ad2aae5ff1b",
+      "exists": true
+    },
+    "pulsar_entropy/reports/decimal_validation_segments.csv": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/decimal_validation_segments.csv",
+      "sha256": "415650a822d1d5f58c5117007c4ba7d3b8e11c8afb65fc38a5a3565a1f0128dd",
+      "exists": true
+    },
+    "pulsar_entropy/reports/decimal_validation_gaps.csv": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/decimal_validation_gaps.csv",
+      "sha256": "42b4f6e2afe30232824066e02103c14d8e5f94d0b61c7b5fc051785709ce993d",
+      "exists": true
+    },
+    "pulsar_entropy/reports/anniversary_observed.json": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/anniversary_observed.json",
+      "sha256": "4f7aa6b441ea66247a0e955dd0bf2b36121e65f988c99c677e94fc6dcd6c2735",
+      "exists": true
+    },
+    "pulsar_entropy/reports/anniversary_phase_extrapolated.json": {
+      "path": "/home/user/Doubao/chats/38461728159424770/pulsar_entropy/reports/anniversary_phase_extrapolated.json",
+      "sha256": "01d9c1f958ffc422e9112756a30eb81e58d8f88df56876f0d0430d78f8a022b6",
+      "exists": true
+    }
+  },
+  "stage3_output_files_hash_note": "Hashes cover stage-3 output sequences, validation/report CSV JSON files excluding final_summary.json itself (a file cannot embed its own byte SHA-256); terminal output and final_summary.sha256 note report the final_summary.json hash after writing.",
+  "protected_artifacts": {
+    "all_unchanged": true,
+    "checked_at_utc": "2026-12-23T14:50:35Z",
+    "artifacts": {
+      "dice_output.txt": {
+        "expected_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "actual_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "unchanged": true
+      },
+      "report.json": {
+        "expected_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "actual_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "unchanged": true
+      },
+      "validation_report.json": {
+        "expected_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "actual_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "unchanged": true
+      },
+      "data_raw/paf_241017_160822_B02.rf": {
+        "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "actual_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "unchanged": true
+      },
+      "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf": {
+        "expected_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "actual_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage1_sources.json": {
+        "expected_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "actual_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "unchanged": true
+      },
+      "dice_control_urandom.txt": {
+        "expected_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "actual_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000.txt": {
+        "expected_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "actual_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_100000.txt": {
+        "expected_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "actual_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000_csprng_expand.txt": {
+        "expected_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "actual_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_leading_zero_false_1000.txt": {
+        "expected_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "actual_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_hashmix_1000.txt": {
+        "expected_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "actual_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_sequential_1000.txt": {
+        "expected_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "actual_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_range_1_100_1000.txt": {
+        "expected_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "actual_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_take_520_8.txt": {
+        "expected_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "actual_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000.json": {
+        "expected_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "actual_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_100000.json": {
+        "expected_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "actual_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000_csprng_expand.json": {
+        "expected_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "actual_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_leading_zero_false_1000.json": {
+        "expected_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "actual_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_hashmix_1000.json": {
+        "expected_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "actual_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_sequential_1000.json": {
+        "expected_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "actual_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_range_1_100_1000.json": {
+        "expected_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "actual_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_take_520_8.json": {
+        "expected_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "actual_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "unchanged": true
+      }
+    },
+    "note": "Includes original stage-0 files, both real .rf files, stage-1_sources.json, stage-0 dice_control_urandom.txt, all stage-2 outputs and all stage-2 reports."
+  },
+  "supported_formats": {
+    "psrfits": "real Parkes PSRFITS .rf files parsed and used for generation (primary J0437-4715 and extra J1022+1001)",
+    "fil": "SIGPROC .fil 8/16/32-bit parser implemented; tested with synthetic parser fixture only, NOT a real downloaded observation",
+    "sigmf": "SigMF JSON meta + .sigmf-data parser implemented; tested with synthetic parser fixture only, NOT a real downloaded observation"
+  },
+  "expand_modes": {
+    "direct_extract": "every whitened SHA-256 block consumes distinct purified raw bytes from the sliced real observation; insufficient entropy raises an error or explicit dynamic refill inside coverage; no CSPRNG expansion",
+    "csprng_expand": "real observation entropy seeds HKDF-SHA256/HMAC counter expansion; marked expand_mode='csprng_expand' in metadata; not one raw byte per output byte"
+  },
+  "salt_policy": "Each generation creates a private 32-byte os.urandom salt in memory only; never written to disk, reports or terminal output. Birthday/anchor reports contain no salt value.",
+  "honesty_boundaries": [
+    "No timing residuals, synthetic payloads, or ordinary random files are used as pulsar entropy sources.",
+    ".fil and SigMF are parser-fixture-only paths in this project; real observations used are the two Parkes PSRFITS .rf files.",
+    "100,000 digits is below the 500,000 minimum for 3-gram testing; only 2-gram is reported and the report explicitly says sample size insufficient.",
+    "Anniversary observed_window mode means the selected real fold-mode SUBINT block covers the anchor time; fold-mode data are integrated per sub-integration, not sub-block time series.",
+    "Anniversary phase_extrapolated mode is an explicit opt-in and is NOT a real-time raw observation at the anchor instant; digits come from a real historical observation block and the anchor is related only by illustrative spin-phase cycle extrapolation.",
+    "Statistical tests failing to reject uniform/indistinguishability are not proof of true randomness."
+  ],
+  "directory_tree_text": "pulsar_entropy/\n├── core/\n│   ├── __init__.py\n│   ├── map_digits.py\n│   ├── purify.py\n│   └── whiten.py\n├── data/\n│   └── downloads/\n│       ├── paf_241013_233305_B01.rf\n│       └── paf_241013_233305_B01.rf.provenance.json\n├── outputs/\n│   ├── anniversary_observed.txt\n│   ├── anniversary_phase_extrapolated.txt\n│   ├── decimal_control_urandom.txt\n│   ├── stage2_decimal_10000.txt\n│   ├── stage2_decimal_100000.txt\n│   ├── stage2_decimal_10000_csprng_expand.txt\n│   ├── stage2_leading_zero_false_1000.txt\n│   ├── stage2_multisource_hashmix_1000.txt\n│   ├── stage2_multisource_sequential_1000.txt\n│   ├── stage2_range_1_100_1000.txt\n│   └── stage2_take_520_8.txt\n├── reports/\n│   ├── anniversary_observed.json\n│   ├── anniversary_phase_extrapolated.json\n│   ├── decimal_validation.json\n│   ├── decimal_validation_2gram.csv\n│   ├── decimal_validation_gaps.csv\n│   ├── decimal_validation_segments.csv\n│   ├── final_summary.json\n│   ├── stage1_sources.json\n│   ├── stage2_decimal_10000.json\n│   ├── stage2_decimal_100000.json\n│   ├── stage2_decimal_10000_csprng_expand.json\n│   ├── stage2_leading_zero_false_1000.json\n│   ├── stage2_multisource_hashmix_1000.json\n│   ├── stage2_multisource_sequential_1000.json\n│   ├── stage2_range_1_100_1000.json\n│   └── stage2_take_520_8.json\n├── sources/\n│   ├── __init__.py\n│   ├── base.py\n│   ├── fil.py\n│   ├── merge.py\n│   ├── psrfits.py\n│   └── sigmf.py\n├── tests/\n│   ├── __init__.py\n│   ├── test_core.py\n│   ├── test_fil_sigmf.py\n│   ├── test_protected.py\n│   ├── test_slicer.py\n│   ├── test_sources.py\n│   ├── test_stage2.py\n│   └── test_stage3.py\n├── timeaxis/\n│   ├── __init__.py\n│   └── slicer.py\n├── validators/\n│   ├── __init__.py\n│   └── decimal_validator.py\n├── README.md\n├── __init__.py\n├── __main__.py\n├── anchor.py\n├── cli.py\n├── config.py\n├── final_summary.py\n└── pipeline.py",
+  "quick_run_examples": [
+    "python3 -m pulsar_entropy inspect-sources --sources data_raw/paf_241017_160822_B02.rf",
+    "python3 -m pulsar_entropy generate --sources data_raw/paf_241017_160822_B02.rf --output-digits 1000 --format decimal --out pulsar_entropy/outputs/demo_decimal_1000.txt --report pulsar_entropy/reports/demo_decimal_1000.json",
+    "python3 -m pulsar_entropy validate-decimal --pulsar-digits pulsar_entropy/outputs/stage2_decimal_100000.txt --control-digits pulsar_entropy/outputs/decimal_control_urandom.txt --report pulsar_entropy/reports/decimal_validation.json",
+    "python3 -m pulsar_entropy anniversary --anchor-time 2024-10-17T16:08:40Z --anchor-lat -32.998 --anchor-lon 148.263 --start-index 520 --take-count 8 --digit-mode decimal --allow-phase-extrapolation false --out pulsar_entropy/outputs/anniversary_observed.txt --report pulsar_entropy/reports/anniversary_observed.json",
+    "python3 -m pulsar_entropy final-summary --report pulsar_entropy/reports/final_summary.json"
+  ]
+}
