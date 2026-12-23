@@ -34,6 +34,7 @@ from .sources.registry import (
 from .configfile import (
     ConfigError, config_cache_dir, load_config, resolve_config_path, run_batch,
 )
+from .automation import JobError, run_job
 
 
 # ---------------------------------------------------------------------------
@@ -746,6 +747,56 @@ def cmd_final_summary(args) -> int:
     return 0
 
 
+def cmd_run(args) -> int:
+    def show_progress(ev: dict) -> None:
+        if args.json:
+            return
+        if not getattr(args, "quiet", False):
+            print(f"[{ev.get('percent', 0):3d}%] {ev.get('stage')}: {ev.get('message')}", file=sys.stderr)
+
+    try:
+        res = run_job(
+            mode=args.mode,
+            pulsar=args.pulsar,
+            anchor_time=args.anchor_time,
+            count=args.count,
+            out_format=args.out_format,
+            range_min=args.range_min,
+            range_max=args.range_max,
+            start_index=args.start_index,
+            allow_phase_extrapolation=args.allow_phase_extrapolation,
+            lat=args.lat,
+            lon=args.lon,
+            output_dir=args.output_dir,
+            cache_dir=args.cache_dir,
+            online=not args.offline,
+            allow_local_fallback=bool(args.allow_local_fallback),
+            max_download_bytes=int(args.max_download_mb * 1024 * 1024),
+            retries=args.retries,
+            timeout=args.timeout,
+            progress=show_progress,
+        )
+    except (JobError, ValueError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False, default=str))
+    else:
+        print("=" * 78)
+        print("RUN COMPLETED (auto job)")
+        print(f"  job folder : {res['job_dir']}")
+        print(f"  result     : {res['files']['result']}")
+        print(f"  report     : {res['files']['report']}")
+        print(f"  provenance : {res['files']['provenance']}")
+        print(f"  pulsar     : {res['pulsar'].get('selected')}")
+        print(f"  source     : {res['source'].get('filename')} ({res['source'].get('source_status')})")
+        h = res.get("honesty", {})
+        if h.get("anchor_mode"):
+            print(f"  anchor_mode: {h.get('anchor_mode')}  phase_extrapolated={h.get('phase_extrapolated')}")
+        print("=" * 78)
+    return 0
+
+
 # ---------------------------------------------------------------------------
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
@@ -872,6 +923,39 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument("--force", action="store_true",
                     help="allow explicitly overwriting a path that matches a protected historical artifact")
     pa.set_defaults(func=cmd_anniversary)
+
+    pr = sub.add_parser(
+        "run",
+        help="one-command auto job: online lookup/download -> generate/anniversary -> output folder")
+    pr.add_argument("--mode", choices=["generate", "anniversary"], default="generate")
+    pr.add_argument("--pulsar", default="auto",
+                    help="pulsar name from catalog, or 'auto' (default: primary registered real source)")
+    pr.add_argument("--anchor-time", "--time", dest="anchor_time", default=None,
+                    help="ISO8601 time (UTC or with offset) / MJD; required for --mode anniversary")
+    pr.add_argument("--count", "--digits", dest="count", type=int, default=100,
+                    help="number of output symbols (default 100)")
+    pr.add_argument("--format", dest="out_format", choices=["decimal", "dice", "range"], default="decimal")
+    pr.add_argument("--range-min", type=int, default=None)
+    pr.add_argument("--range-max", type=int, default=None)
+    pr.add_argument("--start-index", type=int, default=1, help="1-based start index (default 1)")
+    pr.add_argument("--allow-phase-extrapolation", action="store_true",
+                    help="explicitly allow out-of-window anniversary result marked phase_extrapolated")
+    pr.add_argument("--lat", type=float, default=None, help="optional observer latitude")
+    pr.add_argument("--lon", type=float, default=None, help="optional observer east longitude")
+    pr.add_argument("--output-dir", default=None,
+                    help="base output folder (default: ~/LightyearMoment/outputs)")
+    pr.add_argument("--cache-dir", default=None, help="download cache directory")
+    pr.add_argument("--offline", action="store_true",
+                    help="skip network lookup; only use verified local/cache copy (auxiliary mode)")
+    pr.add_argument("--no-local-fallback", dest="allow_local_fallback", action="store_false", default=True,
+                    help="if online lookup fails, do not fall back to local/cache copies")
+    pr.add_argument("--max-download-mb", type=float, default=286.0,
+                    help="max allowed size for dynamically discovered online observations (default 286 MiB)")
+    pr.add_argument("--retries", type=int, default=3)
+    pr.add_argument("--timeout", type=float, default=120.0)
+    pr.add_argument("--json", action="store_true", help="emit machine-readable job result JSON")
+    pr.add_argument("--quiet", action="store_true", help="suppress progress lines")
+    pr.set_defaults(func=cmd_run)
 
     pf = sub.add_parser("final-summary", help="run full unittest suite and write reports/final_summary.json")
     pf.add_argument("--validation-report", default=str(REPORTS_DIR / "decimal_validation.json"))

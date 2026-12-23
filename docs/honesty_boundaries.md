@@ -18,6 +18,7 @@
 - **私密盐/内部种子不泄露**：盐只在每次运行的内存中生成和使用，不写入输出、报告、日志或终端；报告只记录盐长度、来源与 `salt_persisted=false`，也不输出原始观测载荷内容。流式生成与批处理的 TOML 批处理状态缓存同样不保存盐/种子；`acquire` 只下载/校验公开原始观测文件。
 - **流式生成不改变诚实边界**：`--streaming` 只是按 `phase_bins` 行对齐分块读取并要求行对齐的净化块边界，仍使用相同的净化和 SHA-256 计数器白化公式，报告如实记录 `streaming.enabled` 与 `full_raw_payload_loaded_in_memory=false`；它不会把不支持的格式、融合模式或外推状态改标为受支持。
 - **自动下载不是真实性外推**：`acquire` 只信任内置源目录中写明的期望大小与 SHA-256；CSIRO DAP 响应仅用于获取临时下载链接，不做超出可核实字段的来源推断。403/需登录时诚实失败并给出人工回退步骤。
+- **在线优先解析的诚实规则**：主流程联网查询 CSIRO DAP，本地/缓存仅作辅助后备并明确标注 `source_status`；对动态查询到的任意星表脉冲星，CSIRO 搜索响应没有提供期望校验和，因此 SHA-256 只声明为“完整下载后本地计算”，绝不冒充 CSIRO 发布的校验和；collection、dataObjectId、projectId、obsDate 等字段逐项取自实际查询响应，不编造；预签名下载链接为短时效凭证类 URL，不写入任何文件或日志。宿主的 `run`/UI 任务输出保证 `salt_persisted=false` 与 `private_salt_present=false`。
 
 ## 3. 纪念模式（Anchor / Anniversary Mode）诚实边界
 

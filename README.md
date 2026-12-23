@@ -104,7 +104,12 @@ python -m lightyear_moment anniversary \
 # 核对两份真实原始观测的大小与 SHA-256（可选：从可信 URL 重新下载并校验）
 python scripts/verify_observations.py
 
-# 数据源目录 / 缓存 / 断点续传下载（下载到本地缓存并校验大小与 SHA-256）
+# 一条命令自动任务：联网查找/下载/校验真实观测 → 生成 → 输出文件夹
+python -m lightyear_moment run --mode generate --count 1000
+python -m lightyear_moment run --mode anniversary --pulsar J0437-4715 \
+  --time 2024-10-17T16:08:40Z --count 8 --start-index 1
+
+# 数据源目录 / 缓存 / 断点续传下载（辅助校验与缓存管理；run 默认联网优先）
 python -m lightyear_moment acquire --list
 python -m lightyear_moment acquire --target all            # 自动重试 + Range 续传 + 校验
 python -m lightyear_moment acquire --target all --offline  # 仅校验本地/缓存副本
@@ -156,8 +161,9 @@ lightyear-moment/
 │  ├─ final_summary.py          # 阶段三汇总构造
 │  ├─ configfile.py             # TOML 配置加载 / 批处理 / --resume 状态缓存（不保存盐）
 │  ├─ streaming.py              # 分块流式生成（单源 PSRFITS + direct_extract）
+│  ├─ automation.py             # 高层自动任务 run_job：联网查找→校验→生成→输出文件夹
 │  ├─ compat_pulsar_entropy.py  # 旧包名兼容注册
-│  ├─ sources/                  # PSRFITS / .fil / SigMF / merge / registry（源目录、下载、缓存、校验、续传）
+│  ├─ sources/                  # PSRFITS / .fil / SigMF / merge / registry / online（联网优先查询 CSIRO DAP）
 │  ├─ timeaxis/                 # 时间/长度切片
 │  ├─ core/                     # purify / whiten / map_digits
 │  └─ validators/               # 十进制随机性验证套件与双样本比较
@@ -166,7 +172,7 @@ lightyear-moment/
 │  ├─ data/downloads/           # 第二颗真实脉冲星 J1022+1001 原始观测
 │  ├─ outputs/                  # 历史受保护输出（原路径不变）
 │  └─ reports/                  # 历史受保护报告（原路径不变）
-├─ tests/                       # 89 项 unittest（原 62 项 + 仓库化/兼容/加固/星表/扩展测试）
+├─ tests/                       # 96 项 unittest（原 62 项 + 仓库化/兼容/加固/星表/扩展/在线自动任务测试）
 ├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf` + 元数据型 provenance sidecar
 ├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
 ├─ reports/                     # 公开报告树（含 release_demo 报告与 repo_manifest.json）
@@ -176,6 +182,12 @@ lightyear-moment/
 ```
 
 ---
+
+## 一键自动任务与独立 Web UI
+
+- **核心自动任务 `run`**：`python -m lightyear_moment run --mode generate --count 1000` 会按“联网优先查找真实观测 → 下载到本地缓存并校验 → 生成 → 输出文件夹”自动完成。输出目录默认 `~/LightyearMoment/outputs/`，每次任务生成一个独立子目录，里面固定包含 `result.txt`、`report.json`、`provenance.json`。常用参数：`--mode generate|anniversary`、`--pulsar auto|星名`、`--time`、`--count`、`--format decimal|dice|range`、`--range-min/--range-max`、`--start-index`、`--allow-phase-extrapolation`、`--output-dir`、`--offline`（仅离线辅助模式）。 
+- **联网优先、本地/缓存辅助**：`sources/online.py` 对已登记的两份真实源按注册文件名/大小/SHA-256 查询 CSIRO DAP 并下载校验；对星表中其他真实脉冲星按 `pulsarName` 查询 CSIRO DAP，选择大小限制内可下载的原始 PSRFITS 文件，下载后本地计算 SHA-256 并写入 provenance（不声称该哈希由 CSIRO 提供）。只有在线查询失败或用户显式 `--offline` 时，才回退到已验证本地副本/缓存，并在 `source_status` 中如实标注。预签名下载链接不会写入任何报告、provenance 或日志。
+- **独立 Web UI 项目**：`lightyear-moment-studio` 是单独仓库的本地轻量 Web UI，只依赖核心包，不复制处理逻辑。启动后自动打开浏览器：选模式、选脉冲星、填位数/时间 → 点击“开始生成” → 自动跑完并把文件放进输出文件夹，界面提供“打开文件夹”和文件下载；`observed_window` / `phase_extrapolated` 诚实标签直接可见。运行方式：在核心仓库执行 `pip install -e .`，在 UI 仓库执行 `pip install -e . && lightyear-moment-studio`（或 `python -m lightyear_moment_studio`）。
 
 ## 数据源自动获取、流式生成与批处理
 
@@ -283,7 +295,7 @@ python -m unittest discover -s tests -t . -v
 python scripts/build_repo_manifest.py
 ```
 
-测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签、受保护输出防覆盖、.gitattributes、provenance、manifest、星表扩展与 `catalog`、源目录/缓存/断点续传下载、TOML 配置/批处理/`--resume`、流式白化与流式生成测试；当前 **89 项**测试本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库目录旁，不包含 `__pycache__`、`.git` 内部对象或临时文件；wheel/sdist/exe 构建产物输出到 gitignored 的 `dist/`。
+测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签、受保护输出防覆盖、.gitattributes、provenance、manifest、星表扩展与 `catalog`、源目录/缓存/断点续传下载、TOML 配置/批处理/`--resume`、流式白化与流式生成、联网数据源解析与自动任务 `run_job` 测试；当前 **96 项**测试本地离线通过（联网解析测试使用本地模拟 CSIRO 服务，不依赖外网）。独立 Web UI 项目另有 4 项测试。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库目录旁，不包含 `__pycache__`、`.git` 内部对象或临时文件；wheel/sdist/exe 构建产物输出到 gitignored 的 `dist/`。
 
 ---
 

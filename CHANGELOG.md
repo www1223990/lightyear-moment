@@ -48,6 +48,14 @@ Consolidates stages 0–3 into a clean, transferable, release-ready repository.
 - Added `examples/lightyear-moment.toml`, `examples/batch.toml`, `tests/test_extensions.py`; regression suite now 89 tests.
 - No cryptographic claims changed: still an experimental physical-entropy RNG with the same honesty boundaries.
 
+### Online-first auto jobs & separate Web UI
+
+- Added `sources/online.py`: online-first CSIRO DAP source resolver supporting both exact registered records and dynamic `pulsarName` searches for arbitrary catalog pulsars; selects real raw PSRFITS files within a size cap, downloads to cache with resume/retry, computes/verifies SHA-256, records provenance from actual response fields, and never persists presigned URLs.
+- Added `automation.py::run_job` and CLI `run` command: one-command workflow from online lookup/download/verification to generation/anniversary and a self-contained job folder (`result.txt`, `report.json`, `provenance.json`). Registered local/cache copies are auxiliary fallback only and are labeled via `source_status`.
+- Extended `anchor.run_anniversary` with optional `pulsar_name`, `source_overrides`, and optional observer coordinates; explicit pulsar selection is recorded separately from highest-altitude selection and honours the same `observed_window` / `phase_extrapolated` rules.
+- Added separate companion project `lightyear-moment-studio` (local standard-library Web UI): simple parameter form, background job progress, result preview, file links and "open output folder"; depends on the core package and contains no duplicated entropy/parser logic.
+- Added 7 core tests for online resolution/auto jobs (total 96 tests) and 4 UI tests in the companion project.
+
 ### Preserved (never modified)
 
 - Stage 0: `dice_output.txt`, `report.json`, `validation_report.json`, `dice_control_urandom.txt`.

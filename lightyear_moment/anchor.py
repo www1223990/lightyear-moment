@@ -624,8 +624,8 @@ def _resolve_observation_files(entry: dict, anchor_mjd: float) -> tuple[dict, li
 # ---------------------------------------------------------------------------
 def run_anniversary(
     anchor_time: Any,
-    anchor_lat: float,
-    anchor_lon: float,
+    anchor_lat: Optional[float] = None,
+    anchor_lon: Optional[float] = None,
     *,
     start_index: int = 520,
     take_count: int = 8,
@@ -636,6 +636,8 @@ def run_anniversary(
     catalog_path: Optional[str | os.PathLike] = None,
     mad_k: float = 4.0,
     allow_protected_overwrite: bool = False,
+    pulsar_name: Optional[str] = None,
+    source_overrides: Optional[dict[str, str]] = None,
 ) -> dict:
     if digit_mode != "decimal":
         raise AnchorError("anniversary mode currently supports --digit-mode decimal only")
@@ -643,8 +645,9 @@ def run_anniversary(
         raise AnchorError("--start-index is 1-based and must be >= 1")
     if int(take_count) <= 0:
         raise AnchorError("--take-count must be positive")
-    lat = float(anchor_lat)
-    lon = float(anchor_lon)
+    observer_location_assumed = (anchor_lat is None or anchor_lon is None)
+    lat = 0.0 if anchor_lat is None else float(anchor_lat)
+    lon = 0.0 if anchor_lon is None else float(anchor_lon)
     if not (-90.0 <= lat <= 90.0):
         raise AnchorError("--anchor-lat must be within [-90, 90] degrees")
     if not (-180.0 <= lon <= 180.0):
@@ -652,19 +655,56 @@ def run_anniversary(
 
     anchor_dt, anchor_mjd, anchor_iso = parse_anchor_time(anchor_time)
     entries, catalog_info = load_catalog(catalog_path)
+    if source_overrides:
+        by_norm = {_normalize_name(k): v for k, v in source_overrides.items()}
+        updated = []
+        for e in entries:
+            e2 = dict(e)
+            ov = by_norm.get(_normalize_name(e["name"]))
+            if ov:
+                e2["source_paths"] = [ov]
+            updated.append(e2)
+        entries = updated
     ranked, sky = rank_candidates(entries, anchor_mjd, lat, lon)
-    eligible = [r for r in ranked if r.get("observation_available")]
-    if not eligible:
-        raise AnchorError(
-            "no catalog entry has a local real observation file configured; refusing to fabricate a waveform. "
-            "Provide a local catalog entry with source_file/source_paths pointing to a real observation.")
-    selected_rank = eligible[0]
-    catalog_only_skipped_above = [
-        {"name": r["name"], "altitude_deg": r["altitude_deg"],
-         "reason": "catalog-only reference entry (no local real observation file); not used as entropy source"}
-        for r in ranked
-        if (not r.get("observation_available")) and r["altitude_deg"] > selected_rank["altitude_deg"]
-    ]
+    requested_pulsar_entry = None
+    if pulsar_name:
+        target_norm = _normalize_name(str(pulsar_name))
+        for e in entries:
+            aliases = {_normalize_name(a) for a in (e.get("aliases") or [e["name"]])}
+            if _normalize_name(e["name"]) == target_norm or target_norm in aliases:
+                requested_pulsar_entry = e
+                break
+        if requested_pulsar_entry is None:
+            raise AnchorError(
+                f"pulsar {pulsar_name!r} is not present in the loaded catalog "
+                f"(entries: {', '.join(e['name'] for e in entries)})")
+        selected_rank = next(r for r in ranked if r["name"] == requested_pulsar_entry["name"])
+        if not selected_rank.get("observation_available"):
+            raise AnchorError(
+                f"pulsar {requested_pulsar_entry['name']} has no real observation file configured; "
+                f"refusing to fabricate data.")
+        catalog_only_skipped_above = []
+        selection_rule = (
+            "explicit user-selected pulsar from catalog; the real observation file was resolved "
+            "by the online-first source resolver (or verified local/cache fallback)")
+        highest_altitude_selected = False
+    else:
+        eligible = [r for r in ranked if r.get("observation_available")]
+        if not eligible:
+            raise AnchorError(
+                "no catalog entry has a local real observation file configured; refusing to fabricate a waveform. "
+                "Provide a local catalog entry with source_file/source_paths pointing to a real observation.")
+        selected_rank = eligible[0]
+        catalog_only_skipped_above = [
+            {"name": r["name"], "altitude_deg": r["altitude_deg"],
+             "reason": "catalog-only reference entry (no local real observation file); not used as entropy source"}
+            for r in ranked
+            if (not r.get("observation_available")) and r["altitude_deg"] > selected_rank["altitude_deg"]
+        ]
+        selection_rule = (
+            "highest altitude at anchor time among catalog entries with a local real observation file; "
+            "catalog-only reference entries are ranked for sky context but never used as entropy sources")
+        highest_altitude_selected = True
     entry = next(e for e in entries if e["name"] == selected_rank["name"])
     observation, available_windows = _resolve_observation_files(entry, anchor_mjd)
     md = observation["_md"]
@@ -836,6 +876,11 @@ def run_anniversary(
             "anchor_lat_deg": lat,
             "anchor_lon_deg_east": lon,
             "lon_convention": "east-positive longitude in degrees",
+            "observer_location_assumed": bool(observer_location_assumed),
+            "observer_location_note": (
+                "No observer latitude/longitude was supplied; sky altitude is computed for 0,0 only "
+                "for report transparency. Explicit pulsar selection does not depend on sky ranking."
+                if observer_location_assumed else "Observer latitude/longitude supplied by caller."),
         },
         "catalog": catalog_info,
         "sky_calculation": sky,
@@ -855,10 +900,8 @@ def run_anniversary(
             "coordinate_source": selected_rank.get("coordinate_source"),
             "coordinate_source_urls": selected_rank.get("coordinate_source_urls", []),
             "local_real_observation_available": bool(selected_rank.get("observation_available")),
-            "selection_rule": (
-                "highest altitude at anchor time among catalog entries with a local real observation file; "
-                "catalog-only reference entries are ranked for sky context but never used as entropy sources"),
-            "highest_altitude_selected": True,
+            "selection_rule": selection_rule,
+            "highest_altitude_selected": highest_altitude_selected,
             "catalog_only_entries_skipped_above": catalog_only_skipped_above,
         },
         "source_file": obs_clean,
