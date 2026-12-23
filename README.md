@@ -53,7 +53,7 @@ python -m lightyear_moment inspect-sources \
 python -m lightyear_moment generate \
   --sources data_raw/paf_241017_160822_B02.rf \
   --output-digits 1000 --format decimal --expand-mode direct_extract \
-  --out outputs/demo_decimal_1000.txt --report reports/demo_decimal_1000.json
+  --out outputs/release_demo_decimal_1000.txt --report reports/release_demo_decimal_1000.json
 
 # 生成 100 个 1..100 区间随机数
 python -m lightyear_moment generate \
@@ -136,8 +136,8 @@ lightyear-moment/
 │  └─ reports/                  # 历史受保护报告（原路径不变）
 ├─ tests/                       # 70 项 unittest（原 62 项 + 仓库化/兼容测试）
 ├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf`
-├─ outputs/                     # 公开输出树（含历史受保护文件副本 + demo）
-├─ reports/                     # 公开报告树（含 repo_manifest.json）
+├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
+├─ reports/                     # 公开报告树（含 release_demo 报告与 repo_manifest.json）
 └─ legacy/stage0/               # 阶段 0 实验脚本与辅助 CSV 的只读归档
 ```
 
