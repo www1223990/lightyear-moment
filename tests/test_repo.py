@@ -4,12 +4,15 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 import lightyear_moment
+from lightyear_moment.cli import build_parser, main as cli_main
 from lightyear_moment.config import (
     CSPRNG_INFO_LABEL,
+    LEGACY_RAW_RF,
     MERGE_HASH_MIX_LABEL,
     OUTPUTS_DIR,
     PACKAGE_DIR,
@@ -17,6 +20,8 @@ from lightyear_moment.config import (
     PROTECTED_ARTIFACTS,
     REPORTS_DIR,
     WHITEN_DOMAIN_LABEL,
+    ensure_output_writable,
+    protected_target,
 )
 from lightyear_moment.sources.base import sha256_file
 
@@ -105,6 +110,73 @@ class TestRepositoryization(unittest.TestCase):
         self.assertEqual(set(data["protected_artifacts"]["artifacts"]), set(PROTECTED_ARTIFACTS))
         for rel, expected in PROTECTED_ARTIFACTS.items():
             self.assertEqual(sha256_file(PROJECT_ROOT / rel), expected)
+
+    def test_gitattributes_protects_hash_and_binary_files(self):
+        ga = (PROJECT_ROOT / ".gitattributes").read_text(encoding="utf-8")
+        self.assertIn("*.rf binary", ga)
+        self.assertIn("outputs/** -text", ga)
+        self.assertIn("reports/** -text", ga)
+        self.assertIn("dice_output.txt -text", ga)
+        self.assertIn("pulsar_entropy/data/downloads/** binary", ga)
+
+    def test_protected_overwrite_guard_and_cli_defaults(self):
+        targets = [
+            OUTPUTS_DIR / "stage2_decimal_10000.txt",
+            OUTPUTS_DIR / "decimal_control_urandom.txt",
+            REPORTS_DIR / "decimal_validation.json",
+            PROJECT_ROOT / "pulsar_entropy" / "reports" / "final_summary.json",
+        ]
+        for p in targets:
+            self.assertIsNotNone(protected_target(p), str(p))
+            with self.assertRaises(ValueError):
+                ensure_output_writable(p)
+            ensure_output_writable(p, force=True)  # explicit opt-in only
+        parser = build_parser()
+        self.assertIsNone(parser.parse_args(["validate-decimal"]).report)
+        self.assertIsNone(parser.parse_args(["validate-decimal"]).csv_dir)
+        self.assertIsNone(parser.parse_args(["final-summary"]).report)
+        self.assertIsNone(parser.parse_args(["slice-test", "--source", str(LEGACY_RAW_RF)]).output)
+        # CLI must refuse overwriting a protected path before touching it.
+        protected_out = OUTPUTS_DIR / "stage2_decimal_10000.txt"
+        before = sha256_file(protected_out)
+        with tempfile.TemporaryDirectory() as td:
+            rc = cli_main([
+                "generate", "--sources", str(LEGACY_RAW_RF),
+                "--output-digits", "10", "--format", "decimal",
+                "--out", str(protected_out),
+                "--report", os.path.join(td, "guard_report.json"),
+            ])
+            self.assertEqual(rc, 2)
+        self.assertEqual(sha256_file(protected_out), before)
+
+    def test_primary_provenance_sidecar_is_honest_metadata_only(self):
+        sidecar = PROJECT_ROOT / "data_raw" / "paf_241017_160822_B02.rf.provenance.json"
+        self.assertTrue(sidecar.exists())
+        data = json.loads(sidecar.read_text(encoding="utf-8"))
+        rf = PROJECT_ROOT / "data_raw" / "paf_241017_160822_B02.rf"
+        self.assertEqual(data["sha256"], sha256_file(rf))
+        self.assertEqual(data["size_bytes"], rf.stat().st_size)
+        self.assertIn("no_original_csiro_dap_sidecar", data["provenance_status"])
+        self.assertIsNone(data["csiro_dap"]["collection"])
+        self.assertIsNone(data["csiro_dap"]["dataObjectId"])
+        self.assertIsNone(data["csiro_dap"]["landing_url"])
+        self.assertIn("fabricated", data["note"])
+        self.assertIn("stage1_sources.json", data["metadata_sources"][1])
+
+    def test_data_license_notice_and_verify_script(self):
+        license_text = (PROJECT_ROOT / "DATA_LICENSE.md").read_text(encoding="utf-8")
+        notice_text = (PROJECT_ROOT / "NOTICE").read_text(encoding="utf-8")
+        self.assertIn("csiro:77994", license_text)
+        self.assertIn("does **not** relicense", license_text)
+        self.assertIn("dataObjectId 2981037v001", notice_text)
+        script = PROJECT_ROOT / "scripts" / "verify_observations.py"
+        self.assertTrue(script.exists())
+        proc = subprocess.run(
+            [sys.executable, str(script), "--target", "all"],
+            cwd=str(PROJECT_ROOT), capture_output=True, text=True, timeout=120,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("ALL OBSERVATION FILES VERIFIED", proc.stdout)
 
 
 if __name__ == "__main__":

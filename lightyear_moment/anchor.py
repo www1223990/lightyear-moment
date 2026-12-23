@@ -31,7 +31,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from .config import PROJECT_ROOT, REPORTS_DIR, OUTPUTS_DIR
+from .config import PROJECT_ROOT, REPORTS_DIR, OUTPUTS_DIR, ensure_output_writable
 from .pipeline import GenerateError, generate_entropy, protected_hashes
 from .sources import open_source
 from .sources.base import SourceError, iso_to_mjd, mjd_to_iso, sha256_file
@@ -511,6 +511,7 @@ def run_anniversary(
     report_path: Optional[str | os.PathLike] = None,
     catalog_path: Optional[str | os.PathLike] = None,
     mad_k: float = 4.0,
+    allow_protected_overwrite: bool = False,
 ) -> dict:
     if digit_mode != "decimal":
         raise AnchorError("anniversary mode currently supports --digit-mode decimal only")
@@ -627,6 +628,11 @@ def run_anniversary(
     if report_path is None:
         report_path = str(REPORTS_DIR / f"anniversary_{star_safe}_{anchor_mode}_{stamp}.json")
     report_path = os.path.abspath(os.fspath(report_path))
+    try:
+        ensure_output_writable(out_path, force=allow_protected_overwrite, label="anniversary output")
+        ensure_output_writable(report_path, force=allow_protected_overwrite, label="anniversary report")
+    except ValueError as exc:
+        raise AnchorError(str(exc)) from exc
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
 
@@ -647,6 +653,7 @@ def run_anniversary(
                 take_count=int(take_count),
                 mad_k=mad_k,
                 allow_phase_extrapolation=False,
+                allow_protected_overwrite=allow_protected_overwrite,
             )
             internal_sha = sha256_file(internal_report)
     except (GenerateError, SourceError, ValueError) as exc:

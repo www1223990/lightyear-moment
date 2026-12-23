@@ -23,6 +23,15 @@ Consolidates stages 0–3 into a clean, transferable, release-ready repository.
 - Protected artifact registry expanded from the stage-2/3 23 entries to all 33 sealed historical artifacts (stage 0–3); all hashes verified unchanged.
 - Final-summary test discovery now targets repository-root `tests/`.
 
+### Hardening (priority release review)
+
+- Added `.gitattributes` to mark raw `.rf` files as binary and protected `outputs/**`, `reports/**`, stage-0 artifacts as `-text`, preventing Windows EOL normalization from changing sealed SHA-256 values.
+- Added protected-output guards across CLI/API (`ensure_output_writable`): default CLI outputs now use UTC-timestamped new filenames; explicitly targeting a protected historical artifact is refused unless `--force` / `allow_protected_overwrite=True` is supplied.
+- Added `DATA_LICENSE.md` and `NOTICE` to separate MIT code licensing from third-party observation attribution/redistribution boundaries (CSIRO DAP collection `csiro:77994`, `dataObjectId 2981037v001`).
+- Added metadata-only sidecar `data_raw/paf_241017_160822_B02.rf.provenance.json` for the primary J0437-4715 file, explicitly leaving CSIRO collection/dataObjectId as `null` (no fabricated provenance).
+- Added `scripts/verify_observations.py` for size/SHA-256 verification of both real observations and optional hash-checked download.
+- Added regression tests for `.gitattributes`, overwrite guards/default CLI paths, primary sidecar honesty, data license/NOTICE and verification script (total 74 tests).
+
 ### Preserved (never modified)
 
 - Stage 0: `dice_output.txt`, `report.json`, `validation_report.json`, `dice_control_urandom.txt`.

@@ -27,7 +27,7 @@ from .config import (
     DEFAULT_CSPRNG_SEED_MAX_SAMPLES, DEFAULT_CSPRNG_SEED_MIN_SAMPLES,
     DEFAULT_MERGE_BLOCK_BYTES, DEFAULT_WHITEN_MARGIN_BYTES, DOMAIN_LABEL_NOTE,
     OUTPUTS_DIR, PROJECT_ROOT, PROTECTED_ARTIFACTS, REPORTS_DIR,
-    STAGE2_CSPRNG_INFO, STAGE2_WHITEN_DOMAIN,
+    STAGE2_CSPRNG_INFO, STAGE2_WHITEN_DOMAIN, ensure_output_writable,
 )
 from .core.map_digits import (
     _range_geometry, format_values, generate_decimal_digits, generate_dice, generate_range,
@@ -331,6 +331,7 @@ def generate_entropy(
     layout: Optional[str] = None,
     mad_k: float = 4.0,
     allow_phase_extrapolation: bool = False,
+    allow_protected_overwrite: bool = False,
 ) -> dict:
     """Run the full stage-2 pipeline and write output + JSON report.
 
@@ -398,6 +399,11 @@ def generate_entropy(
 
     out_path, report_path = _format_output_paths(out_path, report_path,
                                                   out_format=out_format, output_count=output_count)
+    try:
+        ensure_output_writable(out_path, force=allow_protected_overwrite, label="output file")
+        ensure_output_writable(report_path, force=allow_protected_overwrite, label="report file")
+    except ValueError as exc:
+        raise GenerateError(str(exc)) from exc
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
 

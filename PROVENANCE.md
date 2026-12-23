@@ -15,6 +15,8 @@
 
 - `pulsar_entropy/reports/stage1_sources.json` = `b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b`
 - `pulsar_entropy/data/downloads/paf_241013_233305_B01.rf.provenance.json` = `2417f20827c509e66123cc9473c2b58233f3e43f0ad6d4e41f7507b0cdcd6ac2`
+- `data_raw/paf_241017_160822_B02.rf.provenance.json`：v1.0.0 新增的**元数据型 sidecar**（仅记录 PSRFITS 头/阶段一报告可核实字段；明确标注原仓库无原始 CSIRO DAP sidecar，`collection`/`dataObjectId` 为 `null`，不编造）
+- 数据再分发与归属边界见 `DATA_LICENSE.md` 与 `NOTICE`；`scripts/verify_observations.py` 可按大小与 SHA-256 核验两份真实观测。
 
 ## 2. 主源 `paf_241017_160822_B02.rf`（J0437-4715）
 
@@ -24,7 +26,7 @@
 - 覆盖时间（UTC）：`2024-10-17T16:08:22.010Z` — `2024-10-17T16:09:42.145Z`（约 80.136 s）。
 - 结构：4 个 SUBINT rows/blocks；288 channels × 4 pols × 1024 phase bins；大端 `>i2`；每块 payload 2,359,296 bytes。
 - 星表/头部坐标：`RA 04:37:00.000`, `Dec -47:15:00.000`（PSRFITS 头部）；纪念模式离线坐标使用 ATNF/文献 J2000 坐标并在 `lightyear_moment/anchor.py` 注明来源。
-- CSIRO 溯源说明：该文件在阶段 0/1 作为本地真实 PSRFITS 观测引入；仓库中**没有**对应的独立 CSIRO DAP sidecar provenance JSON。因此本文件只记录可从文件头部与阶段一报告核实的元数据，**不编造** CSIRO collection 或 dataObjectId。若后续从 CSIRO DAP 重新下载，可在 `pulsar_entropy/data/downloads/` 增补 sidecar 而不改动历史文件。
+- CSIRO 溯源说明：该文件在阶段 0/1 作为本地真实 PSRFITS 观测引入；原仓库**没有**对应的独立 CSIRO DAP sidecar provenance JSON。v1.0.0 在 `data_raw/paf_241017_160822_B02.rf.provenance.json` 增加的仅是**仓库元数据 sidecar**，字段来自 PSRFITS 头与阶段一报告，并显式将 CSIRO `collection` / `dataObjectId` 留空为 `null`；**不编造**任何 CSIRO 集合号、对象号或下载 URL。若后续从 CSIRO DAP 重新下载，可在不改动历史文件的前提下增补原始 sidecar。
 
 ## 3. 第二真实源 `paf_241013_233305_B01.rf`（J1022+1001）
 

@@ -3,7 +3,7 @@
   "repository": "lightyear-moment",
   "package": "lightyear_moment",
   "package_version": "1.0.0",
-  "generated_at_utc": "2026-12-23T15:36:07Z",
+  "generated_at_utc": "2026-12-23T16:02:47Z",
   "python": "3.13.16",
   "domain_labels": {
     "whiten": "lightyear-moment:v1:whiten:sha256-ctr",
@@ -14,7 +14,7 @@
   "protected_artifacts": {
     "count": 33,
     "all_unchanged": true,
-    "checked_at_utc": "2026-12-23T15:36:01Z",
+    "checked_at_utc": "2026-12-23T16:02:40Z",
     "artifacts": {
       "data_raw/paf_241017_160822_B02.rf": {
         "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
@@ -411,7 +411,7 @@
     ]
   },
   "sensitive_scan": {
-    "scanned_text_files": 109,
+    "scanned_text_files": 112,
     "patterns_checked": [
       "internal_seed_hex",
       "private_salt_value_assignment",
@@ -427,7 +427,7 @@
   "unittest_results": {
     "command": "python -m unittest discover -s tests -t . -v",
     "returncode": 0,
-    "ran": 70,
+    "ran": 74,
     "failures": 0,
     "errors": 0,
     "ok": true,
@@ -496,29 +496,41 @@
     }
   },
   "repository_files_sha256": {
+    ".gitattributes": {
+      "sha256": "5f2d9d6fe55ad3bdc21471c2c6fcfcd355fb96ce09d571bde0b6c63c4dd8f675",
+      "size_bytes": 901
+    },
     ".gitignore": {
       "sha256": "5ceebc43991f12e855ac1eb25f635ded9b89dafe9c321375ecd54b98c575acae",
       "size_bytes": 965
     },
     "CHANGELOG.md": {
-      "sha256": "4d3242e2f1f4667f23da398759cd8875305d31d0176c984946a0c5ea34888a2f",
-      "size_bytes": 3281
+      "sha256": "6fa00f23edb6cb6c677d57a32ee88a559066182ed5158b592e47896038915854",
+      "size_bytes": 4499
     },
     "CITATION.cff": {
       "sha256": "57b8936ed58e39ae101c53576434ffa0626d43b6a6203fc2a1005d36e93a1a2c",
       "size_bytes": 752
     },
+    "DATA_LICENSE.md": {
+      "sha256": "3d2d68bb6c27e9aa9ad942691462568e0c4fcb640bd5027b11d2e704c59b309c",
+      "size_bytes": 2474
+    },
     "LICENSE": {
       "sha256": "67984c04a57d3fdbf2206780db02e966273361fe277e967346b29d114e8c4a14",
       "size_bytes": 1100
     },
+    "NOTICE": {
+      "sha256": "0fc79483a5c8339aafdc8c20906b85d9554bcdf19832e5e0c19a4703c5887cfe",
+      "size_bytes": 850
+    },
     "PROVENANCE.md": {
-      "sha256": "093f3a7da17fb42869dd51167bec7405fcfb6195b5cef024e47e0f4c82432f32",
-      "size_bytes": 4635
+      "sha256": "4d514a5a4b4c06f7bff55d2d59984d9826a144d12ba7dc86ac07496bb0f3ae94",
+      "size_bytes": 5181
     },
     "README.md": {
-      "sha256": "fcafcde3a27950a43cc01bbfb2a9b6457688c7e16b4f7ebcc5d232e0954d23c0",
-      "size_bytes": 14854
+      "sha256": "d38798de46083ebe12f451dfd23cf96ec2ab0e0ce389734524dfecc9da784764",
+      "size_bytes": 15771
     },
     "dice_control_urandom.txt": {
       "sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
@@ -548,17 +560,21 @@
       "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
       "size_bytes": 9529920
     },
+    "data_raw/paf_241017_160822_B02.rf.provenance.json": {
+      "sha256": "3ddb23df8d5f9f21667687e3964c0668042564355e254bfe4320d09430f732ca",
+      "size_bytes": 1711
+    },
     "docs/architecture.md": {
       "sha256": "482250bbc6d0bca058c6d27413aeb945e26abb9407b448122129f48a563c83d5",
       "size_bytes": 4489
     },
     "docs/data_sources.md": {
-      "sha256": "630e44d5ceb2568854408513924355be212cc87a89f1b4571d86b95f11bd1faf",
-      "size_bytes": 3986
+      "sha256": "a4da90acae157bc958e90c6daad2d33e44b0e5c5dbc866f5a0a0222a04a5ebce",
+      "size_bytes": 4173
     },
     "docs/honesty_boundaries.md": {
-      "sha256": "ff5b00f517f33678693dd3ea959110e83c1477ba772c6101c19432e18581da69",
-      "size_bytes": 5580
+      "sha256": "8c74bdcb51da968d529401377659f724aea9d06a6f8508628c9c60f8035fed10",
+      "size_bytes": 5660
     },
     "legacy/stage0/gaps_summary.csv": {
       "sha256": "026bbde3fe69b1fa8eccca5fd11d1379816151a52a01c1e65c85ddd5355fef18",
@@ -589,28 +605,28 @@
       "size_bytes": 161
     },
     "lightyear_moment/anchor.py": {
-      "sha256": "c49211dec261525fb32e7d3b1df87fb5de13f0dcb9305deae2f0797df01b95d4",
-      "size_bytes": 39146
+      "sha256": "78f408653f9a8b1e0fd058f44aa669cabb2b6d990ea948c495f03cf1d4ccf9a6",
+      "size_bytes": 39575
     },
     "lightyear_moment/cli.py": {
-      "sha256": "fa309855969cf6f52fab87c784753a45568753176b5680371166bd20ff0a4680",
-      "size_bytes": 33594
+      "sha256": "073bed722ee73e1f119b78327f6bacae31c5d42721f9688d7fac070b89f24cbc",
+      "size_bytes": 35645
     },
     "lightyear_moment/compat_pulsar_entropy.py": {
       "sha256": "9bb39fd2d830b0e27f374f64259ab40808e24076d57726c1ae97e57ba1e29002",
       "size_bytes": 1679
     },
     "lightyear_moment/config.py": {
-      "sha256": "9d4657c92c3f4e0456efe921649b403443da36c118e258e7a3b9635ffe02d411",
-      "size_bytes": 7650
+      "sha256": "3d072b77b364767c6be3501d6f47aa88376703f1a17ec359ac7ce952f75f06c5",
+      "size_bytes": 9495
     },
     "lightyear_moment/final_summary.py": {
-      "sha256": "a568a67b555756b7f281d130eda190d7afdf91d468b52f4cb26b7197ac48ba13",
-      "size_bytes": 17731
+      "sha256": "31f03b4634df307d48ef9fa86d1caaba939a39a1d438e27d544b2d91a348ee36",
+      "size_bytes": 18043
     },
     "lightyear_moment/pipeline.py": {
-      "sha256": "a8a8f9a24f5bd0804cf1fe4981790e46fed7d91909ec246cf1c3de734feaac79",
-      "size_bytes": 40289
+      "sha256": "aea93cc485f2707121c29f78560157b5766765b5332ad83b7ce12e4aa215a8cd",
+      "size_bytes": 40637
     },
     "lightyear_moment/py.typed": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -669,8 +685,8 @@
       "size_bytes": 487
     },
     "lightyear_moment/validators/decimal_validator.py": {
-      "sha256": "ab947c6f5f797f1c62d274ddc13b459a91077ac19019fd11af86f77367d50293",
-      "size_bytes": 42603
+      "sha256": "d8a1f212606c311ae97e68a817157a990dcab5fb0d5227171600de63a165ab4d",
+      "size_bytes": 43567
     },
     "outputs/anniversary_observed.txt": {
       "sha256": "1c4242a95bf1899ef34fbbef7f86b88b94428115c805d0993fbd3a6a8651b67c",
@@ -916,6 +932,10 @@
       "sha256": "b2dbef7f49d93202eda0f6a1c3de584f8a80be6cf9e3720fccd7eab1e57bcd91",
       "size_bytes": 13065
     },
+    "scripts/verify_observations.py": {
+      "sha256": "16adc02914bc66860a32aa64877339aea797e1c6426416fbc2bed6dc2cf0ace6",
+      "size_bytes": 5801
+    },
     "tests/__init__.py": {
       "sha256": "b59c7be092d016aa2de1f1b902292c9109a2971c2cb0f09713e706df2542b14d",
       "size_bytes": 58
@@ -933,8 +953,8 @@
       "size_bytes": 625
     },
     "tests/test_repo.py": {
-      "sha256": "8a87259ac43f04beda5c788dad6ad6abc80d49aca8a393958233358fc3e49bf5",
-      "size_bytes": 5288
+      "sha256": "e10af111f91cfca4996267e21b024879a6af986a7715e520ab3f54cc6f30d8a4",
+      "size_bytes": 9043
     },
     "tests/test_slicer.py": {
       "sha256": "a02306b812b6a8704540f2ea10f3a2ca5722ab07bc200ecb7bc479c9200548dc",
@@ -953,8 +973,8 @@
       "size_bytes": 23339
     }
   },
-  "repository_file_count_excluding_manifest": 114,
-  "repository_total_bytes_excluding_manifest": 25762495,
+  "repository_file_count_excluding_manifest": 119,
+  "repository_total_bytes_excluding_manifest": 25786884,
   "excluded_from_file_manifest": [
     ".git/",
     "__pycache__/",
@@ -962,7 +982,7 @@
     "*.tar.gz",
     "reports/repo_manifest.json"
   ],
-  "directory_tree_text": "lightyear-moment/\n├─ data_raw/\n│  └─ paf_241017_160822_B02.rf\n├─ docs/\n│  ├─ architecture.md\n│  ├─ data_sources.md\n│  └─ honesty_boundaries.md\n├─ legacy/\n│  └─ stage0/\n│     ├─ gaps_summary.csv\n│     ├─ pulsar_dice_experiment.py\n│     ├─ segments_stats.csv\n│     ├─ transitions_2gram.csv\n│     └─ validation_experiment.py\n├─ lightyear_moment/\n│  ├─ core/\n│  │  ├─ __init__.py\n│  │  ├─ map_digits.py\n│  │  ├─ purify.py\n│  │  └─ whiten.py\n│  ├─ sources/\n│  │  ├─ __init__.py\n│  │  ├─ base.py\n│  │  ├─ fil.py\n│  │  ├─ merge.py\n│  │  ├─ psrfits.py\n│  │  └─ sigmf.py\n│  ├─ timeaxis/\n│  │  ├─ __init__.py\n│  │  └─ slicer.py\n│  ├─ validators/\n│  │  ├─ __init__.py\n│  │  └─ decimal_validator.py\n│  ├─ __init__.py\n│  ├─ __main__.py\n│  ├─ anchor.py\n│  ├─ cli.py\n│  ├─ compat_pulsar_entropy.py\n│  ├─ config.py\n│  ├─ final_summary.py\n│  ├─ pipeline.py\n│  └─ py.typed\n├─ outputs/\n│  ├─ anniversary_observed.txt\n│  ├─ anniversary_phase_extrapolated.txt\n│  ├─ decimal_control_urandom.txt\n│  ├─ release_demo_decimal_1000.txt\n│  ├─ stage2_decimal_10000.txt\n│  ├─ stage2_decimal_100000.txt\n│  ├─ stage2_decimal_10000_csprng_expand.txt\n│  ├─ stage2_leading_zero_false_1000.txt\n│  ├─ stage2_multisource_hashmix_1000.txt\n│  ├─ stage2_multisource_sequential_1000.txt\n│  ├─ stage2_range_1_100_1000.txt\n│  └─ stage2_take_520_8.txt\n├─ pulsar_entropy/\n│  ├─ data/\n│  │  └─ downloads/\n│  │     ├─ paf_241013_233305_B01.rf\n│  │     └─ paf_241013_233305_B01.rf.provenance.json\n│  ├─ outputs/\n│  │  ├─ anniversary_observed.txt\n│  │  ├─ anniversary_phase_extrapolated.txt\n│  │  ├─ decimal_control_urandom.txt\n│  │  ├─ stage2_decimal_10000.txt\n│  │  ├─ stage2_decimal_100000.txt\n│  │  ├─ stage2_decimal_10000_csprng_expand.txt\n│  │  ├─ stage2_leading_zero_false_1000.txt\n│  │  ├─ stage2_multisource_hashmix_1000.txt\n│  │  ├─ stage2_multisource_sequential_1000.txt\n│  │  ├─ stage2_range_1_100_1000.txt\n│  │  └─ stage2_take_520_8.txt\n│  ├─ reports/\n│  │  ├─ anniversary_observed.json\n│  │  ├─ anniversary_phase_extrapolated.json\n│  │  ├─ decimal_validation.json\n│  │  ├─ decimal_validation_2gram.csv\n│  │  ├─ decimal_validation_gaps.csv\n│  │  ├─ decimal_validation_segments.csv\n│  │  ├─ final_summary.json\n│  │  ├─ stage1_sources.json\n│  │  ├─ stage2_decimal_10000.json\n│  │  ├─ stage2_decimal_100000.json\n│  │  ├─ stage2_decimal_10000_csprng_expand.json\n│  │  ├─ stage2_leading_zero_false_1000.json\n│  │  ├─ stage2_multisource_hashmix_1000.json\n│  │  ├─ stage2_multisource_sequential_1000.json\n│  │  ├─ stage2_range_1_100_1000.json\n│  │  └─ stage2_take_520_8.json\n│  ├─ __init__.py\n│  └─ __main__.py\n├─ reports/\n│  ├─ anniversary_observed.json\n│  ├─ anniversary_phase_extrapolated.json\n│  ├─ decimal_validation.json\n│  ├─ decimal_validation_2gram.csv\n│  ├─ decimal_validation_gaps.csv\n│  ├─ decimal_validation_segments.csv\n│  ├─ final_summary.json\n│  ├─ release_demo_decimal_1000.json\n│  ├─ stage1_sources.json\n│  ├─ stage2_decimal_10000.json\n│  ├─ stage2_decimal_100000.json\n│  ├─ stage2_decimal_10000_csprng_expand.json\n│  ├─ stage2_leading_zero_false_1000.json\n│  ├─ stage2_multisource_hashmix_1000.json\n│  ├─ stage2_multisource_sequential_1000.json\n│  ├─ stage2_range_1_100_1000.json\n│  └─ stage2_take_520_8.json\n├─ scripts/\n│  └─ build_repo_manifest.py\n├─ tests/\n│  ├─ __init__.py\n│  ├─ test_core.py\n│  ├─ test_fil_sigmf.py\n│  ├─ test_protected.py\n│  ├─ test_repo.py\n│  ├─ test_slicer.py\n│  ├─ test_sources.py\n│  ├─ test_stage2.py\n│  └─ test_stage3.py\n├─ .gitignore\n├─ CHANGELOG.md\n├─ CITATION.cff\n├─ dice_control_urandom.txt\n├─ dice_output.txt\n├─ LICENSE\n├─ PROVENANCE.md\n├─ pyproject.toml\n├─ README.md\n├─ report.json\n├─ requirements.txt\n└─ validation_report.json",
+  "directory_tree_text": "lightyear-moment/\n├─ data_raw/\n│  ├─ paf_241017_160822_B02.rf\n│  └─ paf_241017_160822_B02.rf.provenance.json\n├─ docs/\n│  ├─ architecture.md\n│  ├─ data_sources.md\n│  └─ honesty_boundaries.md\n├─ legacy/\n│  └─ stage0/\n│     ├─ gaps_summary.csv\n│     ├─ pulsar_dice_experiment.py\n│     ├─ segments_stats.csv\n│     ├─ transitions_2gram.csv\n│     └─ validation_experiment.py\n├─ lightyear_moment/\n│  ├─ core/\n│  │  ├─ __init__.py\n│  │  ├─ map_digits.py\n│  │  ├─ purify.py\n│  │  └─ whiten.py\n│  ├─ sources/\n│  │  ├─ __init__.py\n│  │  ├─ base.py\n│  │  ├─ fil.py\n│  │  ├─ merge.py\n│  │  ├─ psrfits.py\n│  │  └─ sigmf.py\n│  ├─ timeaxis/\n│  │  ├─ __init__.py\n│  │  └─ slicer.py\n│  ├─ validators/\n│  │  ├─ __init__.py\n│  │  └─ decimal_validator.py\n│  ├─ __init__.py\n│  ├─ __main__.py\n│  ├─ anchor.py\n│  ├─ cli.py\n│  ├─ compat_pulsar_entropy.py\n│  ├─ config.py\n│  ├─ final_summary.py\n│  ├─ pipeline.py\n│  └─ py.typed\n├─ outputs/\n│  ├─ anniversary_observed.txt\n│  ├─ anniversary_phase_extrapolated.txt\n│  ├─ decimal_control_urandom.txt\n│  ├─ release_demo_decimal_1000.txt\n│  ├─ stage2_decimal_10000.txt\n│  ├─ stage2_decimal_100000.txt\n│  ├─ stage2_decimal_10000_csprng_expand.txt\n│  ├─ stage2_leading_zero_false_1000.txt\n│  ├─ stage2_multisource_hashmix_1000.txt\n│  ├─ stage2_multisource_sequential_1000.txt\n│  ├─ stage2_range_1_100_1000.txt\n│  └─ stage2_take_520_8.txt\n├─ pulsar_entropy/\n│  ├─ data/\n│  │  └─ downloads/\n│  │     ├─ paf_241013_233305_B01.rf\n│  │     └─ paf_241013_233305_B01.rf.provenance.json\n│  ├─ outputs/\n│  │  ├─ anniversary_observed.txt\n│  │  ├─ anniversary_phase_extrapolated.txt\n│  │  ├─ decimal_control_urandom.txt\n│  │  ├─ stage2_decimal_10000.txt\n│  │  ├─ stage2_decimal_100000.txt\n│  │  ├─ stage2_decimal_10000_csprng_expand.txt\n│  │  ├─ stage2_leading_zero_false_1000.txt\n│  │  ├─ stage2_multisource_hashmix_1000.txt\n│  │  ├─ stage2_multisource_sequential_1000.txt\n│  │  ├─ stage2_range_1_100_1000.txt\n│  │  └─ stage2_take_520_8.txt\n│  ├─ reports/\n│  │  ├─ anniversary_observed.json\n│  │  ├─ anniversary_phase_extrapolated.json\n│  │  ├─ decimal_validation.json\n│  │  ├─ decimal_validation_2gram.csv\n│  │  ├─ decimal_validation_gaps.csv\n│  │  ├─ decimal_validation_segments.csv\n│  │  ├─ final_summary.json\n│  │  ├─ stage1_sources.json\n│  │  ├─ stage2_decimal_10000.json\n│  │  ├─ stage2_decimal_100000.json\n│  │  ├─ stage2_decimal_10000_csprng_expand.json\n│  │  ├─ stage2_leading_zero_false_1000.json\n│  │  ├─ stage2_multisource_hashmix_1000.json\n│  │  ├─ stage2_multisource_sequential_1000.json\n│  │  ├─ stage2_range_1_100_1000.json\n│  │  └─ stage2_take_520_8.json\n│  ├─ __init__.py\n│  └─ __main__.py\n├─ reports/\n│  ├─ anniversary_observed.json\n│  ├─ anniversary_phase_extrapolated.json\n│  ├─ decimal_validation.json\n│  ├─ decimal_validation_2gram.csv\n│  ├─ decimal_validation_gaps.csv\n│  ├─ decimal_validation_segments.csv\n│  ├─ final_summary.json\n│  ├─ release_demo_decimal_1000.json\n│  ├─ stage1_sources.json\n│  ├─ stage2_decimal_10000.json\n│  ├─ stage2_decimal_100000.json\n│  ├─ stage2_decimal_10000_csprng_expand.json\n│  ├─ stage2_leading_zero_false_1000.json\n│  ├─ stage2_multisource_hashmix_1000.json\n│  ├─ stage2_multisource_sequential_1000.json\n│  ├─ stage2_range_1_100_1000.json\n│  └─ stage2_take_520_8.json\n├─ scripts/\n│  ├─ build_repo_manifest.py\n│  └─ verify_observations.py\n├─ tests/\n│  ├─ __init__.py\n│  ├─ test_core.py\n│  ├─ test_fil_sigmf.py\n│  ├─ test_protected.py\n│  ├─ test_repo.py\n│  ├─ test_slicer.py\n│  ├─ test_sources.py\n│  ├─ test_stage2.py\n│  └─ test_stage3.py\n├─ .gitattributes\n├─ .gitignore\n├─ CHANGELOG.md\n├─ CITATION.cff\n├─ DATA_LICENSE.md\n├─ dice_control_urandom.txt\n├─ dice_output.txt\n├─ LICENSE\n├─ NOTICE\n├─ PROVENANCE.md\n├─ pyproject.toml\n├─ README.md\n├─ report.json\n├─ requirements.txt\n└─ validation_report.json",
   "honesty_boundaries": [
     "First-hand raw PSRFITS observations only; no timing residuals, synthetic data, or ordinary random files masquerading as pulsar observations.",
     ".fil and SigMF adapters are fixture-only verified; no real .fil/SigMF observation is present.",

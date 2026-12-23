@@ -1,0 +1,16 @@
+光年一瞬 / Lightyear Moment
+Copyright (c) 2026 光年一瞬 / lightyear-moment contributors
+
+This repository contains software released under the MIT License (see LICENSE)
+together with third-party raw astronomical observations retained for
+reproducibility (see PROVENANCE.md and DATA_LICENSE.md).
+
+Third-party data attribution:
+- Parkes 64 m PSRFITS observations, project P737, backend Boreas.
+- J1022+1001 observation: CSIRO Data Access Portal collection csiro:77994,
+  dataObjectId 2981037v001, https://data.csiro.au/collection/csiro:77994 .
+
+The MIT License does not apply to the raw observation files. Their terms remain
+with the originating observatory / CSIRO Data Access Portal. No CSIRO
+collection or dataObjectId is asserted for the primary J0437-4715 file because
+no original CSIRO DAP sidecar was present in the sealed project record.

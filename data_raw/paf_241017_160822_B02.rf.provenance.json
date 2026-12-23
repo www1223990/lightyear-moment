@@ -1,0 +1,41 @@
+{
+  "filename": "paf_241017_160822_B02.rf",
+  "filepath_in_repo": "data_raw/paf_241017_160822_B02.rf",
+  "size_bytes": 9529920,
+  "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+  "provenance_status": "repository_metadata_sidecar_no_original_csiro_dap_sidecar",
+  "note": "No independent CSIRO DAP provenance JSON existed for this file in the original stage-1 repository. This sidecar records only metadata verified from the PSRFITS header and the sealed stage-1 report. CSIRO collection and dataObjectId are intentionally left null rather than fabricated.",
+  "format": "PSRFITS (FITS binary table, SUBINT extension)",
+  "format_version": "6.7",
+  "telescope": "Parkes",
+  "frontend": "CRYOPAF",
+  "backend": "Boreas",
+  "project": "P737",
+  "target": "J0437-4715",
+  "obs_mode": "PSR",
+  "start_utc": "2024-10-17T16:08:22.010Z",
+  "end_utc": "2024-10-17T16:09:42.145Z",
+  "duration_seconds": 80.13583067804575,
+  "n_blocks": 4,
+  "channels": 288,
+  "pols": 4,
+  "phase_bins": 1024,
+  "sample_dtype": ">i2",
+  "byte_order": "big-endian",
+  "payload_bytes_per_block": 2359296,
+  "header_coordinates": {
+    "ra_j2000": "04:37:00.000",
+    "dec_j2000": "-47:15:00.000",
+    "note": "Coordinates as stored in the PSRFITS primary header; not a substitute for the pulsar timing ephemeris."
+  },
+  "csiro_dap": {
+    "collection": null,
+    "dataObjectId": null,
+    "landing_url": null,
+    "status": "not_present_in_original_repo_do_not_fabricate"
+  },
+  "metadata_sources": [
+    "PSRFITS primary header and SUBINT table parsed from the local real file",
+    "pulsar_entropy/reports/stage1_sources.json (sha256 b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b)"
+  ]
+}

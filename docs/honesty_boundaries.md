@@ -6,7 +6,7 @@
 
 - **只用一手原始观测**：脉冲星熵源必须是真实原始观测文件（当前为两份 Parkes PSRFITS `.rf`），不得用计时残差、合成数据、普通随机文件冒充。
 - **`.fil` 与 SigMF 仅测试夹具验证**：仓库没有真实 `.fil` 或 SigMF 脉冲星观测；对应解析器只经合成夹具测试，报告中必须继续如实标注。任何夹具传入流程时标记 `synthetic_parser_fixture_NOT_real_observation`。
-- **不编造 provenance / 星表**：主源没有独立 CSIRO sidecar provenance，因此只记录 PSRFITS 头与阶段一报告可核实字段；第二源 provenance 以既有 sidecar JSON 为准；离线星表条目来自真实文献/ATNF 坐标并逐条注明来源。不虚构 collection/dataObjectId/星表条目。
+- **不编造 provenance / 星表**：主源没有原始 CSIRO sidecar provenance，因此只记录 PSRFITS 头与阶段一报告可核实字段，并在元数据 sidecar 中将 CSIRO collection/dataObjectId 留空为 `null`；第二源 provenance 以既有 sidecar JSON 为准；离线星表条目来自真实文献/ATNF 坐标并逐条注明来源。不虚构 collection/dataObjectId/星表条目。
 
 ## 2. 密码学定位与限制
 

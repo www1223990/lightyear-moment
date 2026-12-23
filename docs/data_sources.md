@@ -13,7 +13,7 @@
 
 - 来源：阶段 0/1 引入的本地真实 PSRFITS `.rf`；头部元数据：`FITSTYPE=PSRFITS`, `HDRVER=6.7`, `TELESCOP=Parkes`, `PROJID=P737`, `BACKEND=Boreas`, `FRONTEND=CRYOPAF`, `SRC_NAME=J0437-4715`, `OBS_MODE=PSR`, `OBSFREQ=1413.6`, `OBSBW=230.4`, `OBSNCHAN=288`。
 - 结构：4 个 SUBINT rows（覆盖 80.136 s），每 row 288 channels × 4 pols × 1024 phase bins，`>i2` 大端，DATA 列 2,359,296 bytes。
-- 溯源边界：仓库内没有该文件的独立 CSIRO DAP sidecar JSON，因此不编造 `collection` / `dataObjectId`；可核实元数据来自 FITS 头与 `pulsar_entropy/reports/stage1_sources.json`。
+- 溯源边界：原仓库没有该文件的独立 CSIRO DAP sidecar JSON，因此不编造 `collection` / `dataObjectId`；可核实元数据来自 FITS 头与 `pulsar_entropy/reports/stage1_sources.json`。v1.0.0 新增的 `data_raw/paf_241017_160822_B02.rf.provenance.json` 是仓库元数据 sidecar，明确将 CSIRO 字段留空为 `null`，仅记录可核实头部字段与数据哈希。
 
 ### 1.2 J1022+1001 第二真实源
 

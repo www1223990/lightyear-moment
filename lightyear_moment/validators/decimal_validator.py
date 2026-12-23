@@ -32,7 +32,7 @@ except Exception as exc:  # pragma: no cover
     raise ImportError("decimal_validator requires scipy") from exc
 
 from .. import __version__
-from ..config import OUTPUTS_DIR, PROJECT_ROOT, PROTECTED_ARTIFACTS, REPORTS_DIR
+from ..config import OUTPUTS_DIR, PROJECT_ROOT, PROTECTED_ARTIFACTS, REPORTS_DIR, ensure_output_writable
 from ..sources.base import sha256_file
 
 
@@ -756,7 +756,7 @@ def run_decimal_validation(
     pulsar_path: str | os.PathLike,
     *,
     control_path: Optional[str | os.PathLike] = None,
-    report_path: str | os.PathLike = REPORTS_DIR / "decimal_validation.json",
+    report_path: Optional[str | os.PathLike] = None,
     csv_dir: Optional[str | os.PathLike] = None,
     control_count: Optional[int] = None,
     regenerate_control: bool = False,
@@ -764,6 +764,7 @@ def run_decimal_validation(
     n_segments: int = 10,
     max_lag: int = 10,
     min_trigram_samples: int = 500_000,
+    allow_protected_overwrite: bool = False,
 ) -> dict:
     before = _protected_snapshot()
     pulsar_path = os.path.abspath(os.fspath(pulsar_path))
@@ -772,13 +773,32 @@ def run_decimal_validation(
     if control_path is None:
         control_path = str(OUTPUTS_DIR / "decimal_control_urandom.txt")
     control_path = os.path.abspath(os.fspath(control_path))
-    csv_dir = os.path.abspath(os.fspath(csv_dir)) if csv_dir is not None else str(REPORTS_DIR)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    if report_path is None:
+        report_path = str(REPORTS_DIR / f"decimal_validation_{stamp}.json")
+    if csv_dir is None:
+        csv_dir = str(REPORTS_DIR / f"decimal_validation_{stamp}_csv")
+    csv_dir = os.path.abspath(os.fspath(csv_dir))
     report_path = os.path.abspath(os.fspath(report_path))
+    two_gram_csv = os.path.join(csv_dir, "decimal_validation_2gram.csv")
+    segments_csv = os.path.join(csv_dir, "decimal_validation_segments.csv")
+    gaps_csv = os.path.join(csv_dir, "decimal_validation_gaps.csv")
+    try:
+        ensure_output_writable(report_path, force=allow_protected_overwrite, label="validation report")
+        ensure_output_writable(two_gram_csv, force=allow_protected_overwrite, label="2-gram CSV")
+        ensure_output_writable(segments_csv, force=allow_protected_overwrite, label="segments CSV")
+        ensure_output_writable(gaps_csv, force=allow_protected_overwrite, label="gaps CSV")
+    except ValueError as exc:
+        raise DecimalValidationError(str(exc)) from exc
     os.makedirs(os.path.dirname(report_path), exist_ok=True)
     os.makedirs(csv_dir, exist_ok=True)
 
     control_generation = None
     if regenerate_control or not os.path.exists(control_path):
+        try:
+            ensure_output_writable(control_path, force=allow_protected_overwrite, label="control file")
+        except ValueError as exc:
+            raise DecimalValidationError(str(exc)) from exc
         want = int(control_count) if control_count is not None else n
         control_generation = generate_urandom_decimal_control(want, control_path)
         control_generation["created_this_run"] = True
@@ -807,9 +827,6 @@ def run_decimal_validation(
         min_trigram_samples=min_trigram_samples)
     comparison = compare_two_samples(pulsar_digits, control_digits, alpha=alpha)
 
-    two_gram_csv = os.path.join(csv_dir, "decimal_validation_2gram.csv")
-    segments_csv = os.path.join(csv_dir, "decimal_validation_segments.csv")
-    gaps_csv = os.path.join(csv_dir, "decimal_validation_gaps.csv")
     _write_2gram_csv(two_gram_csv, pulsar_validation, control_validation)
     _write_segments_csv(segments_csv, pulsar_validation, control_validation)
     _write_gaps_csv(gaps_csv, pulsar_validation, control_validation)

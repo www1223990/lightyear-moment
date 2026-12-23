@@ -1,0 +1,26 @@
+# Source, docs and tests: normalize to LF for cross-platform consistency.
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+requirements.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Raw pulsar observations: never treat as text or apply EOL conversion.
+*.rf binary
+data_raw/** binary
+pulsar_entropy/data/downloads/** binary
+
+# Sealed historical artifacts and public mirrors: SHA-256 is byte-exact, so Git
+# must never normalize line endings on these files (otherwise a fresh Windows
+# checkout could fail PROTECTED_ARTIFACTS verification). Keep these rules last
+# so they win over broader patterns when multiple patterns match a path.
+dice_output.txt -text
+dice_control_urandom.txt -text
+report.json -text
+validation_report.json -text
+outputs/** -text
+reports/** -text
+pulsar_entropy/outputs/** -text
+pulsar_entropy/reports/** -text
+pulsar_entropy/data/downloads/*.json -text

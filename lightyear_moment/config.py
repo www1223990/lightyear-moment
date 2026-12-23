@@ -1,7 +1,8 @@
 """Shared configuration / constants for lightyear_moment (光年一瞬)."""
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import os
 
 __version__ = "1.0.0"
 
@@ -91,6 +92,49 @@ PROTECTED_ARTIFACTS = {
     "pulsar_entropy/reports/anniversary_phase_extrapolated.json": "01d9c1f958ffc422e9112756a30eb81e58d8f88df56876f0d0430d78f8a022b6",
     "pulsar_entropy/reports/final_summary.json": "f33f10b88c9ae57b5b46e0f1081f94da077a32f2ad6759f07efd968fed6702cb",
 }
+
+# ---------------------------------------------------------------------------
+# Protected-output guard helpers
+# ---------------------------------------------------------------------------
+def protected_path_map() -> dict[Path, str]:
+    """Resolve every protected historical artifact plus its public mirror path.
+
+    Returns mapping ``resolved_path -> repo-relative label``.  Historical files
+    live under ``pulsar_entropy/outputs|reports``; their public copies live at
+    repository-root ``outputs|reports`` and must be protected as well.
+    """
+    root = PROJECT_ROOT.resolve()
+    out: dict[Path, str] = {}
+    for rel in PROTECTED_ARTIFACTS:
+        p = (root / rel).resolve()
+        out[p] = rel
+        parts = PurePosixPath(rel).parts
+        if len(parts) >= 3 and parts[0] == "pulsar_entropy" and parts[1] in ("outputs", "reports"):
+            mirror_rel = f"{parts[1]}/{parts[-1]}"
+            out[(root / mirror_rel).resolve()] = mirror_rel
+    return out
+
+
+def protected_target(path: str | os.PathLike | None) -> str | None:
+    """Return the repo-relative protected label if ``path`` is protected."""
+    if path is None:
+        return None
+    try:
+        rp = Path(os.path.abspath(os.fspath(path))).resolve()
+    except (TypeError, OSError, ValueError):
+        return None
+    return protected_path_map().get(rp)
+
+
+def ensure_output_writable(path: str | os.PathLike | None, *, force: bool = False,
+                           label: str = "output") -> None:
+    """Refuse to overwrite a protected historical artifact unless forced."""
+    rel = protected_target(path)
+    if rel is not None and not force:
+        raise ValueError(
+            f"refusing to overwrite protected historical {label} '{rel}' "
+            f"(choose a new path or pass --force / allow_protected_overwrite=True)")
+
 
 # ---------------------------------------------------------------------------
 # Domain-separation labels (versioned v1 for the renamed release).

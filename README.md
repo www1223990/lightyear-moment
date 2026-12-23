@@ -78,7 +78,7 @@ python -m lightyear_moment generate \
 python -m lightyear_moment validate-decimal \
   --pulsar-digits outputs/stage2_decimal_100000.txt \
   --control-digits outputs/decimal_control_urandom.txt \
-  --report reports/decimal_validation.json
+  --report reports/release_decimal_validation.json
 
 # 纪念模式：覆盖窗口内 → observed_window
 python -m lightyear_moment anniversary \
@@ -86,8 +86,8 @@ python -m lightyear_moment anniversary \
   --anchor-lat -32.998 --anchor-lon 148.263 \
   --start-index 520 --take-count 8 --digit-mode decimal \
   --allow-phase-extrapolation false \
-  --out outputs/anniversary_observed.txt \
-  --report reports/anniversary_observed.json
+  --out outputs/release_anniversary_observed.txt \
+  --report reports/release_anniversary_observed.json
 
 # 纪念模式：覆盖窗外默认严格报错；显式允许时标记 phase_extrapolated
 python -m lightyear_moment anniversary \
@@ -95,8 +95,11 @@ python -m lightyear_moment anniversary \
   --anchor-lat -32.998 --anchor-lon 148.263 \
   --start-index 520 --take-count 8 --digit-mode decimal \
   --allow-phase-extrapolation true \
-  --out outputs/anniversary_phase_extrapolated.txt \
-  --report reports/anniversary_phase_extrapolated.json
+  --out outputs/release_anniversary_phase_extrapolated.txt \
+  --report reports/release_anniversary_phase_extrapolated.json
+
+# 核对两份真实原始观测的大小与 SHA-256（可选：从可信 URL 重新下载并校验）
+python scripts/verify_observations.py
 
 # 兼容旧包名/旧命令
 python -m pulsar_entropy --help
@@ -104,7 +107,9 @@ pulsar-entropy --help        # 安装后提供的兼容 console script
 lightyear-moment --help      # 主 console script
 ```
 
-> 说明：`outputs/` 与 `reports/` 根目录包含已封存的历史受保护文件副本；运行示例时请使用不同文件名，或在临时目录中试验，避免覆盖历史封存产物。
+> 说明：`outputs/` 与 `reports/` 根目录包含已封存的历史受保护文件副本。CLI 默认输出带 UTC 时间戳的新文件名；若显式指定的 `--out` / `--report` / `--csv-dir` 命中受保护历史产物路径，会默认拒绝写入，必须显式加 `--force`。请优先使用新文件名或在临时目录中试验。
+>
+> `.gitattributes` 将原始 `.rf` 标为 binary，并将 `outputs/**`、`reports/**` 与阶段 0 受保护文本标为 `-text`，防止 Windows 换行转换改变受保护文件 SHA-256。
 
 ---
 
@@ -112,8 +117,8 @@ lightyear-moment --help      # 主 console script
 
 ```
 lightyear-moment/
-├─ README.md / LICENSE / CITATION.cff / PROVENANCE.md / CHANGELOG.md
-├─ pyproject.toml / requirements.txt / .gitignore
+├─ README.md / LICENSE / DATA_LICENSE.md / NOTICE / CITATION.cff / PROVENANCE.md / CHANGELOG.md
+├─ pyproject.toml / requirements.txt / .gitignore / .gitattributes
 ├─ docs/
 │  ├─ architecture.md
 │  ├─ data_sources.md
@@ -135,9 +140,10 @@ lightyear-moment/
 │  ├─ outputs/                  # 历史受保护输出（原路径不变）
 │  └─ reports/                  # 历史受保护报告（原路径不变）
 ├─ tests/                       # 70 项 unittest（原 62 项 + 仓库化/兼容测试）
-├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf`
+├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf` + 元数据型 provenance sidecar
 ├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
 ├─ reports/                     # 公开报告树（含 release_demo 报告与 repo_manifest.json）
+├─ scripts/                     # build_repo_manifest.py / verify_observations.py
 └─ legacy/stage0/               # 阶段 0 实验脚本与辅助 CSV 的只读归档
 ```
 
@@ -240,10 +246,11 @@ python -m unittest discover -s tests -t . -v
 python scripts/build_repo_manifest.py
 ```
 
-测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签与 manifest 校验测试；所有测试在本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库根目录，不包含 `__pycache__`、`.git` 内部对象或临时文件。
+测试套件保留阶段 1–3 的全部 62 项测试，并新增仓库结构、旧包名兼容导入/CLI、v1 域标签、受保护输出防覆盖、.gitattributes、provenance 与 manifest 校验测试；当前 **74 项**测试本地离线通过。发布压缩包 `lightyear-moment-v1.0.0.tar.gz` 及 `.sha256` 位于仓库目录旁，不包含 `__pycache__`、`.git` 内部对象或临时文件。
 
 ---
 
 ## 许可证
 
-MIT License，版权归 **光年一瞬 / lightyear-moment contributors**（2026）。详见 [`LICENSE`](LICENSE)。
+- **代码与文档**：MIT License，版权归 **光年一瞬 / lightyear-moment contributors**（2026），详见 [`LICENSE`](LICENSE)。
+- **原始观测数据**：不随 MIT 重新许可，归属与再分发边界见 [`DATA_LICENSE.md`](DATA_LICENSE.md) 与 [`NOTICE`](NOTICE)。

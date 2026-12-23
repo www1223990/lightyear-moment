@@ -13,7 +13,10 @@ from typing import Any
 import numpy as np
 
 from . import __version__
-from .config import PROJECT_ROOT, PROTECTED_ARTIFACTS, REPORTS_DIR, OUTPUTS_DIR, SECONDS_PER_DAY
+from .config import (
+    PROJECT_ROOT, PROTECTED_ARTIFACTS, REPORTS_DIR, OUTPUTS_DIR, SECONDS_PER_DAY,
+    ensure_output_writable,
+)
 from .sources import open_source
 from .sources.base import SourceError, mjd_to_iso, sha256_file
 from .timeaxis.slicer import (
@@ -115,9 +118,15 @@ def _run_slice_test(label: str, adapter, spec: SliceSpec) -> dict:
 def cmd_slice_test(args) -> int:
     primary_path = args.source
     extra_sources = args.extra_source or []
-    out_path = args.output
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out_path = args.output or str(REPORTS_DIR / f"stage1_sources_{stamp}.json")
     if not os.path.isabs(out_path):
         out_path = str(Path(out_path))
+    try:
+        ensure_output_writable(out_path, force=getattr(args, "force", False), label="stage1 report")
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
 
     before_protected = _protected_hashes()
@@ -395,6 +404,7 @@ def cmd_generate(args) -> int:
             layout=args.layout,
             mad_k=args.mad_k,
             allow_phase_extrapolation=args.allow_phase_extrapolation,
+            allow_protected_overwrite=getattr(args, "force", False),
         )
     except (GenerateError, SliceError, SourceError, ValueError, FusionError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -407,17 +417,21 @@ def cmd_generate(args) -> int:
 # stage-3 subcommands
 # ---------------------------------------------------------------------------
 def cmd_validate_decimal(args) -> int:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    report_path = args.report or str(REPORTS_DIR / f"decimal_validation_{stamp}.json")
+    csv_dir = args.csv_dir or str(REPORTS_DIR / f"decimal_validation_{stamp}_csv")
     try:
         rep = run_decimal_validation(
             args.pulsar_digits,
             control_path=args.control_digits,
-            report_path=args.report,
-            csv_dir=args.csv_dir,
+            report_path=report_path,
+            csv_dir=csv_dir,
             control_count=args.control_count,
             regenerate_control=args.regenerate_control,
             alpha=args.alpha,
             n_segments=args.segments,
             max_lag=args.max_lag,
+            allow_protected_overwrite=getattr(args, "force", False),
         )
     except (DecimalValidationError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -471,6 +485,7 @@ def cmd_anniversary(args) -> int:
             out_path=args.out,
             report_path=args.report,
             catalog_path=args.catalog,
+            allow_protected_overwrite=getattr(args, "force", False),
         )
     except (AnchorError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -481,14 +496,17 @@ def cmd_anniversary(args) -> int:
 
 
 def cmd_final_summary(args) -> int:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    report_path = args.report or str(REPORTS_DIR / f"final_summary_{stamp}.json")
     try:
         rep = build_final_summary(
             validation_report=args.validation_report,
             observed_report=args.observed_report,
             phase_report=args.phase_report,
             stage1_report=args.stage1_report,
-            out_path=args.report,
+            out_path=report_path,
             run_tests=not args.skip_tests,
+            allow_protected_overwrite=getattr(args, "force", False),
         )
     except Exception as exc:  # noqa: BLE001
         print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
@@ -548,7 +566,9 @@ def build_parser() -> argparse.ArgumentParser:
     ps = sub.add_parser("slice-test", help="run required slicing tests and write reports/stage1_sources.json")
     ps.add_argument("--source", required=True, help="primary real raw observation file")
     ps.add_argument("--extra-source", action="append", default=[], help="additional real raw observation file(s) to inspect")
-    ps.add_argument("--output", default=str(REPORTS_DIR / "stage1_sources.json"), help="output JSON report path")
+    ps.add_argument("--output", default=None,
+                    help="output JSON report path (default: reports/stage1_sources_<UTC timestamp>.json)")
+    ps.add_argument("--force", action="store_true", help="allow overwriting a protected historical artifact path")
     ps.set_defaults(func=cmd_slice_test)
 
     psl = sub.add_parser("slice", help="slice raw samples according to time/length rules and print summary JSON")
@@ -586,18 +606,24 @@ def build_parser() -> argparse.ArgumentParser:
     pg.add_argument("--allow-phase-extrapolation", action="store_true")
     pg.add_argument("--out", default=None, help="output text file path")
     pg.add_argument("--report", default=None, help="JSON report path")
+    pg.add_argument("--force", action="store_true",
+                    help="allow explicitly overwriting a path that matches a protected historical artifact")
     pg.set_defaults(func=cmd_generate)
 
     pv = sub.add_parser("validate-decimal", help="stage-3 decimal randomness validation vs independent os.urandom control")
     pv.add_argument("--pulsar-digits", default=str(OUTPUTS_DIR / "stage2_decimal_100000.txt"))
     pv.add_argument("--control-digits", default=str(OUTPUTS_DIR / "decimal_control_urandom.txt"))
-    pv.add_argument("--report", default=str(REPORTS_DIR / "decimal_validation.json"))
-    pv.add_argument("--csv-dir", default=str(REPORTS_DIR))
+    pv.add_argument("--report", default=None,
+                    help="output JSON report (default: reports/decimal_validation_<UTC timestamp>.json)")
+    pv.add_argument("--csv-dir", default=None,
+                    help="output CSV directory (default: reports/decimal_validation_<UTC timestamp>_csv/)")
     pv.add_argument("--control-count", type=int, default=None)
     pv.add_argument("--regenerate-control", action="store_true")
     pv.add_argument("--alpha", type=float, default=0.05)
     pv.add_argument("--segments", type=int, default=10)
     pv.add_argument("--max-lag", type=int, default=10)
+    pv.add_argument("--force", action="store_true",
+                    help="allow explicitly overwriting a path that matches a protected historical artifact")
     pv.set_defaults(func=cmd_validate_decimal)
 
     pa = sub.add_parser("anniversary", help="stage-3 time-anchored / anniversary mode (observed_window or explicit phase_extrapolated)")
@@ -612,6 +638,8 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument("--catalog", default=None, help="optional local pulsar catalog JSON/CSV instead of builtin/ATNF")
     pa.add_argument("--out", default=None, help="output text file path")
     pa.add_argument("--report", default=None, help="JSON anniversary report path")
+    pa.add_argument("--force", action="store_true",
+                    help="allow explicitly overwriting a path that matches a protected historical artifact")
     pa.set_defaults(func=cmd_anniversary)
 
     pf = sub.add_parser("final-summary", help="run full unittest suite and write reports/final_summary.json")
@@ -619,8 +647,11 @@ def build_parser() -> argparse.ArgumentParser:
     pf.add_argument("--observed-report", default=str(REPORTS_DIR / "anniversary_observed.json"))
     pf.add_argument("--phase-report", default=str(REPORTS_DIR / "anniversary_phase_extrapolated.json"))
     pf.add_argument("--stage1-report", default=str(REPORTS_DIR / "stage1_sources.json"))
-    pf.add_argument("--report", default=str(REPORTS_DIR / "final_summary.json"))
+    pf.add_argument("--report", default=None,
+                    help="output final summary report (default: reports/final_summary_<UTC timestamp>.json)")
     pf.add_argument("--skip-tests", action="store_true")
+    pf.add_argument("--force", action="store_true",
+                    help="allow explicitly overwriting a path that matches a protected historical artifact")
     pf.set_defaults(func=cmd_final_summary)
     return p
 

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from . import __version__
-from .config import PACKAGE_DIR, PROJECT_ROOT, REPORTS_DIR, OUTPUTS_DIR
+from .config import PACKAGE_DIR, PROJECT_ROOT, REPORTS_DIR, OUTPUTS_DIR, ensure_output_writable
 from .pipeline import protected_hashes
 from .sources.base import sha256_file
 
@@ -90,14 +90,19 @@ def build_final_summary(
     observed_report: str | os.PathLike = REPORTS_DIR / "anniversary_observed.json",
     phase_report: str | os.PathLike = REPORTS_DIR / "anniversary_phase_extrapolated.json",
     stage1_report: str | os.PathLike = REPORTS_DIR / "stage1_sources.json",
-    out_path: str | os.PathLike = REPORTS_DIR / "final_summary.json",
+    out_path: Optional[str | os.PathLike] = None,
     run_tests: bool = True,
+    allow_protected_overwrite: bool = False,
 ) -> dict:
     validation_report = os.path.abspath(os.fspath(validation_report))
     observed_report = os.path.abspath(os.fspath(observed_report))
     phase_report = os.path.abspath(os.fspath(phase_report))
     stage1_report = os.path.abspath(os.fspath(stage1_report))
+    if out_path is None:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        out_path = str(REPORTS_DIR / f"final_summary_{stamp}.json")
     out_path = os.path.abspath(os.fspath(out_path))
+    ensure_output_writable(out_path, force=allow_protected_overwrite, label="final summary report")
 
     val = _load_json(validation_report)
     obs = _load_json(observed_report)
