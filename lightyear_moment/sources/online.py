@@ -52,6 +52,57 @@ def csiro_search_url(pulsar_name: str, *, page: int = 1, page_size: int = 25) ->
     return f"{CSIRO_SEARCH_BASE}?{q}"
 
 
+def _with_page_params(url: str, *, page: int, page_size: int) -> str:
+    parts = urllib.parse.urlsplit(url)
+    query = urllib.parse.parse_qs(parts.query, keep_blank_values=True)
+    query["p"] = [str(int(page))]
+    query["r"] = [str(int(page_size))]
+    return urllib.parse.urlunsplit(
+        parts._replace(query=urllib.parse.urlencode(query, doseq=True)))
+
+
+_WINDOWS_RESERVED_NAMES = {
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+}
+
+
+def _safe_cache_filename(filename: str) -> str:
+    """Return a deterministic local filename that is safe on Windows and POSIX.
+
+    The original CSIRO filename remains in provenance; only the on-disk cache
+    name is normalised.  Characters that are illegal on Windows (notably ':')
+    are replaced and a short hash of the original name is appended to avoid
+    collisions.
+    """
+    raw = str(filename)
+    if not raw or raw in (".", "..") or "/" in raw or "\\" in raw or ".." in raw:
+        raise OnlineSourceError(f"unsafe filename returned by CSIRO search: {raw!r}")
+    cleaned = "".join(
+        "_" if (ord(ch) < 32 or ch in '<>:"|?*') else ch for ch in raw
+    ).rstrip(" .")
+    if not cleaned or cleaned in (".", ".."):
+        raise OnlineSourceError(f"unsafe filename returned by CSIRO search: {raw!r}")
+    if cleaned.split(".")[0].upper() in _WINDOWS_RESERVED_NAMES:
+        cleaned = "_" + cleaned
+    if cleaned != raw:
+        stem, dot, ext = cleaned.rpartition(".")
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:8]
+        if dot and stem:
+            cleaned = f"{stem[:100]}__{digest}.{ext}"
+        else:
+            cleaned = f"{cleaned[:100]}__{digest}"
+    if len(cleaned) > 180:
+        stem, dot, ext = cleaned.rpartition(".")
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:8]
+        if dot and stem:
+            cleaned = f"{stem[:150]}__{digest}.{ext}"
+        else:
+            cleaned = f"{cleaned[:150]}__{digest}"
+    return cleaned
+
+
 def _known_spec_for_pulsar(pulsar_name: str) -> Optional[dict[str, Any]]:
     key = str(pulsar_name).strip()
     low = key.lower()
@@ -104,35 +155,109 @@ def search_csiro_observations(
     *,
     max_size_bytes: Optional[int] = None,
     page_size: int = 25,
+    max_pages: int = 5,
+    page_delay_seconds: float = 0.2,
     timeout: float = 30.0,
     search_url: Optional[str] = None,
 ) -> dict[str, Any]:
     """Query CSIRO DAP for real raw PSRFITS observations of ``pulsar_name``.
 
+    CSIRO caps ``resultsPerPage`` at 25 even when a larger ``r`` value is
+    requested.  By default this scans the first five pages (up to 125 records),
+    deduplicates records across pages, and then sorts all usable candidates by
+    size globally.  That finds practical small files that are not on page one
+    while still bounding request count for pulses with tens of thousands of
+    search hits.
+
     Returns safe metadata only (no presigned URLs) plus a private mapping used
     internally during download.  The public candidate list is suitable for
     provenance/reporting.
     """
-    url = search_url or csiro_search_url(pulsar_name, page=1, page_size=page_size)
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read()
-        data = json.loads(raw.decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        raise SourceAccessError(
-            f"CSIRO DAP query failed with HTTP {exc.code} ({exc.reason}) for pulsar {pulsar_name}. "
-            f"Search URL: {url}. No credentials are stored by lightyear-moment; try again later, "
-            f"or run offline with a verified local/cache copy if available.",
-            status_code=exc.code, url=url) from exc
-    except Exception as exc:
-        raise OnlineSourceError(
-            f"CSIRO DAP query failed for pulsar {pulsar_name}: {type(exc).__name__}: {exc}. "
-            f"Search URL: {url}") from exc
-    if not isinstance(data, dict) or not isinstance(data.get("files"), list):
-        raise OnlineSourceError(
-            f"unexpected CSIRO DAP response for pulsar {pulsar_name}: missing files list")
-    all_files = data["files"]
+    base_url = search_url or csiro_search_url(pulsar_name, page=1, page_size=page_size)
+    page_limit = max(1, int(max_pages))
+    requested_page_size = max(1, int(page_size))
+    fetch_page_size = requested_page_size
+    all_files: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str, str, str, str]] = set()
+    pages_scanned = 0
+    total_results = 0
+    total_pages: Optional[int] = None
+    results_per_page = requested_page_size
+    pagination_warning: Optional[str] = None
+    page = 1
+    while page <= page_limit:
+        url = base_url if page == 1 else _with_page_params(
+            base_url, page=page, page_size=fetch_page_size)
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+            data = json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if page == 1:
+                raise SourceAccessError(
+                    f"CSIRO DAP query failed with HTTP {exc.code} ({exc.reason}) for pulsar {pulsar_name}. "
+                    f"Search URL: {url}. No credentials are stored by lightyear-moment; try again later, "
+                    f"or run offline with a verified local/cache copy if available.",
+                    status_code=exc.code, url=url) from exc
+            pagination_warning = f"stopped at page {page}: HTTP {exc.code} ({exc.reason})"
+            break
+        except Exception as exc:
+            if page == 1:
+                raise OnlineSourceError(
+                    f"CSIRO DAP query failed for pulsar {pulsar_name}: {type(exc).__name__}: {exc}. "
+                    f"Search URL: {url}") from exc
+            pagination_warning = f"stopped at page {page}: {type(exc).__name__}"
+            break
+        if not isinstance(data, dict) or not isinstance(data.get("files"), list):
+            if page == 1:
+                raise OnlineSourceError(
+                    f"unexpected CSIRO DAP response for pulsar {pulsar_name}: missing files list")
+            pagination_warning = f"stopped at page {page}: unexpected response shape"
+            break
+        pages_scanned += 1
+        files = data["files"]
+        if page == 1:
+            try:
+                total_results = int(data.get("totalResults") or 0)
+            except (TypeError, ValueError):
+                total_results = 0
+            try:
+                results_per_page = int(data.get("resultsPerPage") or requested_page_size)
+            except (TypeError, ValueError):
+                results_per_page = requested_page_size
+            if results_per_page <= 0:
+                results_per_page = requested_page_size
+            fetch_page_size = results_per_page
+            if total_results > 0:
+                total_pages = (total_results + results_per_page - 1) // results_per_page
+            else:
+                total_pages = 1
+        for f in files:
+            if not isinstance(f, dict):
+                continue
+            key = (
+                str(f.get("collection") or ""),
+                str(f.get("dataObjectId") or ""),
+                str(f.get("filename") or ""),
+                str(f.get("fileSize") or ""),
+                str(f.get("obsDate") or ""),
+            )
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+            all_files.append(f)
+        if page_limit and page >= page_limit:
+            break
+        if total_pages is not None and page >= total_pages:
+            break
+        if len(files) == 0 or len(files) < results_per_page:
+            break
+        if not data.get("next") and total_pages is None:
+            break
+        if page_delay_seconds and page_delay_seconds > 0:
+            time.sleep(float(page_delay_seconds))
+        page += 1
     candidates: list[dict[str, Any]] = []
     download_urls: dict[str, str] = {}
     skipped_reasons: dict[str, int] = {"not_raw_psrfits": 0, "no_presigned_link": 0, "too_large": 0}
@@ -162,16 +287,21 @@ def search_csiro_observations(
         download_urls[c["filename"]] = c.pop("_presigned_url")
         candidates.append(c)
     candidates.sort(key=lambda c: (int(c["size_bytes"]), c["filename"]))
-    return {
+    result: dict[str, Any] = {
         "pulsar": pulsar_name,
-        "search_url": url,
+        "search_url": base_url,
         "query_time_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "total_results": data.get("totalResults"),
+        "total_results": total_results,
+        "pages_scanned": pages_scanned,
+        "results_per_page": results_per_page,
         "response_file_count": len(all_files),
         "skipped_reasons": skipped_reasons,
         "candidates": candidates,
         "_download_urls": download_urls,
     }
+    if pagination_warning:
+        result["pagination_warning"] = pagination_warning
+    return result
 
 
 def _safe_public_search_result(found: dict[str, Any]) -> dict[str, Any]:
@@ -184,10 +314,9 @@ def _download_dynamic(spec: dict[str, Any], url: str, cache_dir: Path, *, retrie
     downloads_dir = cache_dir / "downloads"
     downloads_dir.mkdir(parents=True, exist_ok=True)
     filename = spec["filename"]
-    if "/" in filename or "\\" in filename or ".." in filename:
-        raise OnlineSourceError(f"unsafe filename returned by CSIRO search: {filename!r}")
-    cache_path = downloads_dir / filename
-    part_path = downloads_dir / (filename + ".part")
+    local_filename = _safe_cache_filename(filename)
+    cache_path = downloads_dir / local_filename
+    part_path = downloads_dir / (local_filename + ".part")
     attempts = max(1, int(retries))
     last_error: Optional[Exception] = None
     for attempt in range(1, attempts + 1):
@@ -290,10 +419,10 @@ def _try_local_fallback(spec: dict[str, Any], cache_dir: Path, *,
                 size_bytes=detail["size_bytes"], sha256=detail["sha256"],
                 source_status="local_repository_fallback", online_checked=online_checked,
                 online_error=online_error, provenance=prov,
-                cache_path=str(cache_dir / "downloads" / spec["filename"]),
+                cache_path=str(cache_dir / "downloads" / _safe_cache_filename(spec["filename"])),
             )
     # 2) Verified cached copy (if spec has known checksum).
-    cache_path = cache_dir / "downloads" / spec["filename"]
+    cache_path = cache_dir / "downloads" / _safe_cache_filename(spec["filename"])
     ok, detail = verify_source_file(cache_path, spec)
     if ok:
         prov = {
@@ -330,7 +459,7 @@ def _resolve_known_online(spec: dict[str, Any], cache_dir: Path, *, search_url: 
         from .registry import resolve_csiro_download_url
         resolved_meta = resolve_csiro_download_url(spec, search_url=search_url, timeout=min(timeout, 30.0))
         url = resolved_meta["url"]
-    cache_path = cache_dir / "downloads" / spec["filename"]
+    cache_path = cache_dir / "downloads" / _safe_cache_filename(spec["filename"])
     ok_cache, detail_cache = verify_source_file(cache_path, spec)
     prov_base = {
         "archive": "CSIRO Data Access Portal",
@@ -416,8 +545,9 @@ def resolve_online_observation(
             chosen = cands[0]
             downloads_dir = cache_root / "downloads"
             downloads_dir.mkdir(parents=True, exist_ok=True)
-            cache_path = downloads_dir / chosen["filename"]
-            sidecar_path = cache_root / "provenance" / (chosen["filename"] + ".online-provenance.json")
+            local_filename = _safe_cache_filename(chosen["filename"])
+            cache_path = downloads_dir / local_filename
+            sidecar_path = cache_root / "provenance" / (local_filename + ".online-provenance.json")
             # Reuse a cached dynamic file only if its recorded provenance matches this exact record.
             if cache_path.exists() and sidecar_path.exists():
                 try:
@@ -437,6 +567,7 @@ def resolve_online_observation(
                                 "obsType": chosen["obsType"],
                                 "obsMode": chosen["obsMode"],
                                 "filename": chosen["filename"],
+                                "local_filename": local_filename,
                                 "size_bytes": chosen["size_bytes"],
                                 "sha256": digest,
                                 "sha256_source": "computed locally after full download; CSIRO search response does not include a checksum",
@@ -474,6 +605,7 @@ def resolve_online_observation(
                 "obsType": chosen["obsType"],
                 "obsMode": chosen["obsMode"],
                 "filename": chosen["filename"],
+                "local_filename": local_filename,
                 "size_bytes": dl["size_bytes"],
                 "sha256": dl["sha256"],
                 "sha256_source": "computed locally after full download; CSIRO search response does not include a checksum",
@@ -487,7 +619,7 @@ def resolve_online_observation(
                 "source_status": "downloaded_online",
                 "note": "Downloaded from CSIRO DAP and hashed locally; no checksum was claimed from CSIRO.",
             }
-            _write_provenance_sidecar(cache_root, chosen["filename"], prov)
+            _write_provenance_sidecar(cache_root, local_filename, prov)
             return _result(
                 target=name, filename=chosen["filename"], path=dl["cache_path"],
                 size_bytes=dl["size_bytes"], sha256=dl["sha256"],
@@ -516,7 +648,11 @@ def resolve_online_observation(
                 fn = prov.get("filename")
                 if not fn:
                     continue
-                fp = cache_root / "downloads" / fn
+                try:
+                    local_fn = _safe_cache_filename(str(prov.get("local_filename") or fn))
+                except OnlineSourceError:
+                    continue
+                fp = cache_root / "downloads" / local_fn
                 if fp.exists() and fp.stat().st_size == int(prov.get("size_bytes", -1)):
                     digest = sha256_file(fp)
                     if digest == prov.get("sha256"):

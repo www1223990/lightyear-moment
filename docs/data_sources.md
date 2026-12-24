@@ -61,7 +61,7 @@
 
 ## 5. 在线优先的自动获取、缓存与校验
 
-- **主路径（在线）**：`lightyear-moment run` 与独立 Web UI 通过 `sources/online.py` 查询 CSIRO DAP。已登记的两份真实源（`J0437-4715` / `J1022+1001`）使用内置源目录中的精确文件名、大小和 SHA-256 校验；星表中的其他真实脉冲星（如 `J0835-4510`）按 `pulsarName` 查询 CSIRO DAP，在大小上限内选择可下载的原始 PSRFITS `.rf/.fits` 文件，下载到缓存后由本地计算 SHA-256，并如实标注“CSIRO 搜索响应未提供校验和，哈希为下载后本地计算”。
+- **主路径（在线）**：`lightyear-moment run` 与独立 Web UI 通过 `sources/online.py` 查询 CSIRO DAP。已登记的两份真实源（`J0437-4715` / `J1022+1001`）使用内置源目录中的精确文件名、大小和 SHA-256 校验；星表中的其他真实脉冲星（如 `J0835-4510`）按 `pulsarName` 查询 CSIRO DAP，在大小上限内选择可下载的原始 PSRFITS `.rf/.fits` 文件，下载到缓存后由本地计算 SHA-256，并如实标注“CSIRO 搜索响应未提供校验和，哈希为下载后本地计算”。CSIRO 搜索每页最多返回 25 条，解析器默认扫描前 5 页（最多 125 条记录）、跨页去重后按文件大小全局排序；若原始文件名包含 Windows 非法字符（例如 `:`），缓存使用确定性的安全文件名并记录 `local_filename`，provenance 与报告仍保留原始文件名。
 - **辅助回退**：只有在线查询失败、下载失败或用户显式 `--offline` / 勾选离线模式时，才回退到已验证的仓库本地副本或缓存；结果与 provenance 用 `source_status` 明确区分 `downloaded_online`、`cache_hit_online_checked`、`local_repository_fallback`、`cache_fallback`。
 - **预签名链接安全**：CSIRO 返回的 presigned URL 仅保存在内存中用于本次下载，不写入 provenance、报告、缓存 sidecar、UI 任务记录或日志。
 - **`acquire` 辅助命令**：`python -m lightyear_moment acquire --list` 列出内置源目录（`SOURCE_CATALOG`），包含文件名、期望字节数、SHA-256 与 CSIRO DAP 查询参数；可用于手动校验或缓存管理。
