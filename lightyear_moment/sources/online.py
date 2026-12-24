@@ -29,6 +29,9 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from .. import __version__
+from ..catalog_data import (
+    ctpa_profile_for, nanshan_object_for, preferred_online_sources,
+)
 from .registry import (
     CSIRO_SEARCH_BASE,
     SOURCE_CATALOG,
@@ -498,7 +501,7 @@ def _resolve_known_online(spec: dict[str, Any], cache_dir: Path, *, search_url: 
     )
 
 
-def resolve_online_observation(
+def _resolve_online_csiro_attempt(
     pulsar_name: str,
     *,
     cache_dir: Optional[os.PathLike[str] | str] = None,
@@ -669,6 +672,113 @@ def resolve_online_observation(
             f"{online_error}")
     raise OnlineSourceError(
         f"offline mode: no verified local/cache observation available for {name}")
+
+
+def resolve_online_observation(
+    pulsar_name: str,
+    *,
+    cache_dir: Optional[os.PathLike[str] | str] = None,
+    online: bool = True,
+    allow_local_fallback: bool = True,
+    max_size_bytes: int = 300_000_000,
+    retries: int = 3,
+    timeout: float = 120.0,
+    resume: bool = True,
+    backoff_seconds: float = 1.0,
+    search_url: Optional[str] = None,
+    direct_url: Optional[str] = None,
+    source: Optional[str] = None,
+    required_raw_bytes: Optional[int] = None,
+    log: Optional[Callable[[str], None]] = None,
+) -> dict[str, Any]:
+    """Resolve a real public observation, with online as primary.
+
+    Source preference comes from the verified catalogue metadata:
+    CSIRO DAP (raw PSRFITS), XAO Nanshan 25 m public PSRFITS `.FTp` (aggregated
+    across real historical observations), and CTPA DR1 integrated polarization
+    profiles (`.npz`, processed product with no time axis).  ``source`` may be
+    ``auto``/``csiro``/``nanshan``/``ctpa`` to prefer a specific archive; other
+    verified sources remain fallbacks.  ``required_raw_bytes`` is the raw
+    whitener input budget needed by the caller (default: 6144 bytes, enough for
+    about 1,000 decimal digits); Nanshan downloads enough distinct observations
+    to satisfy it and CTPA rejects requests above its published profile
+    capacity instead of fabricating data.
+    """
+    name = str(pulsar_name).strip()
+    if not name:
+        raise OnlineSourceError("pulsar name must not be empty")
+    explicit = str(source or "auto").strip().lower()
+    if explicit not in ("auto", "csiro", "nanshan", "ctpa"):
+        raise OnlineSourceError(
+            f"unknown source {source!r}; expected auto|csiro|nanshan|ctpa")
+    try:
+        req = int(required_raw_bytes) if required_raw_bytes is not None else 6144
+    except Exception as exc:
+        raise OnlineSourceError("required_raw_bytes must be an integer") from exc
+    if req <= 0:
+        raise OnlineSourceError("required_raw_bytes must be positive")
+    cache_root = Path(cache_dir).expanduser().resolve() if cache_dir else default_cache_dir()
+    known = _known_spec_for_pulsar(name)
+
+    preferred = preferred_online_sources(name)
+    if not preferred:
+        preferred = ["csiro"]
+    if search_url or direct_url:
+        # Preserve the historical test/hook behaviour: explicit fake/direct
+        # CSIRO endpoints bypass automatic source routing.
+        order = ["csiro"]
+    elif explicit != "auto":
+        order = [explicit]
+        for src in preferred:
+            if src not in order:
+                order.append(src)
+    else:
+        order = list(preferred)
+        if known is not None and "csiro" in order:
+            order.remove("csiro")
+            order.insert(0, "csiro")
+
+    errors: list[str] = []
+    for src in order:
+        try:
+            if src == "csiro":
+                return _resolve_online_csiro_attempt(
+                    name, cache_dir=cache_root, online=online,
+                    allow_local_fallback=allow_local_fallback,
+                    max_size_bytes=max_size_bytes, retries=retries, timeout=timeout,
+                    resume=resume, backoff_seconds=backoff_seconds,
+                    search_url=search_url, direct_url=direct_url, log=log)
+            if src == "nanshan":
+                from .china import resolve_nanshan_observation
+                obj = nanshan_object_for(name)
+                if not obj:
+                    raise OnlineSourceError(
+                        f"{name} is not in the verified public XAO Nanshan object table")
+                return resolve_nanshan_observation(
+                    name, obj, cache_dir=cache_root, required_raw_bytes=req,
+                    online=online, allow_local_fallback=allow_local_fallback,
+                    retries=retries, timeout=timeout, resume=resume,
+                    backoff_seconds=backoff_seconds, log=log)
+            if src == "ctpa":
+                from .china import resolve_ctpa_profile
+                profile = ctpa_profile_for(name)
+                if not profile:
+                    raise OnlineSourceError(
+                        f"{name} is not in the verified CTPA DR1 profile table")
+                return resolve_ctpa_profile(
+                    name, profile, cache_dir=cache_root, required_raw_bytes=req,
+                    online=online, allow_local_fallback=allow_local_fallback,
+                    retries=retries, timeout=timeout, resume=resume,
+                    backoff_seconds=backoff_seconds, log=log)
+            errors.append(f"{src}: unsupported source key")
+        except Exception as exc:
+            errors.append(f"{src}: {type(exc).__name__}: {exc}")
+            if log:
+                log(f"source {src} unavailable for {name}: {type(exc).__name__}: {exc}")
+    raise OnlineSourceError(
+        f"observation lookup failed for {name} across attempted sources "
+        f"({', '.join(order)}) and no verified local/cache fallback is available: "
+        + " | ".join(errors))
 
 
 def detail_path(p: Path) -> str:

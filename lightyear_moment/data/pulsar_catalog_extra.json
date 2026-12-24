@@ -1,0 +1,2892 @@
+{
+  "schema": "lightyear-moment.pulsar-catalog-extra/v1",
+  "generated_date": "2026-12-24",
+  "description": "Offline machine-readable metadata for real pulsars with verified public online sources (XAO Nanshan 25 m public PSRFITS archive and CTPA DR1 FAST polarization profile archive). Entries are not shipped raw observations; source_paths is intentionally empty.",
+  "sources": {
+    "nanshan": {
+      "name": "Xinjiang Astronomical Observatory Nanshan 25 m pulsar archive",
+      "landing_url": "https://data.xao.ac.cn/pulsar/pulsar/q/form",
+      "info_url": "https://data.xao.ac.cn/pulsar/pulsar/q/info",
+      "tap_url": "https://data.xao.ac.cn/tap/sync",
+      "public_object_count": 74,
+      "public_ftp_file_count": 31161
+    },
+    "ctpa": {
+      "name": "CPTA Data Release I: Polarimetry for 56 millisecond pulsars (FAST)",
+      "landing_url": "https://nadc.china-vo.org/res/r103117/?lang=zh_CN",
+      "dataset_url": "https://nadc.china-vo.org/res/r103116/?lang=zh_CN",
+      "download_url": "https://nadc.china-vo.org/res/file_upload/download?id=51445",
+      "profile_count": 56,
+      "license": "CC BY 4.0 (as stated on NADC dataset page)",
+      "data_level": "processed integrated polarization profiles (.npz), not raw PSRFITS time series"
+    }
+  },
+  "pulsars": [
+    {
+      "name": "J0023+0923",
+      "aliases": [
+        "J0023+0923",
+        "PSR J0023+0923"
+      ],
+      "ra_j2000": "00:23:16.88027",
+      "dec_j2000": "+09:23:23.8902",
+      "spin_period_ms": 3.0502031048,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=327.8470205611185 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0023+0923"
+    },
+    {
+      "name": "J0030+0451",
+      "aliases": [
+        "J0030+0451",
+        "PSR J0030+0451"
+      ],
+      "ra_j2000": "00:30:27.42731",
+      "dec_j2000": "+04:51:39.7164",
+      "spin_period_ms": 4.8654532864,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=8.910353563 deg, ELAT=1.4456974 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=205.530695938456 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0030+0451"
+    },
+    {
+      "name": "J0034-0534",
+      "aliases": [
+        "J0034-0534",
+        "PSR J0034-0534"
+      ],
+      "ra_j2000": "00:34:21.83422",
+      "dec_j2000": "-05:34:36.722",
+      "spin_period_ms": 1.8771818846,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=None Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0034-0534"
+    },
+    {
+      "name": "J0034-0721",
+      "aliases": [
+        "J0034-0721",
+        "PSR J0034-0721",
+        "B0031-07",
+        "0034-0721",
+        "PSR 0034-0721"
+      ],
+      "ra_j2000": "00:34:08.8703",
+      "dec_j2000": "-07:21:53.409",
+      "spin_period_ms": 942.9509945598,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.0605004987209 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0034-0721"
+    },
+    {
+      "name": "J0139+5814",
+      "aliases": [
+        "J0139+5814",
+        "PSR J0139+5814",
+        "B0136+57",
+        "0139+5814",
+        "PSR 0139+5814"
+      ],
+      "ra_j2000": "01:39:19.7401",
+      "dec_j2000": "+58:14:31.819",
+      "spin_period_ms": 272.4506309486,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=3.6703897382 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0139+5814"
+    },
+    {
+      "name": "J0141+6009",
+      "aliases": [
+        "J0141+6009",
+        "PSR J0141+6009",
+        "B0138+59",
+        "0141+6009",
+        "PSR 0141+6009"
+      ],
+      "ra_j2000": "01:41:39.93248",
+      "dec_j2000": "+60:09:32.3229",
+      "spin_period_ms": 1222.9485205457,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=50.28081 deg, ELAT=45.30668 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=0.8176959072274 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0141+6009"
+    },
+    {
+      "name": "J0154+1833",
+      "aliases": [
+        "J0154+1833",
+        "PSR J0154+1833"
+      ],
+      "ra_j2000": "01:54:36.88273",
+      "dec_j2000": "+18:33:50.758",
+      "spin_period_ms": 2.3645697763,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=422.90991368608 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0154+1833"
+    },
+    {
+      "name": "J0332+5434",
+      "aliases": [
+        "J0332+5434",
+        "PSR J0332+5434",
+        "B0329+54",
+        "0332+5434",
+        "PSR 0332+5434"
+      ],
+      "ra_j2000": "03:32:59.4096",
+      "dec_j2000": "+54:34:43.329",
+      "spin_period_ms": 714.5196997258,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.399541538720 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0332+5434"
+    },
+    {
+      "name": "J0340+4130",
+      "aliases": [
+        "J0340+4130",
+        "PSR J0340+4130"
+      ],
+      "ra_j2000": "03:40:23.288229",
+      "dec_j2000": "+41:30:45.2892",
+      "spin_period_ms": 3.2993393665,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=303.0909794113198 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0340+4130"
+    },
+    {
+      "name": "J0358+5413",
+      "aliases": [
+        "J0358+5413",
+        "PSR J0358+5413",
+        "B0355+54",
+        "0358+5413",
+        "PSR 0358+5413"
+      ],
+      "ra_j2000": "03:58:53.7238",
+      "dec_j2000": "+54:13:13.784",
+      "spin_period_ms": 156.384121559,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=6.3945110925 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0358+5413"
+    },
+    {
+      "name": "J0406+3039",
+      "aliases": [
+        "J0406+3039",
+        "PSR J0406+3039"
+      ],
+      "ra_j2000": "04:06:32.51762",
+      "dec_j2000": "+30:39:42.4377",
+      "spin_period_ms": 2.6086540402,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=65.51429844 deg, ELAT=9.6019364 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=383.339448073778 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0406+3039"
+    },
+    {
+      "name": "J0452-1759",
+      "aliases": [
+        "J0452-1759",
+        "PSR J0452-1759",
+        "B0450-18",
+        "0452-1759",
+        "PSR 0452-1759"
+      ],
+      "ra_j2000": "04:52:34.1057",
+      "dec_j2000": "-17:59:23.371",
+      "spin_period_ms": 548.9392232937,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.821695294426 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0452-1759"
+    },
+    {
+      "name": "J0454+5543",
+      "aliases": [
+        "J0454+5543",
+        "PSR J0454+5543",
+        "B0450+55",
+        "0454+5543",
+        "PSR 0454+5543"
+      ],
+      "ra_j2000": "04:54:07.7506",
+      "dec_j2000": "+55:43:41.437",
+      "spin_period_ms": 340.7294362346,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.93487997706 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0454+5543"
+    },
+    {
+      "name": "J0509+0856",
+      "aliases": [
+        "J0509+0856",
+        "PSR J0509+0856"
+      ],
+      "ra_j2000": "05:09:22.23485",
+      "dec_j2000": "+08:56:25.0248",
+      "spin_period_ms": 4.0558382316,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=246.55815713199 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0509+0856"
+    },
+    {
+      "name": "J0528+2200",
+      "aliases": [
+        "J0528+2200",
+        "PSR J0528+2200",
+        "B0525+21",
+        "0528+2200",
+        "PSR 0528+2200"
+      ],
+      "ra_j2000": "05:28:52.264",
+      "dec_j2000": "+22:00:04",
+      "spin_period_ms": 3745.5392503014,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.266984253314 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0528+2200"
+    },
+    {
+      "name": "J0543+2329",
+      "aliases": [
+        "J0543+2329",
+        "PSR J0543+2329",
+        "B0540+23",
+        "0543+2329",
+        "PSR 0543+2329"
+      ],
+      "ra_j2000": "05:43:09.660",
+      "dec_j2000": "23:29:05",
+      "spin_period_ms": 245.9747688901,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=4.06545762605 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0543+2329"
+    },
+    {
+      "name": "J0605+3757",
+      "aliases": [
+        "J0605+3757",
+        "PSR J0605+3757"
+      ],
+      "ra_j2000": "06:05:05.5439",
+      "dec_j2000": "+37:57:35.96",
+      "spin_period_ms": 2.7279542001,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=366.575069324831 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0605+3757"
+    },
+    {
+      "name": "J0612+3721",
+      "aliases": [
+        "J0612+3721",
+        "PSR J0612+3721",
+        "B0609+37",
+        "0612+3721",
+        "PSR 0612+3721"
+      ],
+      "ra_j2000": "06:12:48.68682",
+      "dec_j2000": "+37:21:37.3927",
+      "spin_period_ms": 297.9823265719,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=92.622662 deg, ELAT=13.95025 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=3.355903725917 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0612+3721"
+    },
+    {
+      "name": "J0613-0200",
+      "aliases": [
+        "J0613-0200",
+        "PSR J0613-0200"
+      ],
+      "ra_j2000": "06:13:43.975688",
+      "dec_j2000": "-02:00:47.22541",
+      "spin_period_ms": 3.0618440881,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=326.6005620234831 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0613-0200"
+    },
+    {
+      "name": "J0621+1002",
+      "aliases": [
+        "J0621+1002",
+        "PSR J0621+1002"
+      ],
+      "ra_j2000": "06:21:22.11436",
+      "dec_j2000": "+10:02:38.7352",
+      "spin_period_ms": 28.8538611941,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=None Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0621+1002"
+    },
+    {
+      "name": "J0630-2834",
+      "aliases": [
+        "J0630-2834",
+        "PSR J0630-2834",
+        "B0628-28",
+        "0630-2834",
+        "PSR 0630-2834"
+      ],
+      "ra_j2000": "06:30:49.404393",
+      "dec_j2000": "-28:34:42.77881",
+      "spin_period_ms": 1244.4265229278,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.803583001146 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0630-2834"
+    },
+    {
+      "name": "J0636+5129",
+      "aliases": [
+        "J0636+5129",
+        "PSR J0636+5129",
+        "J0636+5128",
+        "PSR J0636+5128"
+      ],
+      "ra_j2000": "06:36:04.84645",
+      "dec_j2000": "+51:28:59.9625",
+      "spin_period_ms": 2.8689528463,
+      "coordinate_source": "GBNCC discovery timing solution (Stovall et al. 2014, arXiv:1406.5214 Table 5) J2000 RA 06:36:04.84645, Dec +51:28:59.9625; P0=2.8689528463 ms; ATNF v2.9.0 lists this object as J0636+5128.",
+      "coordinate_source_urls": [
+        "https://arxiv.org/html/1406.5214v1",
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0636+5129"
+    },
+    {
+      "name": "J0645+5158",
+      "aliases": [
+        "J0645+5158",
+        "PSR J0645+5158"
+      ],
+      "ra_j2000": "06:45:59.082669",
+      "dec_j2000": "51:58:14.88593",
+      "spin_period_ms": 8.8534966864,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=112.94972319066427 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0645+5158"
+    },
+    {
+      "name": "J0732+2314",
+      "aliases": [
+        "J0732+2314",
+        "PSR J0732+2314"
+      ],
+      "ra_j2000": "07:32:37.5156",
+      "dec_j2000": "+23:14:54.21",
+      "spin_period_ms": 4.0901370824,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=244.4905830450 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0732+2314"
+    },
+    {
+      "name": "J0738-4042",
+      "aliases": [
+        "J0738-4042",
+        "PSR J0738-4042",
+        "B0736-40",
+        "0738-4042",
+        "PSR 0738-4042"
+      ],
+      "ra_j2000": "07:38:32.317",
+      "dec_j2000": "-40:42:40.19",
+      "spin_period_ms": 374.9207359442,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.667230441340 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0738-4042"
+    },
+    {
+      "name": "J0742-2822",
+      "aliases": [
+        "J0742-2822",
+        "PSR J0742-2822",
+        "B0740-28",
+        "0742-2822",
+        "PSR 0742-2822"
+      ],
+      "ra_j2000": "07:42:49.058",
+      "dec_j2000": "-28:22:43.76",
+      "spin_period_ms": 166.7622915722,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=5.9965594774 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0742-2822"
+    },
+    {
+      "name": "J0751+1807",
+      "aliases": [
+        "J0751+1807",
+        "PSR J0751+1807"
+      ],
+      "ra_j2000": "07:51:09.155329",
+      "dec_j2000": "+18:07:38.4858",
+      "spin_period_ms": 3.4787708393,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=287.4578539951060 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0751+1807"
+    },
+    {
+      "name": "J0814+7429",
+      "aliases": [
+        "J0814+7429",
+        "PSR J0814+7429",
+        "B0809+74",
+        "0814+7429",
+        "PSR 0814+7429"
+      ],
+      "ra_j2000": "08:14:59.50",
+      "dec_j2000": "74:29:05.70",
+      "spin_period_ms": 1292.241446862,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.7738491923691 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0814+7429"
+    },
+    {
+      "name": "J0820-1350",
+      "aliases": [
+        "J0820-1350",
+        "PSR J0820-1350",
+        "B0818-13",
+        "0820-1350",
+        "PSR 0820-1350"
+      ],
+      "ra_j2000": "08:20:26.3817",
+      "dec_j2000": "-13:50:55.859",
+      "spin_period_ms": 1238.1295438682,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.8076699283629 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0820-1350"
+    },
+    {
+      "name": "J0824+0028",
+      "aliases": [
+        "J0824+0028",
+        "PSR J0824+0028"
+      ],
+      "ra_j2000": "08:24:24.84022",
+      "dec_j2000": "+00:28:0.567",
+      "spin_period_ms": 9.8613486704,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=101.406007781160 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J0824+0028"
+    },
+    {
+      "name": "J0826+2637",
+      "aliases": [
+        "J0826+2637",
+        "PSR J0826+2637",
+        "B0823+26",
+        "0826+2637",
+        "PSR 0826+2637"
+      ],
+      "ra_j2000": "08:26:51.5068",
+      "dec_j2000": "+26:37:21.297",
+      "spin_period_ms": 530.660511686,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.88444396743 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0826+2637"
+    },
+    {
+      "name": "J0837-4135",
+      "aliases": [
+        "J0837-4135",
+        "PSR J0837-4135",
+        "B0835-41",
+        "0837-4135",
+        "PSR 0837-4135"
+      ],
+      "ra_j2000": "08:37:21.1943",
+      "dec_j2000": "-41:35:14.563",
+      "spin_period_ms": 751.6254225474,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.330449942221 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0837-4135"
+    },
+    {
+      "name": "J0846-3533",
+      "aliases": [
+        "J0846-3533",
+        "PSR J0846-3533",
+        "B0844-35",
+        "0846-3533",
+        "PSR 0846-3533"
+      ],
+      "ra_j2000": "08:46:06.0783817",
+      "dec_j2000": "-35:33:40.76286",
+      "spin_period_ms": 1116.0986577401,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.895978140521 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0846-3533"
+    },
+    {
+      "name": "J0922+0638",
+      "aliases": [
+        "J0922+0638",
+        "PSR J0922+0638",
+        "B0919+06",
+        "0922+0638",
+        "PSR 0922+0638"
+      ],
+      "ra_j2000": "09:22:14.022",
+      "dec_j2000": "06:38:23.30",
+      "spin_period_ms": 430.6321548779,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.322167512743 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0922+0638"
+    },
+    {
+      "name": "J0953+0755",
+      "aliases": [
+        "J0953+0755",
+        "PSR J0953+0755",
+        "B0950+08",
+        "0953+0755",
+        "PSR 0953+0755"
+      ],
+      "ra_j2000": "09:53:09.3097",
+      "dec_j2000": "07:55:35.75",
+      "spin_period_ms": 253.0654277593,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=3.951547269235 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "0953+0755"
+    },
+    {
+      "name": "J1012+5307",
+      "aliases": [
+        "J1012+5307",
+        "PSR J1012+5307"
+      ],
+      "ra_j2000": "10:12:33.437537",
+      "dec_j2000": "53:07:02.18562",
+      "spin_period_ms": 5.255749102,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=190.2678344415654 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1012+5307"
+    },
+    {
+      "name": "J1024-0719",
+      "aliases": [
+        "J1024-0719",
+        "PSR J1024-0719"
+      ],
+      "ra_j2000": "10:24:38.675394",
+      "dec_j2000": "-07:19:19.43377",
+      "spin_period_ms": 5.1622046413,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=193.7156834116254 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1024-0719"
+    },
+    {
+      "name": "J1136+1551",
+      "aliases": [
+        "J1136+1551",
+        "PSR J1136+1551",
+        "B1133+16",
+        "1136+1551",
+        "PSR 1136+1551"
+      ],
+      "ra_j2000": "11:36:03.1198",
+      "dec_j2000": "+15:51:14.183",
+      "spin_period_ms": 1187.9172746306,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.8418094604365 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1136+1551"
+    },
+    {
+      "name": "J1239+2453",
+      "aliases": [
+        "J1239+2453",
+        "PSR J1239+2453",
+        "B1237+25",
+        "1239+2453",
+        "PSR 1239+2453"
+      ],
+      "ra_j2000": "12:39:40.4614",
+      "dec_j2000": "24:53:49.29",
+      "spin_period_ms": 1382.4491030388,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.7233539359980 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1239+2453"
+    },
+    {
+      "name": "J1327+3423",
+      "aliases": [
+        "J1327+3423",
+        "PSR J1327+3423"
+      ],
+      "ra_j2000": "13:27:07.54861",
+      "dec_j2000": "+34:23:37.6777",
+      "spin_period_ms": 41.5127097405,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=24.0890080713045 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1327+3423"
+    },
+    {
+      "name": "J1453+1902",
+      "aliases": [
+        "J1453+1902",
+        "PSR J1453+1902"
+      ],
+      "ra_j2000": "14:53:45.71996",
+      "dec_j2000": "+19:02:12.0895",
+      "spin_period_ms": 5.7923027388,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=214.20871175 deg, ELAT=33.90461460 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=172.642909924795 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1453+1902"
+    },
+    {
+      "name": "J1509+5531",
+      "aliases": [
+        "J1509+5531",
+        "PSR J1509+5531",
+        "B1508+55",
+        "1509+5531",
+        "PSR 1509+5531"
+      ],
+      "ra_j2000": "15:09:25.6298",
+      "dec_j2000": "+55:31:32.394",
+      "spin_period_ms": 739.6819229043,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.351932457770 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1509+5531"
+    },
+    {
+      "name": "J1630+3734",
+      "aliases": [
+        "J1630+3734",
+        "PSR J1630+3734"
+      ],
+      "ra_j2000": "16:30:36.46693",
+      "dec_j2000": "+37:34:42.097",
+      "spin_period_ms": 3.3181121817,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=301.376187797791 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1630+3734"
+    },
+    {
+      "name": "J1640+2224",
+      "aliases": [
+        "J1640+2224",
+        "PSR J1640+2224"
+      ],
+      "ra_j2000": "16:40:16.744850",
+      "dec_j2000": "+22:24:08.84119",
+      "spin_period_ms": 3.1633158188,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=316.12398422451724 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1640+2224"
+    },
+    {
+      "name": "J1643-1224",
+      "aliases": [
+        "J1643-1224",
+        "PSR J1643-1224"
+      ],
+      "ra_j2000": "16:43:38.16203",
+      "dec_j2000": "-12:24:58.7062",
+      "spin_period_ms": 4.6216415267,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=251.087221466 deg, ELAT=9.77833276 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=216.3733370950632 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1643-1224"
+    },
+    {
+      "name": "J1645-0317",
+      "aliases": [
+        "J1645-0317",
+        "PSR J1645-0317",
+        "B1642-03",
+        "1645-0317",
+        "PSR 1645-0317"
+      ],
+      "ra_j2000": "16:45:02.0406",
+      "dec_j2000": "-03:17:57.819",
+      "spin_period_ms": 387.6916862626,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.579369213821 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1645-0317"
+    },
+    {
+      "name": "J1703-3241",
+      "aliases": [
+        "J1703-3241",
+        "PSR J1703-3241",
+        "B1700-32",
+        "1703-3241",
+        "PSR 1703-3241"
+      ],
+      "ra_j2000": "17:03:22.54052",
+      "dec_j2000": "-32:41:48.0673",
+      "spin_period_ms": 1211.785094647,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=257.942744 deg, ELAT=-9.84801 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=0.8252288334107 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1703-3241"
+    },
+    {
+      "name": "J1705-1906",
+      "aliases": [
+        "J1705-1906",
+        "PSR J1705-1906",
+        "B1702-19",
+        "1705-1906",
+        "PSR 1705-1906"
+      ],
+      "ra_j2000": "17:05:36.09954",
+      "dec_j2000": "-19:06:38.6809",
+      "spin_period_ms": 298.9912440603,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=257.135499 deg, ELAT=3.72327 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=3.344579548284 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1705-1906"
+    },
+    {
+      "name": "J1707-4053",
+      "aliases": [
+        "J1707-4053",
+        "PSR J1707-4053",
+        "B1703-40",
+        "1707-4053",
+        "PSR 1707-4053"
+      ],
+      "ra_j2000": "17:07:21.78",
+      "dec_j2000": "-40:53:55.1",
+      "spin_period_ms": 581.0176957158,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.72111797519 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1707-4053"
+    },
+    {
+      "name": "J1709-1640",
+      "aliases": [
+        "J1709-1640",
+        "PSR J1709-1640",
+        "B1706-16",
+        "1709-1640",
+        "PSR 1709-1640"
+      ],
+      "ra_j2000": "17:09:26.4413",
+      "dec_j2000": "-16:40:57.73",
+      "spin_period_ms": 653.0607213872,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.531251179639 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1709-1640"
+    },
+    {
+      "name": "J1710+4923",
+      "aliases": [
+        "J1710+4923",
+        "PSR J1710+4923"
+      ],
+      "ra_j2000": "17:10:04.44169",
+      "dec_j2000": "+49:23:11.4433",
+      "spin_period_ms": 3.2202283986,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=243.4177674 deg, ELAT=71.67561410 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=310.536979440897 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1710+4923"
+    },
+    {
+      "name": "J1721-3532",
+      "aliases": [
+        "J1721-3532",
+        "PSR J1721-3532",
+        "B1718-35",
+        "1721-3532",
+        "PSR 1721-3532"
+      ],
+      "ra_j2000": "17:21:32.77851",
+      "dec_j2000": "-35:32:49.6463",
+      "spin_period_ms": 280.4238585495,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=262.00371 deg, ELAT=-12.3743 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=3.56603038405 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1721-3532"
+    },
+    {
+      "name": "J1722-3207",
+      "aliases": [
+        "J1722-3207",
+        "PSR J1722-3207",
+        "B1718-32",
+        "1722-3207",
+        "PSR 1722-3207"
+      ],
+      "ra_j2000": "17:22:02.959",
+      "dec_j2000": "-32:07:45.3",
+      "spin_period_ms": 477.1579477894,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.095742100981 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1722-3207"
+    },
+    {
+      "name": "J1738+0333",
+      "aliases": [
+        "J1738+0333",
+        "PSR J1738+0333"
+      ],
+      "ra_j2000": "17:38:53.966386",
+      "dec_j2000": "+03:33:10.86667",
+      "spin_period_ms": 5.8500958598,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=170.93736991146392 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1738+0333"
+    },
+    {
+      "name": "J1740-3015",
+      "aliases": [
+        "J1740-3015",
+        "PSR J1740-3015",
+        "B1737-30",
+        "1740-3015",
+        "PSR 1740-3015"
+      ],
+      "ra_j2000": "17:40:33.82",
+      "dec_j2000": "-30:15:43.5",
+      "spin_period_ms": 606.8866242543,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.64775422630 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1740-3015"
+    },
+    {
+      "name": "J1741+1351",
+      "aliases": [
+        "J1741+1351",
+        "PSR J1741+1351"
+      ],
+      "ra_j2000": "17:41:31.14479",
+      "dec_j2000": "+13:51:44.0800",
+      "spin_period_ms": 3.7471545003,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=264.364677959 deg, ELAT=37.211198740 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=266.8691669720664 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1741+1351"
+    },
+    {
+      "name": "J1741-3927",
+      "aliases": [
+        "J1741-3927",
+        "PSR J1741-3927",
+        "B1737-39",
+        "1741-3927",
+        "PSR 1741-3927"
+      ],
+      "ra_j2000": "17:41:18.079",
+      "dec_j2000": "-39:27:38.2",
+      "spin_period_ms": 512.2123551296,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.95231526531 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1741-3927"
+    },
+    {
+      "name": "J1744-1134",
+      "aliases": [
+        "J1744-1134",
+        "PSR J1744-1134"
+      ],
+      "ra_j2000": "17:44:29.4075472",
+      "dec_j2000": "-11:34:54.69423",
+      "spin_period_ms": 4.0745459423,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=245.4261196602377 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1744-1134"
+    },
+    {
+      "name": "J1745+1017",
+      "aliases": [
+        "J1745+1017",
+        "PSR J1745+1017"
+      ],
+      "ra_j2000": "17:45:33.8371",
+      "dec_j2000": "+10:17:52.523",
+      "spin_period_ms": 2.6521296711,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=377.05547013813 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1745+1017"
+    },
+    {
+      "name": "J1745-3040",
+      "aliases": [
+        "J1745-3040",
+        "PSR J1745-3040",
+        "B1742-30",
+        "1745-3040",
+        "PSR 1745-3040"
+      ],
+      "ra_j2000": "17:45:56.3268681",
+      "dec_j2000": "-30:40:22.75136",
+      "spin_period_ms": 367.4375271349,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.721551083248 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1745-3040"
+    },
+    {
+      "name": "J1752-2806",
+      "aliases": [
+        "J1752-2806",
+        "PSR J1752-2806",
+        "B1749-28",
+        "1752-2806",
+        "PSR 1752-2806"
+      ],
+      "ra_j2000": "17:52:58.6896",
+      "dec_j2000": "-28:06:37.3",
+      "spin_period_ms": 562.566719458,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.777566936351 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1752-2806"
+    },
+    {
+      "name": "J1757-2421",
+      "aliases": [
+        "J1757-2421",
+        "PSR J1757-2421",
+        "B1754-24",
+        "1757-2421",
+        "PSR 1757-2421"
+      ],
+      "ra_j2000": "17:57:29.3204317",
+      "dec_j2000": "-24:22:03.04280",
+      "spin_period_ms": 234.109361076,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=4.27150796279 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1757-2421"
+    },
+    {
+      "name": "J1803-2137",
+      "aliases": [
+        "J1803-2137",
+        "PSR J1803-2137",
+        "B1800-21",
+        "1803-2137",
+        "PSR 1803-2137"
+      ],
+      "ra_j2000": "18:03:51.4105",
+      "dec_j2000": "-21:37:07.351",
+      "spin_period_ms": 133.6669202503,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=7.481282565107 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1803-2137"
+    },
+    {
+      "name": "J1807-0847",
+      "aliases": [
+        "J1807-0847",
+        "PSR J1807-0847",
+        "B1804-08",
+        "1807-0847",
+        "PSR 1807-0847"
+      ],
+      "ra_j2000": "18:07:38.0252615",
+      "dec_j2000": "-08:47:43.27",
+      "spin_period_ms": 163.7273716637,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=6.107714243738 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1807-0847"
+    },
+    {
+      "name": "J1818-1422",
+      "aliases": [
+        "J1818-1422",
+        "PSR J1818-1422",
+        "B1815-14",
+        "1818-1422",
+        "PSR 1818-1422"
+      ],
+      "ra_j2000": "18:18:23.7660",
+      "dec_j2000": "-14:22:36.71",
+      "spin_period_ms": 291.4894606391,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=3.430655769877 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1818-1422"
+    },
+    {
+      "name": "J1820-0427",
+      "aliases": [
+        "J1820-0427",
+        "PSR J1820-0427",
+        "B1818-04",
+        "1820-0427",
+        "PSR 1820-0427"
+      ],
+      "ra_j2000": "18:20:52.5934",
+      "dec_j2000": "-04:27:37.712",
+      "spin_period_ms": 598.0829208659,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.672008955802 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1820-0427"
+    },
+    {
+      "name": "J1824-1945",
+      "aliases": [
+        "J1824-1945",
+        "PSR J1824-1945",
+        "B1821-19",
+        "1824-1945",
+        "PSR 1824-1945"
+      ],
+      "ra_j2000": "18:24:00.4728792",
+      "dec_j2000": "-19:46:03.36",
+      "spin_period_ms": 189.3374410912,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=5.281575552287 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1824-1945"
+    },
+    {
+      "name": "J1825-0935",
+      "aliases": [
+        "J1825-0935",
+        "PSR J1825-0935",
+        "B1822-09",
+        "1825-0935",
+        "PSR 1825-0935"
+      ],
+      "ra_j2000": "18:25:30.594",
+      "dec_j2000": "-09:35:21.2",
+      "spin_period_ms": 769.0209983271,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.300354609530 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1825-0935"
+    },
+    {
+      "name": "J1829-1751",
+      "aliases": [
+        "J1829-1751",
+        "PSR J1829-1751",
+        "B1826-17",
+        "1829-1751",
+        "PSR 1829-1751"
+      ],
+      "ra_j2000": "18:29:43.1755031",
+      "dec_j2000": "-17:51:04.42621",
+      "spin_period_ms": 307.137546632,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=3.25587024760 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1829-1751"
+    },
+    {
+      "name": "J1832-0827",
+      "aliases": [
+        "J1832-0827",
+        "PSR J1832-0827",
+        "B1829-08",
+        "1832-0827",
+        "PSR 1832-0827"
+      ],
+      "ra_j2000": "18:32:37.013",
+      "dec_j2000": "-08:27:04.03337",
+      "spin_period_ms": 647.3255991879,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.544817633127 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1832-0827"
+    },
+    {
+      "name": "J1832-0836",
+      "aliases": [
+        "J1832-0836",
+        "PSR J1832-0836"
+      ],
+      "ra_j2000": "18:32:27.59254",
+      "dec_j2000": "-08:36:55.0692",
+      "spin_period_ms": 2.719112021,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=278.292005057 deg, ELAT=14.59071557 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=367.7671211299739 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1832-0836"
+    },
+    {
+      "name": "J1833-0827",
+      "aliases": [
+        "J1833-0827",
+        "PSR J1833-0827",
+        "B1830-08",
+        "1833-0827",
+        "PSR 1833-0827"
+      ],
+      "ra_j2000": "18:33:40.268",
+      "dec_j2000": "-08:27:32.05153",
+      "spin_period_ms": 85.2913223175,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=11.7245221768 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1833-0827"
+    },
+    {
+      "name": "J1835-1106",
+      "aliases": [
+        "J1835-1106",
+        "PSR J1835-1106",
+        "1835-1106",
+        "PSR 1835-1106"
+      ],
+      "ra_j2000": "18:35:18.41",
+      "dec_j2000": "-11:06:16.1",
+      "spin_period_ms": 165.9176348391,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=6.0270868794 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1835-1106"
+    },
+    {
+      "name": "J1836-1008",
+      "aliases": [
+        "J1836-1008",
+        "PSR J1836-1008",
+        "B1834-10",
+        "1836-1008",
+        "PSR 1836-1008"
+      ],
+      "ra_j2000": "18:36:53.9277812",
+      "dec_j2000": "-10:08:03.59139",
+      "spin_period_ms": 562.7214578257,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.777078137137 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1836-1008"
+    },
+    {
+      "name": "J1840+5640",
+      "aliases": [
+        "J1840+5640",
+        "PSR J1840+5640",
+        "B1839+56",
+        "1840+5640",
+        "PSR 1840+5640"
+      ],
+      "ra_j2000": "18:40:44.5372",
+      "dec_j2000": "+56:40:54.852",
+      "spin_period_ms": 1652.8618528869,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.6050112405059 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1840+5640"
+    },
+    {
+      "name": "J1843-1113",
+      "aliases": [
+        "J1843-1113",
+        "PSR J1843-1113"
+      ],
+      "ra_j2000": "18:43:41.261937",
+      "dec_j2000": "-11:13:31.0684",
+      "spin_period_ms": 1.8456663232,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=541.809745036152 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1843-1113"
+    },
+    {
+      "name": "J1847-0402",
+      "aliases": [
+        "J1847-0402",
+        "PSR J1847-0402",
+        "B1844-04",
+        "1847-0402",
+        "PSR 1847-0402"
+      ],
+      "ra_j2000": "18:47:22.842",
+      "dec_j2000": "-04:02:14.4",
+      "spin_period_ms": 597.8087541477,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.672775771619 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1847-0402"
+    },
+    {
+      "name": "J1848-0123",
+      "aliases": [
+        "J1848-0123",
+        "PSR J1848-0123",
+        "B1845-01",
+        "1848-0123",
+        "PSR 1848-0123"
+      ],
+      "ra_j2000": "18:48:23.5895",
+      "dec_j2000": "-01:23:58.33",
+      "spin_period_ms": 659.4362931601,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.51644671422 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1848-0123"
+    },
+    {
+      "name": "J1853+1303",
+      "aliases": [
+        "J1853+1303",
+        "PSR J1853+1303"
+      ],
+      "ra_j2000": "18:53:57.31809",
+      "dec_j2000": "+13:03:44.0137",
+      "spin_period_ms": 4.0917973836,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=286.257304999 deg, ELAT=35.743350387 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=244.391377738396 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1853+1303"
+    },
+    {
+      "name": "J1857+0943",
+      "aliases": [
+        "J1857+0943",
+        "PSR J1857+0943",
+        "B1855+09"
+      ],
+      "ra_j2000": "18:57:36.390620",
+      "dec_j2000": "+09:43:17.20712",
+      "spin_period_ms": 5.3621005497,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=186.4940783438289 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1857+0943"
+    },
+    {
+      "name": "J1900-2600",
+      "aliases": [
+        "J1900-2600",
+        "PSR J1900-2600",
+        "B1857-26",
+        "1900-2600",
+        "PSR 1900-2600"
+      ],
+      "ra_j2000": "19:00:47.582",
+      "dec_j2000": "-26:00:43.8",
+      "spin_period_ms": 612.2092044383,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.6334285612669 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1900-2600"
+    },
+    {
+      "name": "J1903+0327",
+      "aliases": [
+        "J1903+0327",
+        "PSR J1903+0327"
+      ],
+      "ra_j2000": "19:03:05.793213",
+      "dec_j2000": "+03:27:19.20911",
+      "spin_period_ms": 2.1499123643,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=465.135238339217 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1903+0327"
+    },
+    {
+      "name": "J1910+1256",
+      "aliases": [
+        "J1910+1256",
+        "PSR J1910+1256"
+      ],
+      "ra_j2000": "19:10:9.701454",
+      "dec_j2000": "+12:56:25.4868",
+      "spin_period_ms": 4.9835839426,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=200.6588052942980 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1910+1256"
+    },
+    {
+      "name": "J1911+1347",
+      "aliases": [
+        "J1911+1347",
+        "PSR J1911+1347"
+      ],
+      "ra_j2000": "19:11:55.204694",
+      "dec_j2000": "+13:47:34.38383",
+      "spin_period_ms": 4.6259624713,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=216.1712305730160 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1911+1347"
+    },
+    {
+      "name": "J1911-1114",
+      "aliases": [
+        "J1911-1114",
+        "PSR J1911-1114"
+      ],
+      "ra_j2000": "19:11:49.28233",
+      "dec_j2000": "-11:14:22.481",
+      "spin_period_ms": 3.6257456331,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=None Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1911-1114"
+    },
+    {
+      "name": "J1913-0440",
+      "aliases": [
+        "J1913-0440",
+        "PSR J1913-0440",
+        "B1911-04",
+        "1913-0440",
+        "PSR 1913-0440"
+      ],
+      "ra_j2000": "19:13:54.1735",
+      "dec_j2000": "-04:40:47.68",
+      "spin_period_ms": 825.9403019511,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.2107412577371 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1913-0440"
+    },
+    {
+      "name": "J1917+1353",
+      "aliases": [
+        "J1917+1353",
+        "PSR J1917+1353",
+        "B1915+13",
+        "1917+1353",
+        "PSR 1917+1353"
+      ],
+      "ra_j2000": "19:17:39.7864",
+      "dec_j2000": "+13:53:57.077",
+      "spin_period_ms": 194.6369769668,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=5.1377698913332 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1917+1353"
+    },
+    {
+      "name": "J1918-0642",
+      "aliases": [
+        "J1918-0642",
+        "PSR J1918-0642"
+      ],
+      "ra_j2000": "19:18:48.033123",
+      "dec_j2000": "-06:42:34.8895",
+      "spin_period_ms": 7.6458727696,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=130.78951613875947 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1918-0642"
+    },
+    {
+      "name": "J1923+2515",
+      "aliases": [
+        "J1923+2515",
+        "PSR J1923+2515"
+      ],
+      "ra_j2000": "19:23:22.49182",
+      "dec_j2000": "+25:15:40.5475",
+      "spin_period_ms": 3.7881555209,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=297.980947961 deg, ELAT=46.696198807 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=263.9807142255208 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1923+2515"
+    },
+    {
+      "name": "J1932+1059",
+      "aliases": [
+        "J1932+1059",
+        "PSR J1932+1059",
+        "B1929+10",
+        "1932+1059",
+        "PSR 1932+1059"
+      ],
+      "ra_j2000": "19:32:14.0570",
+      "dec_j2000": "+10:59:33.38",
+      "spin_period_ms": 226.518926594,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=4.4146421450799 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1932+1059"
+    },
+    {
+      "name": "J1935+1616",
+      "aliases": [
+        "J1935+1616",
+        "PSR J1935+1616",
+        "B1933+16",
+        "1935+1616",
+        "PSR 1935+1616"
+      ],
+      "ra_j2000": "19:35:47.8259",
+      "dec_j2000": "+16:16:39.986",
+      "spin_period_ms": 358.7451401989,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.7874942067382 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1935+1616"
+    },
+    {
+      "name": "J1944+0907",
+      "aliases": [
+        "J1944+0907",
+        "PSR J1944+0907"
+      ],
+      "ra_j2000": "19:44:09.32981",
+      "dec_j2000": "+09:07:22.9964",
+      "spin_period_ms": 5.1852019088,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=299.99545093 deg, ELAT=29.89102615 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=192.8565208431179 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1944+0907"
+    },
+    {
+      "name": "J1946+1805",
+      "aliases": [
+        "J1946+1805",
+        "PSR J1946+1805",
+        "B1944+17",
+        "1946+1805",
+        "PSR 1946+1805"
+      ],
+      "ra_j2000": "19:46:53.044",
+      "dec_j2000": "18:05:41.24",
+      "spin_period_ms": 440.6184769108,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.269537144722 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1946+1805"
+    },
+    {
+      "name": "J1946+3417",
+      "aliases": [
+        "J1946+3417",
+        "PSR J1946+3417"
+      ],
+      "ra_j2000": "19:46:25.12916",
+      "dec_j2000": "+34:17:14.6579",
+      "spin_period_ms": 3.170139179,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=309.19883671 deg, ELAT=54.16557147 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=315.443563681749 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1946+3417"
+    },
+    {
+      "name": "J1948+3540",
+      "aliases": [
+        "J1948+3540",
+        "PSR J1948+3540",
+        "B1946+35",
+        "1948+3540",
+        "PSR 1948+3540"
+      ],
+      "ra_j2000": "19:48:25.0067",
+      "dec_j2000": "35:40:11.057",
+      "spin_period_ms": 717.311174076,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.394095109822 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1948+3540"
+    },
+    {
+      "name": "J1955+2908",
+      "aliases": [
+        "J1955+2908",
+        "PSR J1955+2908",
+        "B1953+29"
+      ],
+      "ra_j2000": "19:55:27.87462",
+      "dec_j2000": "+29:08:43.4018",
+      "spin_period_ms": 6.1331665162,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=309.69134433 deg, ELAT=48.68454493 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=163.0479129097612 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J1955+2908"
+    },
+    {
+      "name": "J1955+5059",
+      "aliases": [
+        "J1955+5059",
+        "PSR J1955+5059",
+        "B1953+50",
+        "1955+5059",
+        "PSR 1955+5059"
+      ],
+      "ra_j2000": "19:55:18.7637",
+      "dec_j2000": "50:59:55.292",
+      "spin_period_ms": 518.9379874091,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.9270125222336 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "1955+5059"
+    },
+    {
+      "name": "J2002+4050",
+      "aliases": [
+        "J2002+4050",
+        "PSR J2002+4050",
+        "B2000+40",
+        "2002+4050",
+        "PSR 2002+4050"
+      ],
+      "ra_j2000": "20:02:44.02939",
+      "dec_j2000": "+40:50:53.8755",
+      "spin_period_ms": 905.0668203089,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=318.903935 deg, ELAT=59.188545 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=1.1048907965256 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2002+4050"
+    },
+    {
+      "name": "J2010-1323",
+      "aliases": [
+        "J2010-1323",
+        "PSR J2010-1323"
+      ],
+      "ra_j2000": "20:10:45.92241",
+      "dec_j2000": "-13:23:56.1700",
+      "spin_period_ms": 5.2232710169,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=301.924488026 deg, ELAT=6.49093303 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=191.45091203803440 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2010-1323"
+    },
+    {
+      "name": "J2013+3845",
+      "aliases": [
+        "J2013+3845",
+        "PSR J2013+3845",
+        "B2011+38",
+        "2013+3845",
+        "PSR 2013+3845"
+      ],
+      "ra_j2000": "20:13:10.367",
+      "dec_j2000": "38:45:43.31",
+      "spin_period_ms": 230.1936138595,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=4.344169168005 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2013+3845"
+    },
+    {
+      "name": "J2017+0603",
+      "aliases": [
+        "J2017+0603",
+        "PSR J2017+0603"
+      ],
+      "ra_j2000": "20:17:22.70508",
+      "dec_j2000": "+06:03:05.5342",
+      "spin_period_ms": 2.8962158167,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=308.26118074 deg, ELAT=25.04449436 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=345.2781364654948 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2017+0603"
+    },
+    {
+      "name": "J2018+2839",
+      "aliases": [
+        "J2018+2839",
+        "PSR J2018+2839",
+        "B2016+28",
+        "2018+2839",
+        "PSR 2018+2839"
+      ],
+      "ra_j2000": "20:18:03.8333",
+      "dec_j2000": "28:39:54.212",
+      "spin_period_ms": 557.9534804225,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.792264113565 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2018+2839"
+    },
+    {
+      "name": "J2019+2425",
+      "aliases": [
+        "J2019+2425",
+        "PSR J2019+2425"
+      ],
+      "ra_j2000": "20:19:31.94900",
+      "dec_j2000": "+24:25:15.3038",
+      "spin_period_ms": 3.9345240803,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=None Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2019+2425"
+    },
+    {
+      "name": "J2022+2534",
+      "aliases": [
+        "J2022+2534",
+        "PSR J2022+2534"
+      ],
+      "ra_j2000": "20:22:33.25595",
+      "dec_j2000": "+25:34:42.4588",
+      "spin_period_ms": 2.6459357676,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=316.3805463 deg, ELAT=43.4494254 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=377.93812391457 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2022+2534"
+    },
+    {
+      "name": "J2022+2854",
+      "aliases": [
+        "J2022+2854",
+        "PSR J2022+2854",
+        "B2020+28",
+        "2022+2854",
+        "PSR 2022+2854"
+      ],
+      "ra_j2000": "20:22:37.0671",
+      "dec_j2000": "28:54:23.104",
+      "spin_period_ms": 343.402157786,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.912037613413 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2022+2854"
+    },
+    {
+      "name": "J2022+5154",
+      "aliases": [
+        "J2022+5154",
+        "PSR J2022+5154",
+        "B2021+51",
+        "2022+5154",
+        "PSR 2022+5154"
+      ],
+      "ra_j2000": "20:22:49.8730",
+      "dec_j2000": "51:54:50.233",
+      "spin_period_ms": 529.1969178083,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.88965575261 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2022+5154"
+    },
+    {
+      "name": "J2033+1734",
+      "aliases": [
+        "J2033+1734",
+        "PSR J2033+1734"
+      ],
+      "ra_j2000": "20:33:27.51104",
+      "dec_j2000": "+17:34:58.4348",
+      "spin_period_ms": 5.9489575406,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=316.29009031 deg, ELAT=35.06284705 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=168.0966779772235 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2033+1734"
+    },
+    {
+      "name": "J2043+1711",
+      "aliases": [
+        "J2043+1711",
+        "PSR J2043+1711"
+      ],
+      "ra_j2000": "20:43:20.88087",
+      "dec_j2000": "+17:11:28.8728",
+      "spin_period_ms": 2.379878924,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=318.868482555 deg, ELAT=33.964321271 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=420.1894432148630 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2043+1711"
+    },
+    {
+      "name": "J2048-1616",
+      "aliases": [
+        "J2048-1616",
+        "PSR J2048-1616",
+        "B2045-16",
+        "2048-1616",
+        "PSR 2048-1616"
+      ],
+      "ra_j2000": "20:48:35.640637",
+      "dec_j2000": "-16:16:44.55350",
+      "spin_period_ms": 1961.5846233291,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.5097919243998 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2048-1616"
+    },
+    {
+      "name": "J2108+4441",
+      "aliases": [
+        "J2108+4441",
+        "PSR J2108+4441",
+        "B2106+44",
+        "2108+4441",
+        "PSR 2108+4441"
+      ],
+      "ra_j2000": "21:08:20.482",
+      "dec_j2000": "44:41:48.87",
+      "spin_period_ms": 414.8705368737,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.410390498047 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2108+4441"
+    },
+    {
+      "name": "J2113+4644",
+      "aliases": [
+        "J2113+4644",
+        "PSR J2113+4644",
+        "B2111+46",
+        "2113+4644",
+        "PSR 2113+4644"
+      ],
+      "ra_j2000": "21:13:24.3295",
+      "dec_j2000": "+46:44:08.844",
+      "spin_period_ms": 1014.6847931889,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.985527729116 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2113+4644"
+    },
+    {
+      "name": "J2150-0326",
+      "aliases": [
+        "J2150-0326",
+        "PSR J2150-0326"
+      ],
+      "ra_j2000": "21:50:27.23531",
+      "dec_j2000": "-03:26:32.832",
+      "spin_period_ms": 3.510702857,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=284.843246702570 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2150-0326"
+    },
+    {
+      "name": "J2157+4017",
+      "aliases": [
+        "J2157+4017",
+        "PSR J2157+4017",
+        "B2154+40",
+        "2157+4017",
+        "PSR 2157+4017"
+      ],
+      "ra_j2000": "21:57:01.8495",
+      "dec_j2000": "+40:17:45.986",
+      "spin_period_ms": 1525.2656339647,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=0.655623504347 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2157+4017"
+    },
+    {
+      "name": "J2214+3000",
+      "aliases": [
+        "J2214+3000",
+        "PSR J2214+3000"
+      ],
+      "ra_j2000": "22:14:38.85247",
+      "dec_j2000": "+30:00:38.1756",
+      "spin_period_ms": 3.1192265813,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=348.80914698 deg, ELAT=37.71314767 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=320.5922923290326 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2214+3000"
+    },
+    {
+      "name": "J2219+4754",
+      "aliases": [
+        "J2219+4754",
+        "PSR J2219+4754",
+        "B2217+47",
+        "2219+4754",
+        "PSR 2219+4754"
+      ],
+      "ra_j2000": "22:19:48.139",
+      "dec_j2000": "47:54:53.93",
+      "spin_period_ms": 538.4688219194,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.857117736985 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2219+4754"
+    },
+    {
+      "name": "J2229+2643",
+      "aliases": [
+        "J2229+2643",
+        "PSR J2229+2643"
+      ],
+      "ra_j2000": "22:29:50.88330",
+      "dec_j2000": "+26:43:57.6303",
+      "spin_period_ms": 2.9778192957,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=350.695637698 deg, ELAT=33.29017364 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=335.8162133708968 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2229+2643"
+    },
+    {
+      "name": "J2234+0611",
+      "aliases": [
+        "J2234+0611",
+        "PSR J2234+0611"
+      ],
+      "ra_j2000": "22:34:23.073090",
+      "dec_j2000": "06:11:28.68633",
+      "spin_period_ms": 3.5765816317,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=279.5965821510426 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2234+0611"
+    },
+    {
+      "name": "J2234+0944",
+      "aliases": [
+        "J2234+0944",
+        "PSR J2234+0944"
+      ],
+      "ra_j2000": "22:34:46.85379",
+      "dec_j2000": "+09:44:30.2093",
+      "spin_period_ms": 3.6270278957,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=344.119019612 deg, ELAT=17.31858201 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=275.7078326240904 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2234+0944"
+    },
+    {
+      "name": "J2257+5909",
+      "aliases": [
+        "J2257+5909",
+        "PSR J2257+5909",
+        "B2255+58",
+        "2257+5909",
+        "PSR 2257+5909"
+      ],
+      "ra_j2000": "22:57:57.74034",
+      "dec_j2000": "+59:09:14.8247",
+      "spin_period_ms": 368.2464543422,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=23.587606 deg, ELAT=57.377427 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=2.71557265035 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2257+5909"
+    },
+    {
+      "name": "J2302+4442",
+      "aliases": [
+        "J2302+4442",
+        "PSR J2302+4442"
+      ],
+      "ra_j2000": "23:02:46.9787911",
+      "dec_j2000": "44:42:22.06555",
+      "spin_period_ms": 5.1923246488,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=192.5919636477142 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2302+4442"
+    },
+    {
+      "name": "J2313+4253",
+      "aliases": [
+        "J2313+4253",
+        "PSR J2313+4253",
+        "B2310+42",
+        "2313+4253",
+        "PSR 2313+4253"
+      ],
+      "ra_j2000": "23:13:08.6209",
+      "dec_j2000": "+42:53:13.043",
+      "spin_period_ms": 349.4336821331,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=2.861773352516 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2313+4253"
+    },
+    {
+      "name": "J2317+1439",
+      "aliases": [
+        "J2317+1439",
+        "PSR J2317+1439"
+      ],
+      "ra_j2000": "23:17:09.23577",
+      "dec_j2000": "+14:39:31.2543",
+      "spin_period_ms": 3.4452510724,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=356.129405623 deg, ELAT=17.68023253 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=290.25460815391 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2317+1439"
+    },
+    {
+      "name": "J2321+6024",
+      "aliases": [
+        "J2321+6024",
+        "PSR J2321+6024",
+        "B2319+60",
+        "2321+6024",
+        "PSR 2321+6024"
+      ],
+      "ra_j2000": "23:21:55.20977",
+      "dec_j2000": "+60:24:30.7079",
+      "spin_period_ms": 2256.4884268242,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=29.09052 deg, ELAT=56.12965 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=0.4431664652530 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2321+6024"
+    },
+    {
+      "name": "J2322+2057",
+      "aliases": [
+        "J2322+2057",
+        "PSR J2322+2057"
+      ],
+      "ra_j2000": "23:22:22.33517",
+      "dec_j2000": "+20:57:02.6754",
+      "spin_period_ms": 4.8084282895,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=207.968163358360 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: CTPA Data Release I (FAST 56-MSP polarimetry; NADC r103117/r103116) integrated polarization profiles in .npz; a processed product (I/L/V/psi/psi_err; 2048 phase bins), NOT raw time series. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "ctpa",
+        "csiro"
+      ],
+      "ctpa_profile": "J2322+2057"
+    },
+    {
+      "name": "J2326+6113",
+      "aliases": [
+        "J2326+6113",
+        "PSR J2326+6113",
+        "B2324+60",
+        "2326+6113",
+        "PSR 2326+6113"
+      ],
+      "ra_j2000": "23:26:58.69292",
+      "dec_j2000": "+61:13:36.4627",
+      "spin_period_ms": 233.6519694946,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): ecliptic ELONG=30.914150 deg, ELAT=56.273197 deg converted to J2000 equatorial using IAU mean obliquity 23.4392911 deg; F0=4.279869765973 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2326+6113"
+    },
+    {
+      "name": "J2354+6155",
+      "aliases": [
+        "J2354+6155",
+        "PSR J2354+6155",
+        "B2351+61",
+        "2354+6155",
+        "PSR 2354+6155"
+      ],
+      "ra_j2000": "23:54:04.7830",
+      "dec_j2000": "+61:55:46.845",
+      "spin_period_ms": 944.7838866554,
+      "coordinate_source": "ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24): RAJ/DECJ; F0=1.058443115007 Hz -> P0=1000/F0 ms.",
+      "coordinate_source_urls": [
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: Xinjiang Astronomical Observatory (XAO) Nanshan 25 m public PSRFITS folded profiles (.FTp); multiple historical observations are aggregated for generation. No local raw file shipped; not a local observation entry.",
+      "online_sources": [
+        "nanshan",
+        "csiro"
+      ],
+      "nanshan_object": "2354+6155"
+    }
+  ]
+}

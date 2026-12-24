@@ -246,6 +246,25 @@ def _segment_matrices(segment: np.ndarray, adapter: str, md: Any) -> tuple[list[
         mat = segment.reshape(1, -1)
         info["series_rows"] = 1
         return [mat], info
+    if adapter == "ctpa":
+        phase_bins = int(getattr(md, "phase_bins", 0) or 0)
+        if phase_bins > 0 and segment.size >= phase_bins:
+            n_full = int(segment.size // phase_bins)
+            rows = segment[: n_full * phase_bins].reshape(n_full, phase_bins)
+            dropped = int(segment.size - n_full * phase_bins)
+        else:
+            rows = segment.reshape(1, -1)
+            dropped = 0
+        info.update({
+            "layout": "(profile_array, phase_bin) for CTPA DR1 integrated polarization profiles",
+            "series_definition": (
+                "each Stokes/angle profile array (I/L/V/psi/psi_err) as a phase-bin series; "
+                "first difference along phase_bin; processed integrated profile, not raw time series"),
+            "phase_bins": phase_bins,
+            "series_rows": int(rows.shape[0]),
+            "dropped_trailing_samples": dropped,
+        })
+        return [rows], info
     # Generic fallback: treat as one long time series.
     info.update({"layout": "flat payload treated as one time series", "series_rows": 1})
     return [segment.reshape(1, -1)], info
@@ -411,6 +430,9 @@ def purify_payload(data: np.ndarray, *, adapter_name: str = "psrfits",
         "psrfits": "PSRFITS SUBINT DATA payload only (headers skipped by source adapter); int16 big-endian file order reshaped per (pol, channel) rows over phase_bin.",
         "fil": "SIGPROC filterbank payload after HEADER_END; scalar stream reordered to per-channel series over time.",
         "sigmf": "SigMF data payload only; complex components treated as separate series over time.",
+        "ctpa": (
+            "CTPA DR1 processed integrated polarization profile arrays (I/L/V/psi/psi_err; 2048 phase bins each); "
+            "float64 values robustly MAD-scaled before int16 quantisation; NOT raw PSRFITS time series."),
     }
     stats = {
         "method": "per-series mean removal -> first difference along phase/time -> per-series median +/- k*1.4826*MAD clipping -> little-endian int16 bytes",

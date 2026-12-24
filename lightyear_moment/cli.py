@@ -831,6 +831,7 @@ def cmd_run(args) -> int:
             cache_dir=args.cache_dir,
             online=not args.offline,
             allow_local_fallback=bool(args.allow_local_fallback),
+            source=getattr(args, "source", "auto"),
             max_download_bytes=int(args.max_download_mb * 1024 * 1024),
             retries=args.retries,
             timeout=args.timeout,
@@ -990,6 +991,9 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--mode", choices=["generate", "anniversary"], default="generate")
     pr.add_argument("--pulsar", default="auto",
                     help="pulsar name from catalog, or 'auto' (default: primary registered real source)")
+    pr.add_argument("--source", choices=["auto", "csiro", "nanshan", "ctpa"], default="auto",
+                    help="preferred online archive: auto|csiro (Parkes/ASKAP raw PSRFITS)|"
+                         "nanshan (XAO 25 m public .FTp)|ctpa (CTPA DR1 FAST polarization profiles)")
     pr.add_argument("--anchor-time", "--time", dest="anchor_time", default=None,
                     help="ISO8601 time (UTC or with offset) / MJD; required for --mode anniversary")
     pr.add_argument("--count", "--digits", dest="count", type=int, default=100,

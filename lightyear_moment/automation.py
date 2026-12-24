@@ -28,7 +28,7 @@ from typing import Any, Callable, Optional
 from . import __version__
 from .anchor import AnchorError, load_catalog, parse_anchor_time, rank_candidates, run_anniversary
 from .config import PROJECT_ROOT
-from .pipeline import GenerateError, generate_entropy
+from .pipeline import GenerateError, generate_entropy, _required_whitened_bytes
 from .sources.online import OnlineSourceError, resolve_online_observation
 from .sources.registry import SOURCE_CATALOG, default_cache_dir
 
@@ -108,8 +108,10 @@ def _make_job_dir(output_dir: Optional[str | os.PathLike], mode: str, out_format
 
 def _safe_source_for_provenance(source: dict[str, Any]) -> dict[str, Any]:
     """Keep only auditable source fields; never include presigned URLs."""
-    keys = ("target", "filename", "path", "cache_path", "size_bytes", "sha256",
-            "source_status", "online_primary", "online_checked", "verified", "provenance")
+    keys = ("target", "filename", "path", "paths", "cache_path", "size_bytes", "sha256",
+            "source_status", "source_kind", "has_time_axis", "payload_bytes",
+            "file_count", "files", "online_primary", "online_checked", "verified",
+            "provenance")
     out = {k: source.get(k) for k in keys if k in source}
     # The source path may be a cache path; it contains no credentials.
     out["online_error_present"] = bool(source.get("online_error"))
@@ -137,6 +139,7 @@ def run_job(
     cache_dir: Optional[str | os.PathLike] = None,
     online: bool = True,
     allow_local_fallback: bool = True,
+    source: Optional[str] = None,
     max_download_bytes: int = 300_000_000,
     retries: int = 3,
     timeout: float = 120.0,
@@ -172,6 +175,19 @@ def run_job(
             raise JobError("anniversary mode requires anchor_time")
         if out_format != "decimal":
             raise JobError("anniversary mode currently supports decimal output only")
+    source_req = str(source or "auto").strip().lower()
+    if source_req not in ("auto", "csiro", "nanshan", "ctpa"):
+        raise JobError("source must be auto|csiro|nanshan|ctpa")
+
+    if out_format == "decimal":
+        low_for_budget, high_for_budget = 0, 9
+    elif out_format == "dice":
+        low_for_budget, high_for_budget = 1, 6
+    else:
+        low_for_budget, high_for_budget = int(range_min), int(range_max)
+    total_symbols_needed = int(start_i - 1 + count_i)
+    raw_budget = _required_whitened_bytes(total_symbols_needed, low_for_budget, high_for_budget)
+    required_raw_bytes = int(raw_budget["merged_raw_bytes_needed"])
 
     _emit(progress, "starting", "准备任务参数", 2)
     job_dir = _make_job_dir(output_dir, mode, out_format, count_i)
@@ -209,16 +225,19 @@ def run_job(
             max_size_bytes=int(max_download_bytes),
             retries=int(retries),
             timeout=float(timeout),
+            source=source_req,
+            required_raw_bytes=required_raw_bytes,
             log=resolver_log,
         )
-        src_path = resolved_source["path"]
+        src_paths = list(resolved_source.get("paths") or [resolved_source["path"]])
+        src_path = src_paths[0]
         _emit(progress, "verifying",
               f"数据已校验：{resolved_source['filename']}（{resolved_source['source_status']}）", 55)
 
         if mode == "generate":
             _emit(progress, "generating", f"开始生成 {count_i} 个 {out_format} 输出", 70)
             gen_rep = generate_entropy(
-                [src_path],
+                src_paths,
                 out_path=str(result_path),
                 report_path=str(report_path),
                 merge_mode="sequential",
@@ -249,6 +268,16 @@ def run_job(
                 "selection_note": selection_note,
             }
         else:
+            if not resolved_source.get("has_time_axis", True):
+                raise JobError(
+                    "anniversary mode requires an observation with a wall-clock time axis; "
+                    "CTPA DR1 integrated polarization profiles have no time axis. Use generate "
+                    "mode or select a time-stamped source.")
+            if len(src_paths) != 1:
+                raise JobError(
+                    f"anniversary mode requires a single time-stamped observation file, but the "
+                    f"selected source aggregated {len(src_paths)} Nanshan .FTp observations. "
+                    f"Use generate mode for aggregated multi-observation sources.")
             _emit(progress, "generating",
                   f"按时间锚点 {anchor_time} 生成 {count_i} 位十进制输出（来自 {selected_pulsar}）", 70)
             ann_rep = run_anniversary(
@@ -262,7 +291,7 @@ def run_job(
                 out_path=str(result_path),
                 report_path=str(report_path),
                 pulsar_name=selected_pulsar,
-                source_overrides={selected_pulsar: src_path},
+                source_overrides={selected_pulsar: src_paths[0]},
             )
             honesty = {
                 "generation_mode": "anniversary",
@@ -307,6 +336,8 @@ def run_job(
                 "lon": lon,
                 "online_primary": bool(online),
                 "online_lookup": bool(online),
+                "source_requested": source_req,
+                "required_raw_bytes": int(required_raw_bytes),
                 "max_download_bytes": int(max_download_bytes),
                 "cache_dir": str(cache_path),
                 "started_at_utc": started_at,

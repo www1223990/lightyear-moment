@@ -4,6 +4,14 @@ All notable changes to **光年一瞬 / Lightyear Moment** are recorded here.
 
 ## [Unreleased] — 2026-12-24
 
+### Added — China public pulsar sources & expanded catalog
+
+- Added `sources/china.py` with anonymous XAO Nanshan 25 m TAP search, multi-file `.FTp` PSRFITS download/validation/cache, and NADC CTPA DR1 polarization-profile archive download/extraction; both sources verify cached file size and SHA-256 on offline fallback and record full provenance.
+- Added `sources/ctpa.py` adapter (`adapter="ctpa"`) exposing CTPA DR1 `I/L/V/psi/psi_err` 2048-bin profiles as five phase-bin blocks, explicitly marked as processed integrated polarization profiles with no wall-clock time axis.
+- Added `data/pulsar_catalog_extra.json` and `catalog_data.py`: 126 additional real public-source pulsars verified from XAO Nanshan (72 new objects) and CTPA DR1 (54 new profiles), bringing the offline built-in catalog to 136 entries (2 local real files + 8 historical references + 126 public online-source entries).
+- Wired `--source auto|csiro|nanshan|ctpa` through CLI, `online.resolve_online_observation` and `automation.run_job`; `generate` supports Nanshan multi-file aggregation, while `anniversary` rejects aggregated Nanshan and no-time-axis CTPA inputs instead of fabricating an anchor.
+- Previously catalog-only `J0534+2200` now uses Nanshan public `.FTp` files; `J2145-0750`, `J2124-3358` and expanded entries are routable to verified public online sources. Added `tests/test_china_sources.py`.
+
 ### Added — fifth-stage multi-source integration
 
 - Imported cloud-hosted snapshots without overwriting existing files: `phase4/` (stateful five-source experiment), `icecube_random/` (real ODF files, parser/code and historical outputs), and `audit/` (fifth-stage asset/accessibility/quality audit tables, evidence, scripts and `audit/reports/`).

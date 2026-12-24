@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from .config import PROJECT_ROOT, REPORTS_DIR, OUTPUTS_DIR, ensure_output_writable
+from .catalog_data import extra_catalog_entries, source_info_for
 from .pipeline import GenerateError, generate_entropy, protected_hashes
 from .sources import open_source
 from .sources.base import SourceError, iso_to_mjd, mjd_to_iso, sha256_file
@@ -386,14 +387,32 @@ def _parse_catalog_entry(raw: dict, base_dir: Path) -> dict:
 
 def _builtin_entries() -> list[dict]:
     out = []
-    for raw in BUILTIN_PULSARS:
+    seen: set[str] = set()
+
+    def _append(raw: dict, *, from_extra: bool = False) -> None:
+        name = str(raw["name"]).strip()
+        if name in seen:
+            return
+        seen.add(name)
         e = dict(raw)
+        e["aliases"] = list(raw.get("aliases") or [name])
         e["ra_deg"] = parse_ra_to_deg(raw["ra_j2000"])
         e["dec_deg"] = parse_dec_to_deg(raw["dec_j2000"])
-        e["source_paths"] = [str((PROJECT_ROOT / p).resolve()) for p in raw["source_paths"]]
+        e["source_paths"] = [str((PROJECT_ROOT / p).resolve()) for p in (raw.get("source_paths") or [])]
         e["observation_available"] = bool(e["source_paths"])
         e["catalog_only"] = not bool(e["source_paths"])
+        # Attach public online-source hints (Nanshan/CTPA/CSIRO) without
+        # changing the local-file observation availability above.
+        info = source_info_for(name)
+        for key in ("online_sources", "nanshan_object", "ctpa_profile"):
+            if key in info:
+                e[key] = info[key]
         out.append(e)
+
+    for raw in BUILTIN_PULSARS:
+        _append(raw)
+    for raw in extra_catalog_entries():
+        _append(raw, from_extra=True)
     return out
 
 
@@ -429,6 +448,10 @@ def _try_psrqpy_entries() -> tuple[Optional[list[dict]], Optional[str]]:
                 base["coordinate_source_urls"] = CATALOG_URLS
                 found.append(base)
         if found:
+            matched = {_normalize_name(e["name"]) for e in found}
+            for key, base in by_name.items():
+                if key not in matched:
+                    found.append(dict(base))
             return found, None
         return None, "psrqpy QueryATNF returned none of the local real-observation pulsars; using offline curated catalogue"
     except Exception as exc:  # network, API or psrqpy error
@@ -494,8 +517,11 @@ def load_catalog(catalog_path: Optional[str | os.PathLike] = None) -> tuple[list
             "No fabricated catalogue entries: offline table contains known real pulsars with published J2000 "
             "coordinates and periods from ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24) / literature. "
             "Only J0437-4715 and J1022+1001 have real local stage-1 PSRFITS observation files shipped and are eligible "
-            "as entropy sources; the other 8 entries are catalog-only sky-ranking references. psrqpy is not installed "
-            "in this environment."),
+            "as local entropy sources; the other entries are catalog-only sky-ranking references. Of those, 8 are the "
+            "curated historical reference stars and 126 are real public online-source pulsars verified from the XAO "
+            "Nanshan 25 m archive (72 additional objects) and CTPA DR1 FAST polarization profile archive (54 additional "
+            "objects), with coordinates from the same ATNF v2.9.0 catalogue/literature; online files are downloaded "
+            "on demand and are not shipped in the repository. psrqpy is not installed in this environment."),
         "entry_names": [e["name"] for e in entries],
         "entries": [{
             "name": e["name"], "ra_j2000": e["ra_j2000"], "dec_j2000": e["dec_j2000"],
@@ -505,6 +531,9 @@ def load_catalog(catalog_path: Optional[str | os.PathLike] = None) -> tuple[list
             "source_paths": e["source_paths"],
             "observation_available": bool(e.get("observation_available")),
             "catalog_only": bool(e.get("catalog_only")),
+            "online_sources": e.get("online_sources"),
+            "nanshan_object": e.get("nanshan_object"),
+            "ctpa_profile": e.get("ctpa_profile"),
         } for e in entries],
     }
     return entries, info

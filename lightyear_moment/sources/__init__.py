@@ -8,8 +8,9 @@ from .base import (
 from .psrfits import PSRFITSSource
 from .fil import FILSource
 from .sigmf import SigMFSource
+from .ctpa import CTPAProfileSource
 
-_ADAPTERS = (PSRFITSSource, FILSource, SigMFSource)
+_ADAPTERS = (PSRFITSSource, FILSource, SigMFSource, CTPAProfileSource)
 
 
 def detect_adapter_class(path: str):
@@ -21,7 +22,8 @@ def detect_adapter_class(path: str):
         except Exception:
             continue
     raise SourceError(
-        f"unrecognised source file (expected PSRFITS .rf/.fits, SIGPROC .fil or SigMF .sigmf-data/.sigmf-meta): {path}")
+        f"unrecognised source file (expected PSRFITS .rf/.fits/.FTp, SIGPROC .fil, "
+        f"SigMF .sigmf-data/.sigmf-meta or CTPA DR1 .npz profile): {path}")
 
 
 def open_source(path: str) -> SourceAdapter:
@@ -32,6 +34,6 @@ def open_source(path: str) -> SourceAdapter:
 
 __all__ = [
     "BlockInfo", "SourceAdapter", "SourceChunk", "SourceError", "SourceMetadata",
-    "PSRFITSSource", "FILSource", "SigMFSource", "detect_adapter_class", "open_source",
+    "PSRFITSSource", "FILSource", "SigMFSource", "CTPAProfileSource", "detect_adapter_class", "open_source",
     "mjd_to_datetime", "mjd_to_iso", "iso_to_mjd", "datetime_to_mjd", "sha256_file",
 ]
