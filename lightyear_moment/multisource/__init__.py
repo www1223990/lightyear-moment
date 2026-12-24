@@ -7,7 +7,9 @@ B (historical real observations): PARKES_J0437_PSRFITS,
   PARKES_J1022_PSRFITS, ICECUBE_ODF_QT
 C (limited availability): NMDB_NAIN, GOES19_XRSB
 
-The verified whitening and dice-mapping algorithms are not modified here.
+The verified whitening algorithm is not modified here. Output mapping uses the
+existing core rejection-sampling helpers for decimal, dice (legacy default), or
+inclusive integer ranges.
 """
 from .sources import (
     LEGACY_WHITEN_DOMAIN, PUBLIC_REPRO_SALT, SALT_DERIVATION,
@@ -16,7 +18,7 @@ from .sources import (
     source_summary,
 )
 from .stateful import (
-    MAX_COUNT, InsufficientSourceData, OutOfOrderIngestError,
+    MAX_COUNT, OUTPUT_FORMATS, InsufficientSourceData, OutOfOrderIngestError,
     default_state_dir, generate_from_source, ingest_source,
     load_state, preview_source_window, reset_source_state, save_state,
     state_path, state_summary,
@@ -26,7 +28,7 @@ __all__ = [
     "LEGACY_WHITEN_DOMAIN", "PUBLIC_REPRO_SALT", "SALT_DERIVATION",
     "PRIMARY_SOURCES", "SOURCE_NAMES", "SOURCE_SPECS", "SourceSpec",
     "SourceUnavailableError", "SourceDataError", "load_source", "source_catalog",
-    "source_summary", "MAX_COUNT", "InsufficientSourceData", "OutOfOrderIngestError",
+    "source_summary", "MAX_COUNT", "OUTPUT_FORMATS", "InsufficientSourceData", "OutOfOrderIngestError",
     "default_state_dir", "generate_from_source", "ingest_source", "load_state",
     "preview_source_window", "reset_source_state", "save_state", "state_path",
     "state_summary",

@@ -31,7 +31,9 @@ from typing import Any, Optional
 
 import numpy as np
 
-from ..core.map_digits import format_values, generate_dice
+from ..core.map_digits import (
+    format_values, generate_decimal_digits, generate_dice, generate_range,
+)
 from .sources import (
     LEGACY_WHITEN_DOMAIN, PUBLIC_REPRO_SALT, SALT_DERIVATION,
     SOURCE_NAMES, SOURCE_SPECS, LoadedSource, Observation,
@@ -44,6 +46,7 @@ DIGEST_BYTES = 32
 VALUES_PER_BLOCK = CHUNK_BYTES // 8
 MAX_COUNT = 100_000_000
 DEFAULT_STATE_DIR_NAME = "multisource_state"
+OUTPUT_FORMATS = ("decimal", "dice", "range")
 
 # Legacy cloud phase3/phase4 timing/derivation notes.
 CLOUD_STATE_VERSION = 3
@@ -122,7 +125,9 @@ def default_state(source: str) -> dict[str, Any]:
             "whitening": (
                 "SHA256(domain_sep || raw_chunk_64B || salt || counter_be64); "
                 "counter persisted per source and continuous across batches/segments"),
-            "mapping": "lightyear_moment.core.map_digits.generate_dice (unchanged rejection sampling)",
+            "mapping": (
+                "lightyear_moment.core.map_digits.generate_{dice,decimal_digits,range} "
+                "(unchanged rejection sampling; format selected per request)"),
             "domain_sep_ascii": LEGACY_WHITEN_DOMAIN.decode("ascii"),
             "domain_sep_policy": (
                 "legacy cloud phase3/phase4 v2 label retained for state continuity and "
@@ -163,6 +168,78 @@ def _input_encoding(source: str) -> str:
     if spec.source_class == "subintegration_stream":
         return "purified signed int16 little-endian (<i2), 2 bytes/residual"
     return "per-event frame: markers + uint64_be(hit_count) + raw ODF q,t (8B each)"
+
+
+def _normalize_output_format(out_format: Optional[str], range_min: Any,
+                             range_max: Any) -> tuple[str, Optional[int], Optional[int]]:
+    """Validate output format and return normalized (format, low, high)."""
+    fmt = str(out_format or "dice").strip().lower()
+    if fmt not in OUTPUT_FORMATS:
+        raise ValueError(f"out_format must be decimal|dice|range, got {out_format!r}")
+    if fmt == "range":
+        if isinstance(range_min, bool) or isinstance(range_max, bool):
+            raise ValueError("range_min and range_max must be integers")
+        for value in (range_min, range_max):
+            if isinstance(value, float) and not value.is_integer():
+                raise ValueError("range_min and range_max must be integers")
+        try:
+            low = int(range_min)
+            high = int(range_max)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("range format requires integer range_min and range_max") from exc
+        if high < low:
+            raise ValueError("range_max must be >= range_min")
+        return fmt, low, high
+    return fmt, None, None
+
+
+def _output_format_label(fmt: str, low: Optional[int], high: Optional[int]) -> str:
+    if fmt == "decimal":
+        return "decimal"
+    if fmt == "dice":
+        return "dice"
+    return f"range [{low}, {high}]"
+
+
+def _range_draw_geometry(alphabet_size: int) -> tuple[int, int, int]:
+    """Return (bytes_per_draw, draw_space, accept_limit) for an alphabet."""
+    a = int(alphabet_size)
+    if a <= 0:
+        raise ValueError("range size must be positive (high >= low)")
+    k = 1
+    space = 256
+    while space < a:
+        k += 1
+        space *= 256
+    return k, space, space - (space % a)
+
+
+def _accepted_output_count(whitened: bytes, fmt: str, low: Optional[int],
+                           high: Optional[int]) -> int:
+    """Exact count of output symbols currently obtainable by rejection sampling."""
+    if fmt == "decimal":
+        return sum(1 for b in whitened if b < 250)
+    if fmt == "dice":
+        return sum(1 for b in whitened if b < 252)
+    k, _space, limit = _range_draw_geometry(int(high) - int(low) + 1)
+    accepted = 0
+    for pos in range(0, len(whitened) - k + 1, k):
+        x = whitened[pos] if k == 1 else int.from_bytes(whitened[pos:pos + k], "big")
+        if x < limit:
+            accepted += 1
+    return accepted
+
+
+def _estimate_output_count(whitened_len: int, fmt: str, low: Optional[int],
+                           high: Optional[int]) -> int:
+    """Expected output-symbol count from a byte length (preview estimate only)."""
+    if fmt == "decimal":
+        return (whitened_len * 250) // 256
+    if fmt == "dice":
+        return (whitened_len * 252) // 256
+    k, space, limit = _range_draw_geometry(int(high) - int(low) + 1)
+    # Integer arithmetic avoids float overflow for very large allowed ranges.
+    return (whitened_len * limit) // (space * k)
 
 
 def _migrate_v3(source: str, raw: dict[str, Any]) -> dict[str, Any]:
@@ -275,8 +352,13 @@ def _select_new_window(loaded: LoadedSource, processed: set[str],
     return chosen, duplicates
 
 
-def _project_blocks(loaded: LoadedSource, st: dict[str, Any], new_obs: list[Observation]) -> dict[str, Any]:
+def _project_blocks(loaded: LoadedSource, st: dict[str, Any],
+                    new_obs: list[Observation], *,
+                    out_format: str = "dice",
+                    range_min: Optional[int] = None,
+                    range_max: Optional[int] = None) -> dict[str, Any]:
     """Predict hash-block count for the selected batch without hashing or mutating."""
+    fmt, low, high = _normalize_output_format(out_format, range_min, range_max)
     source = loaded.spec.name
     spec = loaded.spec
     standalone = spec.source_class != "time_series"
@@ -317,11 +399,16 @@ def _project_blocks(loaded: LoadedSource, st: dict[str, Any], new_obs: list[Obse
         "pending_raw_bytes_after": len(pending_raw),
         "pending_whitened_bytes_now": len(current_w),
         "projected_whitened_bytes_after": projected_w,
+        "out_format": fmt,
+        "range_min": low,
+        "range_max": high,
+        "estimated_max_output_values_after": _estimate_output_count(
+            projected_w, fmt, low, high),
         "estimated_max_dice_digits_after": int(projected_w * 252 / 256),
         "estimate_only": True,
         "estimate_note": (
-            "Digit estimate assumes the expected 252/256 acceptance rate; actual accepted-byte "
-            "count is determined only after hashing the real input."),
+            f"Output-count estimate assumes the expected acceptance rate for {fmt}; "
+            "actual accepted count is determined only after hashing the real input."),
     }
 
 
@@ -330,11 +417,15 @@ def preview_source_window(source: str, start_time: str | datetime,
                           state_dir: Optional[str | os.PathLike[str]] = None,
                           data_root: Optional[str | os.PathLike[str]] = None,
                           nmdb_mode: str = "original_plus_live",
-                          icecube_max_events: Optional[int] = None) -> dict[str, Any]:
+                          icecube_max_events: Optional[int] = None,
+                          out_format: str = "dice",
+                          range_min: Optional[int] = None,
+                          range_max: Optional[int] = None) -> dict[str, Any]:
     """Read-only preview: how many genuinely new observations a window contains."""
     start_dt, end_dt = parse_utc(start_time), parse_utc(end_time)
     if end_dt < start_dt:
         raise ValueError("end_time must be >= start_time")
+    fmt, low, high = _normalize_output_format(out_format, range_min, range_max)
     loaded = load_source(source, data_root=data_root, nmdb_mode=nmdb_mode,
                          icecube_max_events=icecube_max_events)
     st = load_state(source, state_dir)
@@ -355,7 +446,8 @@ def preview_source_window(source: str, start_time: str | datetime,
         "first_new_identity": new_obs[0].identity if new_obs else None,
         "last_new_identity": new_obs[-1].identity if new_obs else None,
     }
-    out.update(_project_blocks(loaded, st, new_obs))
+    out.update(_project_blocks(loaded, st, new_obs, out_format=fmt,
+                               range_min=low, range_max=high))
     if SOURCE_SPECS[source].source_class == "event_stream":
         out["scan_limit"] = loaded.meta.get("events_scan_limit")
         out["scan_limit_reached"] = loaded.meta.get("events_scan_limit_reached")
@@ -378,13 +470,19 @@ def generate_from_source(source: str, start_time: str | datetime,
                          data_root: Optional[str | os.PathLike[str]] = None,
                          nmdb_mode: str = "original_plus_live",
                          icecube_max_events: Optional[int] = None,
+                         out_format: str = "dice",
+                         range_min: Optional[int] = None,
+                         range_max: Optional[int] = None,
                          log_path: Optional[str | os.PathLike[str]] = None) -> dict[str, Any]:
-    """Generate ``count`` dice symbols from genuinely new observations only.
+    """Generate ``count`` output symbols from genuinely new observations only.
 
+    ``out_format`` is one of ``decimal`` (0-9), ``dice`` (1-6, legacy default),
+    or ``range`` (inclusive integer range ``[range_min, range_max]``).
     ``count=0`` performs an ingest/queue update and returns immediately without
-    producing digits.  If fewer digits than requested are available from the
-    newly generated whitened bytes (plus any unconsumed whitened bytes already
-    in state), ``InsufficientSourceData`` is raised and state is not committed.
+    producing output symbols.  If fewer symbols than requested are available
+    from the newly generated whitened bytes (plus any unconsumed whitened bytes
+    already in state), ``InsufficientSourceData`` is raised and state is not
+    committed.
     """
     if source not in SOURCE_SPECS:
         raise ValueError(f"unknown source {source!r}; supported: {SOURCE_NAMES}")
@@ -393,6 +491,8 @@ def generate_from_source(source: str, start_time: str | datetime,
     count = int(count)
     if count < 0 or count > MAX_COUNT:
         raise ValueError(f"count must be between 0 and {MAX_COUNT}")
+    out_format, range_min, range_max = _normalize_output_format(
+        out_format, range_min, range_max)
     start_dt, end_dt = parse_utc(start_time), parse_utc(end_time)
     if end_dt < start_dt:
         raise ValueError("end_time must be >= start_time")
@@ -533,19 +633,26 @@ def generate_from_source(source: str, start_time: str | datetime,
         "last_new_identity": new_obs[-1].identity if new_obs else None,
     }
 
-    digits: list[int] = []
+    outputs: list[int] = []
     text = ""
     output_sha = None
     mapping_info = None
+    mapping_function = None
     whitened_consumed = 0
     whitened_left = whitened_pending
-    max_dice_now = sum(1 for b in whitened_pending if b < 252)
+    available_now = _accepted_output_count(
+        whitened_pending, out_format, range_min, range_max)
     if count > 0:
-        if max_dice_now < count:
+        if available_now < count:
+            symbol_desc = _output_format_label(out_format, range_min, range_max)
             details = {
                 "source": source,
+                "out_format": out_format,
+                "range_min": range_min,
+                "range_max": range_max,
                 "requested_digits": count,
-                "digits_available_from_unprocessed_whitened_bytes": int(max_dice_now),
+                "digits_available_from_unprocessed_whitened_bytes": int(available_now),
+                "output_values_available_from_unprocessed_whitened_bytes": int(available_now),
                 "whitened_bytes_available": len(whitened_pending),
                 "new_observations": len(new_obs),
                 "new_physical_units": batch_input["new_physical_units"],
@@ -557,32 +664,49 @@ def generate_from_source(source: str, start_time: str | datetime,
                 "no_gap_fill": True,
                 "message": (
                     "Only real unprocessed observations may enter the input stream. "
-                    "Request fewer digits, widen the time range, or ingest later real observations."),
+                    "Request fewer output symbols, widen the time range, or ingest later real observations."),
             }
             message = (
-                f"{source}: insufficient whitened output for {count} digits; only {max_dice_now} dice "
-                f"symbols are available from {len(whitened_pending)} whitened bytes "
+                f"{source}: insufficient whitened output for {count} {symbol_desc} symbols; only "
+                f"{available_now} symbols are available from {len(whitened_pending)} whitened bytes "
                 f"(new_observations={len(new_obs)}, blocks_hashed={blocks_hashed}, "
                 f"pending_raw_bytes={len(pending_raw)}). Requested batch was not committed; no repeated input used.")
             _write_log(Path(log_path) if log_path else state_path(source, state_dir).parent / "generation_log.jsonl", {
                 "event": "generate_rejected_insufficient", "utc": utc_now_iso(), "source": source,
                 "requested_count": count, "status": "insufficient",
+                "out_format": out_format, "range_min": range_min, "range_max": range_max,
                 "state_committed": False, **batch_input,
-                "digits_available_now": int(max_dice_now),
+                "digits_available_now": int(available_now),
                 "whitened_bytes_available": len(whitened_pending),
             })
             raise InsufficientSourceData(message, details)
         try:
-            mapped = generate_dice(whitened_pending, None, take_from_index=1, take_count=count)
-        except ValueError as exc:  # defensive; max_dice_now check should catch first
-            raise InsufficientSourceData(str(exc), {"state_committed": False}) from exc
-        digits = [int(v) for v in mapped["values"]]
-        text = format_values(digits, fmt="dice", layout="continuous")
+            if out_format == "dice":
+                mapped = generate_dice(whitened_pending, None, take_from_index=1, take_count=count)
+                mapping_function = "lightyear_moment.core.map_digits.generate_dice"
+            elif out_format == "decimal":
+                mapped = generate_decimal_digits(
+                    whitened_pending, None, preserve_leading_zeros=True,
+                    take_from_index=1, take_count=count)
+                mapping_function = "lightyear_moment.core.map_digits.generate_decimal_digits"
+            else:
+                mapped = generate_range(
+                    whitened_pending, None, int(range_min), int(range_max),
+                    take_from_index=1, take_count=count)
+                mapping_function = "lightyear_moment.core.map_digits.generate_range"
+        except ValueError as exc:  # defensive; available_now check should catch first
+            raise InsufficientSourceData(
+                str(exc), {"state_committed": False, "out_format": out_format}) from exc
+        outputs = [int(v) for v in mapped["values"]]
+        text = format_values(outputs, fmt=out_format, layout="continuous")
         output_sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
         whitened_consumed = int(mapped["bytes_consumed"])
         whitened_left = whitened_pending[whitened_consumed:]
         mapping_info = {
-            "function": "lightyear_moment.core.map_digits.generate_dice",
+            "out_format": out_format,
+            "range_min": range_min,
+            "range_max": range_max,
+            "function": mapping_function,
             "mapping": mapped["mapping"],
             "accept_limit": mapped["accept_limit"],
             "bytes_consumed": whitened_consumed,
@@ -592,6 +716,12 @@ def generate_from_source(source: str, start_time: str | datetime,
             "draws_accepted": mapped["draws_accepted"],
             "draws_rejected": mapped["draws_rejected"],
         }
+        if "bytes_per_draw" in mapped:
+            mapping_info["bytes_per_draw"] = mapped["bytes_per_draw"]
+        if "preserve_leading_zeros" in mapped:
+            mapping_info["preserve_leading_zeros"] = mapped["preserve_leading_zeros"]
+        if "leading_zero_rejections" in mapped:
+            mapping_info["leading_zero_rejections"] = mapped["leading_zero_rejections"]
 
     now = utc_now_iso()
     new_state = dict(st)
@@ -623,6 +753,9 @@ def generate_from_source(source: str, start_time: str | datetime,
             "start_time": _timestamp_text(source, start_dt),
             "end_time": _timestamp_text(source, end_dt),
             "count": count,
+            "out_format": out_format,
+            "range_min": range_min,
+            "range_max": range_max,
             "counter_start": counter_start,
             "counter_end_exclusive": next_counter,
             "blocks_hashed_this_call": blocks_hashed,
@@ -634,7 +767,9 @@ def generate_from_source(source: str, start_time: str | datetime,
             "whitened_bytes_consumed": whitened_consumed,
             "whitened_bytes_pending_after": len(whitened_left),
             "output_sha256": output_sha,
-            "digits_preview": "".join(map(str, digits[:200])),
+            "digits_preview": (
+                "".join(map(str, outputs[:200])) if out_format != "range"
+                else " ".join(map(str, outputs[:200]))),
         }
         new_state["last_generation"] = last_generation
     committed_path = save_state(source, new_state, state_dir)
@@ -650,9 +785,12 @@ def generate_from_source(source: str, start_time: str | datetime,
         "source_label": spec.label,
         "start_time_utc": _timestamp_text(source, start_dt),
         "end_time_utc": _timestamp_text(source, end_dt),
+        "out_format": out_format,
+        "range_min": range_min,
+        "range_max": range_max,
         "requested_digits": count,
         "digits_generated": count,
-        "digits": digits,
+        "digits": outputs,
         "text": text,
         "output_sha256": output_sha_final,
         "counter_start": counter_start,
@@ -689,6 +827,7 @@ def generate_from_source(source: str, start_time: str | datetime,
             "no_repeat_input": True,
             "no_gap_fill": True,
             "interpolation": False,
+            "out_format": out_format,
             "core_whitening_unchanged": True,
             "core_mapping_unchanged": True,
             "domain_sep_legacy_v2": True,
@@ -707,6 +846,9 @@ def generate_from_source(source: str, start_time: str | datetime,
         "state_file": str(committed_path),
         "start_time_utc": result["start_time_utc"],
         "end_time_utc": result["end_time_utc"],
+        "out_format": out_format,
+        "range_min": range_min,
+        "range_max": range_max,
         "requested_digits": count,
         "digits_generated": count,
         "counter_start": counter_start,
@@ -725,7 +867,9 @@ def generate_from_source(source: str, start_time: str | datetime,
         "total_processed_identities_after": len(new_state["processed_identities"]),
         "segments_total_after": len(segments),
         "output_sha256": output_sha_final,
-        "digits_preview": "".join(map(str, digits[:80])) if digits else "",
+        "digits_preview": (
+            ("".join(map(str, outputs[:80])) if out_format != "range"
+             else " ".join(map(str, outputs[:80]))) if outputs else ""),
         "input_encoding": result["input_encoding"],
     }
     _write_log(Path(log_path) if log_path else committed_path.parent / "generation_log.jsonl", log_entry)
@@ -747,7 +891,7 @@ def reset_source_state(source: str,
 
 
 __all__ = [
-    "STATE_VERSION", "CHUNK_BYTES", "DIGEST_BYTES", "MAX_COUNT",
+    "STATE_VERSION", "CHUNK_BYTES", "DIGEST_BYTES", "MAX_COUNT", "OUTPUT_FORMATS",
     "InsufficientSourceData", "OutOfOrderIngestError",
     "default_state_dir", "state_path", "hash_block_with_counter",
     "default_state", "load_state", "save_state", "state_summary",

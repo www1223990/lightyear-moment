@@ -332,6 +332,59 @@ class TestMultiSourceUnified(unittest.TestCase):
                                  state_dir=state_ooo)
         self.assertEqual(sha256_file(state_ooo / "NMDB_OULU.json"), before)
 
+    def test_output_formats_decimal_dice_range_and_validation(self):
+        state_dir = self.base / "state_formats"
+        dec = generate_from_source(
+            "NMDB_OULU", WIDE_START, WIDE_END, 32, state_dir=state_dir,
+            out_format="decimal")
+        self.assertEqual(dec["out_format"], "decimal")
+        self.assertEqual(len(dec["digits"]), 32)
+        self.assertEqual(len(dec["text"].strip()), 32)
+        self.assertTrue(all(0 <= int(v) <= 9 for v in dec["digits"]))
+        self.assertEqual(
+            dec["mapping"]["function"],
+            "lightyear_moment.core.map_digits.generate_decimal_digits")
+        self.assertTrue(dec["mapping"]["preserve_leading_zeros"])
+
+        rng = generate_from_source(
+            "NMDB_OULU", WIDE_START, WIDE_END, 24, state_dir=state_dir,
+            out_format="range", range_min=10, range_max=25)
+        self.assertEqual(rng["out_format"], "range")
+        self.assertEqual(rng["range_min"], 10)
+        self.assertEqual(rng["range_max"], 25)
+        self.assertEqual(len(rng["digits"]), 24)
+        self.assertTrue(all(10 <= int(v) <= 25 for v in rng["digits"]))
+        self.assertEqual(len(rng["text"].strip().split()), 24)
+        self.assertEqual(
+            rng["mapping"]["function"],
+            "lightyear_moment.core.map_digits.generate_range")
+
+        dice = generate_from_source(
+            "NMDB_OULU", WIDE_START, WIDE_END, 16, state_dir=state_dir,
+            out_format="dice")
+        self.assertEqual(dice["out_format"], "dice")
+        self.assertEqual(len(dice["digits"]), 16)
+        self.assertTrue(all(1 <= int(v) <= 6 for v in dice["digits"]))
+
+        # Preview is format-aware and remains read-only.
+        preview = preview_source_window(
+            "NMDB_OULU", WIDE_START, WIDE_END, state_dir=state_dir,
+            out_format="decimal")
+        self.assertEqual(preview["out_format"], "decimal")
+        self.assertIn("estimated_max_output_values_after", preview)
+
+        bad = self.base / "state_bad_format"
+        with self.assertRaises(ValueError):
+            generate_from_source(
+                "NMDB_OULU", WIDE_START, WIDE_END, 4, state_dir=bad,
+                out_format="range", range_min=5, range_max=1)
+        self.assertFalse((bad / "NMDB_OULU.json").exists())
+        with self.assertRaises(ValueError):
+            generate_from_source(
+                "NMDB_OULU", WIDE_START, WIDE_END, 4, state_dir=bad,
+                out_format="binary")
+        self.assertFalse((bad / "NMDB_OULU.json").exists())
+
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()

@@ -20,7 +20,8 @@ All notable changes to **光年一瞬 / Lightyear Moment** are recorded here.
 - Exact identity deduplication: UTC timestamps for 1-minute time series; PSRFITS file SHA-256 + SUBINT row; IceCube file SHA-256 + event index + real start tick. No interpolation, gap fill, or repeated-input padding.
 - Added `InsufficientSourceData` rejection that leaves committed state untouched and logs exact batch counts; out-of-order new observations are rejected.
 - Added CLI command `python -m lightyear_moment multisource` (`--list-sources`, `--source`, `--start`, `--end`, `--count`, `--ingest-only`, `--state-dir`, `--out`, `--report`).
-- Added `tests/test_multisource.py` (8 tests) and `scripts/verify_multisource_integration.py`; real-data verification report at `reports/phase5_multisource_verification.json`.
+- Multi-source persistent-state output now supports `decimal`, `dice` (legacy default), and inclusive `range` via `generate_from_source(..., out_format=..., range_min=..., range_max=...)` and CLI `--format/--range-min/--range-max`; the existing rejection-sampling helpers are reused unchanged, state availability checks are format-aware, and `preview_source_window` reports format-aware capacity estimates.
+- Added `tests/test_multisource.py` (9 tests) and `scripts/verify_multisource_integration.py`; real-data verification report at `reports/phase5_multisource_verification.json`.
 - Added `docs/phase5_integration.md` and `audit/README.md`.
 
 ### Preserved

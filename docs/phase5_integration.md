@@ -163,7 +163,20 @@ result = generate_from_source(
     count=100, state_dir=".cache/ms_state",
 )
 print(result["digits_generated"], result["text"])
+
+# 同一持久状态接口可选输出格式（默认 dice 以兼容旧调用）：
+decimal = generate_from_source(
+    "GOES18_XRSB", "2026-12-17T03:39:00Z", "2026-12-24T03:36:00Z",
+    count=100, state_dir=".cache/ms_state", out_format="decimal",
+)
+bounded = generate_from_source(
+    "GOES18_XRSB", "2026-12-17T03:39:00Z", "2026-12-24T03:36:00Z",
+    count=100, state_dir=".cache/ms_state", out_format="range",
+    range_min=10, range_max=99,
+)
 ```
+
+CLI 同样支持 `--format decimal|dice|range` 以及 `--range-min/--range-max`；底层仍使用既有拒绝采样函数，输入、持久状态去重和“不足不提交”规则不变。`preview_source_window` 也可传入同样的格式参数做只读容量估算。
 
 ## 7. 诚实边界
 

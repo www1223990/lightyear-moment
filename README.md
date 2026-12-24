@@ -130,6 +130,11 @@ python -m lightyear_moment multisource \
   --source NMDB_OULU --start 2026-12-17T03:00:00Z --end 2026-12-24T04:09:00Z \
   --count 100 --state-dir .cache/ms_state \
   --out outputs/phase5_nmdb_oulu_100.txt --report reports/phase5_nmdb_oulu_100.json
+# 统一多源接口支持 --format decimal|dice|range（默认 dice），例如：
+python -m lightyear_moment multisource \
+  --source NMDB_OULU --start 2026-12-17T03:00:00Z --end 2026-12-24T04:09:00Z \
+  --count 100 --format range --range-min 10 --range-max 99 \
+  --state-dir .cache/ms_state --out outputs/phase5_range_100.txt
 python scripts/verify_multisource_integration.py   # 八源真实数据冒烟验证与报告
 
 # 打包分发
@@ -185,7 +190,7 @@ lightyear-moment/
 ├─ phase4/                      # 云主机阶段四快照（五源原始数据/状态/输出/日志/报告）
 ├─ icecube_random/              # 云主机 IceCube ODF 代码、真实原始文件与历史输出/报告
 ├─ audit/                       # 第五阶段前置审计表、证据、脚本与 reports/ 中文报告
-├─ tests/                       # 104 项 unittest（含新增多源接口 8 项测试）
+├─ tests/                       # 116 项 unittest（含多源接口 9 项与 README/CLI/中国来源测试）
 ├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf` + 元数据型 provenance sidecar
 ├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
 ├─ reports/                     # 公开报告树（含 release_demo 报告、phase5 多源验证与 repo_manifest.json）

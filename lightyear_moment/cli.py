@@ -719,6 +719,8 @@ def cmd_multisource(args) -> int:
             args.source, args.start, args.end, count,
             state_dir=args.state_dir, data_root=args.data_root,
             nmdb_mode=args.nmdb_mode, icecube_max_events=args.icecube_max_events,
+            out_format=args.out_format, range_min=args.range_min,
+            range_max=args.range_max,
         )
     except InsufficientSourceData as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -744,7 +746,8 @@ def cmd_multisource(args) -> int:
               f"(duplicates skipped={result['duplicates_skipped_in_window']})")
         print(f"blocks hashed / hashB : {result['blocks_hashed_this_call']} / {result['hash_output_bytes_this_call']}")
         print(f"counter               : {result['counter_start']} -> {result['counter_end_exclusive']}")
-        print(f"digits generated      : {result['digits_generated']}")
+        print(f"output format         : {result.get('out_format', 'dice')}")
+        print(f"output values         : {result['digits_generated']}")
         if count > 0:
             print(f"output sha256         : {result['output_sha256']}")
             print(result["text"].strip())
@@ -1029,7 +1032,11 @@ def build_parser() -> argparse.ArgumentParser:
     pm.add_argument("--source", default=None, help=f"source name ({', '.join(SOURCE_NAMES)})")
     pm.add_argument("--start", default=None, help="window start UTC (ISO-8601)")
     pm.add_argument("--end", default=None, help="window end UTC (ISO-8601)")
-    pm.add_argument("--count", type=int, default=100, help="number of dice symbols (default 100)")
+    pm.add_argument("--count", type=int, default=100, help="number of output symbols (default 100)")
+    pm.add_argument("--format", dest="out_format", choices=["decimal", "dice", "range"],
+                    default="dice", help="output format (default: dice)")
+    pm.add_argument("--range-min", type=int, default=None)
+    pm.add_argument("--range-max", type=int, default=None)
     pm.add_argument("--ingest-only", action="store_true",
                     help="ingest new observations into persistent state without producing digits")
     pm.add_argument("--state-dir", default=None,
@@ -1040,7 +1047,7 @@ def build_parser() -> argparse.ArgumentParser:
                     choices=["original_plus_live", "original_only", "live_only", "live_new_only"])
     pm.add_argument("--icecube-max-events", type=int, default=None,
                     help="max ODF events scanned per call (default 64; scan limit is reported)")
-    pm.add_argument("--out", default=None, help="write dice digits to this text file")
+    pm.add_argument("--out", default=None, help="write output values to this text file")
     pm.add_argument("--report", default=None, help="write full JSON result/provenance report")
     pm.add_argument("--json", action="store_true", help="emit full result JSON to stdout")
     pm.add_argument("--force", action="store_true",
