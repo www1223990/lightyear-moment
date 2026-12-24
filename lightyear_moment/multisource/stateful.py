@@ -420,14 +420,26 @@ def preview_source_window(source: str, start_time: str | datetime,
                           icecube_max_events: Optional[int] = None,
                           out_format: str = "dice",
                           range_min: Optional[int] = None,
-                          range_max: Optional[int] = None) -> dict[str, Any]:
-    """Read-only preview: how many genuinely new observations a window contains."""
+                          range_max: Optional[int] = None,
+                          online: bool = False,
+                          online_cache_dir: Optional[str | os.PathLike[str]] = None,
+                          online_timeout: float = 20.0,
+                          online_retries: int = 2,
+                          fetched_at: Optional[str | datetime] = None) -> dict[str, Any]:
+    """Read-only preview: how many genuinely new observations a window contains.
+
+    With ``online=True`` an NMDB/GOES latest upstream snapshot is fetched and
+    cached first (the read-only contract applies to generator state only).
+    """
     start_dt, end_dt = parse_utc(start_time), parse_utc(end_time)
     if end_dt < start_dt:
         raise ValueError("end_time must be >= start_time")
     fmt, low, high = _normalize_output_format(out_format, range_min, range_max)
     loaded = load_source(source, data_root=data_root, nmdb_mode=nmdb_mode,
-                         icecube_max_events=icecube_max_events)
+                         icecube_max_events=icecube_max_events,
+                         online=online, online_cache_dir=online_cache_dir,
+                         online_timeout=online_timeout, online_retries=online_retries,
+                         fetched_at=fetched_at)
     st = load_state(source, state_dir)
     processed = set(st.get("processed_identities") or [])
     new_obs, duplicates = _select_new_window(loaded, processed, start_dt, end_dt)
@@ -445,7 +457,14 @@ def preview_source_window(source: str, start_time: str | datetime,
         "last_new_timestamp_utc": _timestamp_text(source, new_obs[-1].timestamp_utc) if new_obs else None,
         "first_new_identity": new_obs[0].identity if new_obs else None,
         "last_new_identity": new_obs[-1].identity if new_obs else None,
+        "data_mode": loaded.meta.get("data_mode"),
+        "data_role": SOURCE_SPECS[source].data_role,
+        "online_supported": bool(SOURCE_SPECS[source].online_supported),
+        "coverage_start_utc": loaded.meta.get("coverage_start_utc"),
+        "coverage_end_utc": loaded.meta.get("coverage_end_utc"),
     }
+    if loaded.meta.get("online_fetch"):
+        out["online_fetch"] = dict(loaded.meta["online_fetch"])
     out.update(_project_blocks(loaded, st, new_obs, out_format=fmt,
                                range_min=low, range_max=high))
     if SOURCE_SPECS[source].source_class == "event_stream":
@@ -473,11 +492,19 @@ def generate_from_source(source: str, start_time: str | datetime,
                          out_format: str = "dice",
                          range_min: Optional[int] = None,
                          range_max: Optional[int] = None,
+                         online: bool = False,
+                         online_cache_dir: Optional[str | os.PathLike[str]] = None,
+                         online_timeout: float = 20.0,
+                         online_retries: int = 2,
+                         fetched_at: Optional[str | datetime] = None,
                          log_path: Optional[str | os.PathLike[str]] = None) -> dict[str, Any]:
     """Generate ``count`` output symbols from genuinely new observations only.
 
     ``out_format`` is one of ``decimal`` (0-9), ``dice`` (1-6, legacy default),
     or ``range`` (inclusive integer range ``[range_min, range_max]``).
+    ``online=True`` fetches the latest NMDB/GOES public snapshot first and
+    records the cached snapshot hash/provenance in ``source_meta``.  Local
+    snapshots remain the default when ``online`` is false.
     ``count=0`` performs an ingest/queue update and returns immediately without
     producing output symbols.  If fewer symbols than requested are available
     from the newly generated whitened bytes (plus any unconsumed whitened bytes
@@ -501,7 +528,10 @@ def generate_from_source(source: str, start_time: str | datetime,
     st = load_state(source, state_dir)
     state_existed_before = sp.exists()
     loaded = load_source(source, data_root=data_root, nmdb_mode=nmdb_mode,
-                         icecube_max_events=icecube_max_events)
+                         icecube_max_events=icecube_max_events,
+                         online=online, online_cache_dir=online_cache_dir,
+                         online_timeout=online_timeout, online_retries=online_retries,
+                         fetched_at=fetched_at)
     processed = set(st.get("processed_identities") or [])
     new_obs, duplicates = _select_new_window(loaded, processed, start_dt, end_dt)
 
@@ -783,6 +813,8 @@ def generate_from_source(source: str, start_time: str | datetime,
         "source_tier": spec.tier,
         "source_class": spec.source_class,
         "source_label": spec.label,
+        "data_role": spec.data_role,
+        "data_mode": loaded.meta.get("data_mode"),
         "start_time_utc": _timestamp_text(source, start_dt),
         "end_time_utc": _timestamp_text(source, end_dt),
         "out_format": out_format,

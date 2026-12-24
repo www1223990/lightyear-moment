@@ -721,6 +721,10 @@ def cmd_multisource(args) -> int:
             nmdb_mode=args.nmdb_mode, icecube_max_events=args.icecube_max_events,
             out_format=args.out_format, range_min=args.range_min,
             range_max=args.range_max,
+            online=bool(getattr(args, "online", False)),
+            online_cache_dir=getattr(args, "online_cache_dir", None),
+            online_timeout=float(getattr(args, "online_timeout", 20.0)),
+            online_retries=int(getattr(args, "online_retries", 2)),
         )
     except InsufficientSourceData as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -742,6 +746,11 @@ def cmd_multisource(args) -> int:
     else:
         print(f"source                : {result['source']} (tier {result['source_tier']}, {result['source_class']})")
         print(f"window (UTC)          : {result['start_time_utc']} .. {result['end_time_utc']}")
+        print(f"data mode             : {result.get('data_mode') or result.get('source_meta', {}).get('data_mode')}")
+        if result.get("source_meta", {}).get("online_fetch"):
+            of = result["source_meta"]["online_fetch"]
+            print(f"online snapshot       : {of.get('source_url')} | fetched={of.get('fetched_at_utc')} | "
+                  f"latest={of.get('latest_observation_utc')} | raw_sha256={of.get('raw_sha256')}")
         print(f"new real observations : {result['new_timestamps_count']} "
               f"(duplicates skipped={result['duplicates_skipped_in_window']})")
         print(f"blocks hashed / hashB : {result['blocks_hashed_this_call']} / {result['hash_output_bytes_this_call']}")
@@ -1047,6 +1056,14 @@ def build_parser() -> argparse.ArgumentParser:
                     choices=["original_plus_live", "original_only", "live_only", "live_new_only"])
     pm.add_argument("--icecube-max-events", type=int, default=None,
                     help="max ODF events scanned per call (default 64; scan limit is reported)")
+    pm.add_argument("--online", action="store_true",
+                    help="fetch the latest NMDB/GOES public snapshot online and cache it with SHA-256 provenance (archive sources reject this)")
+    pm.add_argument("--online-cache-dir", default=None,
+                    help="immutable online snapshot cache directory (default: ~/LightyearMoment/multisource_online_cache)")
+    pm.add_argument("--online-timeout", type=float, default=20.0,
+                    help="online fetch timeout in seconds (default 20)")
+    pm.add_argument("--online-retries", type=int, default=2,
+                    help="additional online fetch attempts after the first failure (default 2)")
     pm.add_argument("--out", default=None, help="write output values to this text file")
     pm.add_argument("--report", default=None, help="write full JSON result/provenance report")
     pm.add_argument("--json", action="store_true", help="emit full result JSON to stdout")

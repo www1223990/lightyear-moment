@@ -65,61 +65,76 @@ class SourceSpec:
     product_class: str
     notes: str
     cadence_seconds: Optional[float] = None
+    data_role: str = "archive"
+    online_supported: bool = False
+    online_url: Optional[str] = None
 
+
+_NMDB_RT_URL = "https://www.nmdb.eu/rt/realtime.txt"
+_GOES18_1D_URL = "https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json"
+_GOES19_1D_URL = "https://services.swpc.noaa.gov/json/goes/secondary/xrays-1-day.json"
 
 SOURCE_SPECS: dict[str, SourceSpec] = {
     "NMDB_OULU": SourceSpec(
         name="NMDB_OULU", tier="A", source_class="time_series",
         label="NMDB OULU（Oulu 中子监测站）",
         product_class="NMDB NEST Original 未校正 1 分钟计数率 + 实时新增观测",
-        notes="主力来源。只使用真实时间戳；60 秒缺口切断分段，不插值、不补齐。",
+        notes="主力来源。只使用真实时间戳；60 秒缺口切断分段，不插值、不补齐。支持在线获取 NMDB 最新实时快照。",
         cadence_seconds=60.0,
+        data_role="near_real_time", online_supported=True, online_url=_NMDB_RT_URL,
     ),
     "NMDB_APTY": SourceSpec(
         name="NMDB_APTY", tier="A", source_class="time_series",
         label="NMDB APTY（Apatity 中子监测站）",
         product_class="NMDB NEST Original 未校正 1 分钟计数率 + 实时新增观测",
-        notes="主力来源，与 OULU 独立建状态、独立分段。",
+        notes="主力来源，与 OULU 独立建状态、独立分段。支持在线获取 NMDB 最新实时快照。",
         cadence_seconds=60.0,
+        data_role="near_real_time", online_supported=True, online_url=_NMDB_RT_URL,
     ),
     "GOES18_XRSB": SourceSpec(
         name="GOES18_XRSB", tier="A", source_class="time_series",
         label="GOES-18 XRS-B 0.1–0.8 nm",
         product_class="NOAA SWPC 业务 1 分钟平均通量 JSON（非 1 秒科学质量 L2）",
-        notes="主力辅助来源。过滤电子污染标记、非有限值与非正值零值；不插值。",
+        notes="主力辅助来源。过滤电子污染标记、非有限值与非正值零值；不插值。支持在线获取 SWPC 最新 1 天业务 JSON。",
         cadence_seconds=60.0,
+        data_role="near_real_time", online_supported=True, online_url=_GOES18_1D_URL,
     ),
     "PARKES_J0437_PSRFITS": SourceSpec(
         name="PARKES_J0437_PSRFITS", tier="B", source_class="subintegration_stream",
         label="Parkes PSRFITS J0437-4715",
         product_class="Parkes 64 m PSRFITS fold-mode 真实观测（SUBINT 原始 int16 载荷）",
-        notes="历史真实观测来源。每个 SUBINT 独立成段，身份键 = 文件 SHA-256 + 子积分行号。",
+        notes="历史真实观测/归档来源。每个 SUBINT 独立成段，身份键 = 文件 SHA-256 + 子积分行号。无近实时获取模式。",
+        data_role="archive",
     ),
     "PARKES_J1022_PSRFITS": SourceSpec(
         name="PARKES_J1022_PSRFITS", tier="B", source_class="subintegration_stream",
         label="Parkes PSRFITS J1022+1001",
         product_class="Parkes 64 m PSRFITS fold-mode 真实观测（SUBINT 原始 int16 载荷）",
-        notes="历史真实观测来源。每个 SUBINT 独立成段，身份键 = 文件 SHA-256 + 子积分行号。",
+        notes="历史真实观测/归档来源。每个 SUBINT 独立成段，身份键 = 文件 SHA-256 + 子积分行号。无近实时获取模式。",
+        data_role="archive",
     ),
     "ICECUBE_ODF_QT": SourceSpec(
         name="ICECUBE_ODF_QT", tier="B", source_class="event_stream",
         label="IceCube ODF DOM q/t 事件帧",
         product_class="IceCube 公开 ODF 触发/校准 DOM hit 数据（非原始 PMT 电压波形）",
-        notes="历史真实观测来源。每个事件独立成段，身份键 = 文件 SHA-256 + 事件索引 + 真实起始 tick。",
+        notes="历史真实观测/归档来源。每个事件独立成段，身份键 = 文件 SHA-256 + 事件索引 + 真实起始 tick。无近实时获取模式。",
+        data_role="archive",
     ),
     "NMDB_NAIN": SourceSpec(
         name="NMDB_NAIN", tier="C", source_class="time_series",
         label="NMDB NAIN（Nain 中子监测站）",
         product_class="NMDB NEST Original 未校正 1 分钟计数率 + 实时新增观测",
-        notes="有限可用来源，保留接入但不作为主力；缺失分钟不补齐。",
+        notes="有限可用来源，保留接入但不作为主力；缺失分钟不补齐。支持在线获取 NMDB 最新实时快照。",
         cadence_seconds=60.0,
+        data_role="near_real_time", online_supported=True, online_url=_NMDB_RT_URL,
     ),
     "GOES19_XRSB": SourceSpec(
         name="GOES19_XRSB", tier="C", source_class="time_series",
         label="GOES-19 XRS-B 0.1–0.8 nm",
         product_class="NOAA SWPC 业务 1 分钟平均通量 JSON（非 1 秒科学质量 L2）",
-        notes="有限可用来源。零值/电子污染行不进入生成器；一行的业务质量定义需继续监测。",
+        notes="有限可用来源。零值/电子污染行不进入生成器；一行的业务质量定义需继续监测。支持在线获取 SWPC 最新 1 天业务 JSON。",
         cadence_seconds=60.0,
+        data_role="near_real_time", online_supported=True, online_url=_GOES19_1D_URL,
     ),
 }
 
@@ -252,11 +267,13 @@ def _float64_observation(source: str, identity: str, dt: datetime, value: float)
     )
 
 
-def _load_nmdb(source: str, root: Path, nmdb_mode: str) -> LoadedSource:
+def _load_nmdb(source: str, root: Path, nmdb_mode: str, *,
+               files_override: Optional[list[tuple[str, Path]]] = None,
+               online_fetch: Optional[dict[str, Any]] = None) -> LoadedSource:
     if nmdb_mode not in ("original_plus_live", "original_only", "live_only", "live_new_only"):
         raise ValueError("nmdb_mode must be original_plus_live|original_only|live_only|live_new_only")
     sta = source.split("_", 1)[1]
-    files = source_file_paths(source, root, nmdb_mode)
+    files = files_override if files_override is not None else source_file_paths(source, root, nmdb_mode)
     _require_files(source, files)
     by_identity: dict[str, Observation] = {}
     seen_hist: set[str] = set()
@@ -311,7 +328,8 @@ def _load_nmdb(source: str, root: Path, nmdb_mode: str) -> LoadedSource:
         "source": source,
         "station": sta,
         "tier": SOURCE_SPECS[source].tier,
-        "data_mode": nmdb_mode,
+        "data_mode": "online_latest_snapshot" if online_fetch else nmdb_mode,
+        "data_role": SOURCE_SPECS[source].data_role,
         "product_class": SOURCE_SPECS[source].product_class,
         "identity_policy": "UTC minute timestamp (ISO-8601 Z); exact duplicate timestamps are skipped",
         "raw_files": [str(p) for _, p in files],
@@ -322,14 +340,24 @@ def _load_nmdb(source: str, root: Path, nmdb_mode: str) -> LoadedSource:
         "no_interpolation": True,
         "no_gap_fill": True,
     }
+    if online_fetch is not None:
+        meta["online_fetch"] = dict(online_fetch)
+        meta["online_fetch_note"] = (
+            "Online latest snapshot downloaded from the public upstream endpoint and cached "
+            "immutably with SHA-256 verification; late/revised rows for already-processed "
+            "minute identities are never re-ingested.")
     return LoadedSource(SOURCE_SPECS[source], observations, meta, quality)
 
 
-def _load_goes(source: str, root: Path) -> LoadedSource:
+def _load_goes(source: str, root: Path, *,
+               online_fetch: Optional[dict[str, Any]] = None) -> LoadedSource:
     sat = 18 if source == "GOES18_XRSB" else 19
-    files = source_file_paths(source, root)
-    _require_files(source, files)
-    path = files[0][1]
+    if online_fetch is not None:
+        path = Path(online_fetch["data_path"])
+    else:
+        files = source_file_paths(source, root)
+        _require_files(source, files)
+        path = files[0][1]
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:
@@ -389,6 +417,8 @@ def _load_goes(source: str, root: Path) -> LoadedSource:
         "satellite": sat,
         "channel": "XRS-B 0.1-0.8nm",
         "tier": SOURCE_SPECS[source].tier,
+        "data_mode": "online_latest_snapshot" if online_fetch else "local_snapshot",
+        "data_role": SOURCE_SPECS[source].data_role,
         "product_class": SOURCE_SPECS[source].product_class,
         "identity_policy": "UTC minute time_tag (ISO-8601 Z); duplicate timestamps are skipped",
         "raw_files": [str(path)],
@@ -404,6 +434,11 @@ def _load_goes(source: str, root: Path) -> LoadedSource:
         "no_interpolation": True,
         "no_gap_fill": True,
     }
+    if online_fetch is not None:
+        meta["online_fetch"] = dict(online_fetch)
+        meta["online_fetch_note"] = (
+            "Online latest SWPC 1-day operational JSON cached immutably with SHA-256 verification; "
+            "this is a 1-minute operational product, not NCEI 1-second science-quality L2 data.")
     return LoadedSource(SOURCE_SPECS[source], observations, meta, quality)
 
 
@@ -570,31 +605,57 @@ def _load_icecube(source: str, root: Path, max_events: Optional[int]) -> LoadedS
 
 def load_source(source: str, *, data_root: Optional[str | os.PathLike[str]] = None,
                 nmdb_mode: str = "original_plus_live",
-                icecube_max_events: Optional[int] = None) -> LoadedSource:
-    """Load real observations for one source, cached by input file stat stamps."""
+                icecube_max_events: Optional[int] = None,
+                online: bool = False,
+                online_cache_dir: Optional[str | os.PathLike[str]] = None,
+                online_timeout: float = 20.0,
+                online_retries: int = 2,
+                fetched_at: Optional[str | datetime] = None) -> LoadedSource:
+    """Load real observations for one source.
+
+    By default reads the local snapshot files in the repository/data root.
+    With ``online=True`` an NMDB/GOES public upstream snapshot is fetched and
+    cached immutably first; archive-only sources (Parkes, IceCube) reject
+    online mode.  Results are cached by input file stat stamps for local mode
+    and by snapshot hashes for online mode.
+    """
     if source not in SOURCE_SPECS:
         raise ValueError(f"unknown source {source!r}; supported: {SOURCE_NAMES}")
-    root = resolve_data_root(data_root)
-    paths = source_file_paths(source, root, nmdb_mode)
-    key = (
-        source, str(root), nmdb_mode, int(icecube_max_events) if icecube_max_events else None,
-        tuple(_file_stamp(p) for _, p in paths),
-    )
-    cached = _CACHE.get(key)
-    if cached is not None:
-        return cached
     spec = SOURCE_SPECS[source]
+    root = resolve_data_root(data_root)
+    online_fetch: Optional[dict[str, Any]] = None
+    files_override: Optional[list[tuple[str, Path]]] = None
+    if online:
+        from .online import fetch_online_snapshot
+        online_fetch = fetch_online_snapshot(
+            source, cache_dir=online_cache_dir, timeout=online_timeout,
+            retries=online_retries, fetched_at=fetched_at)
+        role = "online_nmdb_realtime" if source.startswith("NMDB_") else "online_swpc_1day"
+        data_path = Path(online_fetch["data_path"])
+        files_override = [(role, data_path)]
+        key = None
+    else:
+        paths = source_file_paths(source, root, nmdb_mode)
+        key = (
+            source, str(root), nmdb_mode, int(icecube_max_events) if icecube_max_events else None,
+            tuple(_file_stamp(p) for _, p in paths),
+        )
+        cached = _CACHE.get(key)
+        if cached is not None:
+            return cached
     if spec.source_class == "time_series" and source.startswith("NMDB_"):
-        loaded = _load_nmdb(source, root, nmdb_mode)
+        loaded = _load_nmdb(source, root, nmdb_mode, files_override=files_override,
+                            online_fetch=online_fetch)
     elif spec.source_class == "time_series" and source.startswith("GOES"):
-        loaded = _load_goes(source, root)
+        loaded = _load_goes(source, root, online_fetch=online_fetch)
     elif spec.source_class == "subintegration_stream":
         loaded = _load_psrfits(source, root)
     elif spec.source_class == "event_stream":
         loaded = _load_icecube(source, root, icecube_max_events)
     else:  # defensive
         raise ValueError(f"no adapter for {source}")
-    _CACHE[key] = loaded
+    if key is not None:
+        _CACHE[key] = loaded
     return loaded
 
 
@@ -606,6 +667,13 @@ def source_summary(source: str, *, data_root: Optional[str | os.PathLike[str]] =
     base = {
         "name": spec.name, "tier": spec.tier, "source_class": spec.source_class,
         "label": spec.label, "product_class": spec.product_class, "notes": spec.notes,
+        "data_role": spec.data_role,
+        "online_supported": bool(spec.online_supported),
+        "online_url": spec.online_url,
+        "online_mode_note": (
+            "可在线获取最新公开快照（联网下载、缓存、SHA-256 校验）；关闭在线选项时读取本地快照。"
+            if spec.online_supported else
+            "归档来源：无公开近实时接口，仅支持本地/归档快照，不宣称实时。"),
     }
     try:
         loaded = load_source(source, data_root=data_root, nmdb_mode=nmdb_mode,

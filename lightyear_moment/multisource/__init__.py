@@ -9,13 +9,18 @@ C (limited availability): NMDB_NAIN, GOES19_XRSB
 
 The verified whitening algorithm is not modified here. Output mapping uses the
 existing core rejection-sampling helpers for decimal, dice (legacy default), or
-inclusive integer ranges.
+inclusive integer ranges. NMDB (OULU/APTY/NAIN) and GOES (18/19 XRS-B) also
+support online latest-snapshot fetching; Parkes and IceCube remain archive-only.
 """
 from .sources import (
     LEGACY_WHITEN_DOMAIN, PUBLIC_REPRO_SALT, SALT_DERIVATION,
     PRIMARY_SOURCES, SOURCE_NAMES, SOURCE_SPECS, SourceSpec,
     SourceUnavailableError, SourceDataError, load_source, source_catalog,
     source_summary,
+)
+from .online import (
+    ONLINE_SOURCE_NAMES, ONLINE_SOURCE_URLS, NMDB_REALTIME_URL, GOES_ONLINE_URLS,
+    default_online_cache_dir, fetch_online_snapshot, online_source_url,
 )
 from .stateful import (
     MAX_COUNT, OUTPUT_FORMATS, InsufficientSourceData, OutOfOrderIngestError,
@@ -28,7 +33,10 @@ __all__ = [
     "LEGACY_WHITEN_DOMAIN", "PUBLIC_REPRO_SALT", "SALT_DERIVATION",
     "PRIMARY_SOURCES", "SOURCE_NAMES", "SOURCE_SPECS", "SourceSpec",
     "SourceUnavailableError", "SourceDataError", "load_source", "source_catalog",
-    "source_summary", "MAX_COUNT", "OUTPUT_FORMATS", "InsufficientSourceData", "OutOfOrderIngestError",
+    "source_summary", "ONLINE_SOURCE_NAMES", "ONLINE_SOURCE_URLS",
+    "NMDB_REALTIME_URL", "GOES_ONLINE_URLS", "default_online_cache_dir",
+    "fetch_online_snapshot", "online_source_url",
+    "MAX_COUNT", "OUTPUT_FORMATS", "InsufficientSourceData", "OutOfOrderIngestError",
     "default_state_dir", "generate_from_source", "ingest_source", "load_state",
     "preview_source_window", "reset_source_state", "save_state", "state_path",
     "state_summary",

@@ -34,6 +34,8 @@
 | C 有限 | `NMDB_NAIN` | 1 分钟时间序列 | UTC 分钟时间戳 | 60 s 连续才同段 |
 | C 有限 | `GOES19_XRSB` | 1 分钟业务产品 | UTC 分钟 `time_tag` | 过滤电子污染、非有限值、`flux <= 0`；零值业务定义继续监测 |
 
+数据定位（2026-12-24 增补）：`NMDB_OULU`、`NMDB_APTY`、`NMDB_NAIN`、`GOES18_XRSB`、`GOES19_XRSB` 为 `near_real_time`，支持在线获取最新公开快照（见第 8 节）；`PARKES_J0437_PSRFITS`、`PARKES_J1022_PSRFITS`、`ICECUBE_ODF_QT` 为 `archive` 归档来源，明确不提供在线最新模式。不启用在线模式时，上表全部 8 个来源继续读取原有本地真实快照。
+
 关键约束：
 
 - 不插值、不填充缺失时间段；时间窗口内没有真实新观测时不会用其他数据凑数。
@@ -184,3 +186,37 @@ CLI 同样支持 `--format decimal|dice|range` 以及 `--range-min/--range-max`�
 - Parkes/IceCube 是历史静态真实数据；重复运行同一状态区间不会产生“新的物理熵”，只会得到未消费的既有白化字节或明确不足。
 - `physical_bytes_presented_total`、`hash_output_bytes_this_call`、`digits_generated` 是三类不同量，不能互相替代；SHA-256 输出长度和 float64 编码长度都不是物理熵。
 - 低熵来源（如 GOES-19 零值风险、IceCube 触发/校准筛选）即使统计输出未检出偏差，也不能据此声称其物理熵充足。
+
+## 8. 增补：NMDB / GOES 近实时在线模式（2026-12-24）
+
+保持原有本地快照模式、白化块公式、拒绝采样与 `state_version = 4` 全部不变，新增可选的在线最新快照路径：
+
+| 来源 | 上游 URL | 数据定位 | 解析与过滤 |
+|---|---|---|---|
+| `NMDB_OULU` / `NMDB_APTY` / `NMDB_NAIN` | `https://www.nmdb.eu/rt/realtime.txt` | `near_real_time` | 按分号解析 `YYYY-MM-DD HH:MM:SS;STA;rate`，精确筛选目标站、有限数值；同一响应内重复分钟保留最后一次并计数 |
+| `GOES18_XRSB` | `https://services.swpc.noaa.gov/json/goes/primary/xrays-1-day.json` | `near_real_time` | 与本地加载器相同规则：`energy == "0.1-0.8nm"`、目标卫星、非电子污染、有限且 `flux > 0`、UTC 分钟去重；原始 JSON 字节逐字保留为数据文件 |
+| `GOES19_XRSB` | `https://services.swpc.noaa.gov/json/goes/secondary/xrays-1-day.json` | `near_real_time` | 同上 |
+| Parkes 两源 / IceCube | — | `archive` | 无公开近实时接口，在线模式明确拒绝（CLI/API 报错） |
+
+在线抓取与缓存（`lightyear_moment/multisource/online.py`）：
+
+- 使用 Python 标准库 `urllib` 匿名下载，带 User-Agent/Accept、响应大小上限（NMDB 2 MB、GOES 5 MB）、默认 20 s 超时与最多额外 2 次重试（指数退避 2/4 s；429/5xx 可重试并尊重 `Retry-After`，上限 8 s）。
+- 默认缓存目录 `~/LightyearMoment/multisource_online_cache/<SOURCE>/`，可用 `--online-cache-dir`、`LIGHTYEAR_MULTISOURCE_ONLINE_CACHE_DIR`、Python 参数 `online_cache_dir` 或 Web 的 `online_cache_dir` 覆盖。
+- 每次新内容写入 `{UTCstamp}_{raw_sha12}_raw.txt`（NMDB 另写标准化 CSV `{snapshot_id}_realtime_{STA}.csv`，表头 `timestamp_utc,countrate_counts_per_s`）、`{snapshot_id}_manifest.json` 与 `latest.json`。文件采用 `.tmp` + `os.replace` 原子写入，写后重新读取校验 SHA-256；若目标已存在但哈希不匹配则抛出 `SourceDataError`。
+- manifest schema 为 `lightyear-moment.online-snapshot/v1`，记录来源 URL、抓取/创建时间、HTTP 状态、原始/数据字节数与 SHA-256、文件路径、质量统计（原始行/数据行/目标站/其他站/畸形行/无效站/响应内重复分钟/有效行）、覆盖起止、最新观测时间与观测年龄；并声明 `no_interpolation=true`、`no_gap_fill=true`、`archive_source=false`。
+- 若最新下载字节与 `latest.json` 记录的 raw SHA-256 相同且文件哈希校验通过，复用已有不可变快照（`cache_reused=true`），只更新抓取时间与观测年龄，不重复落盘。
+- **网络或解析失败绝不回退本地数据**，直接抛 `SourceUnavailableError` / `SourceDataError`；失败不会创建空缓存目录，也不会写状态文件。
+
+状态与迟到/修订策略：
+
+- 在线路径直接解析本次不可变快照，不读写本地加载器的内存缓存，避免返回过期抓取时间；随后仍走既有 `preview_source_window` / `generate_from_source` 去重与持久状态协议，只摄取未处理的 UTC 分钟身份。
+- 同一响应内重复分钟：后者覆盖前者；已经进入持久状态的分钟即使上游后续修订也永不重新摄取；跨快照迟到观测若早于已提交段末，继续触发既有 `OutOfOrderIngestError`，不会静默丢弃或改写历史状态。
+- 请求在线归档来源（Parkes / IceCube）会明确报错；未指定 `online` 时行为与本地模式完全一致（`data_mode=local_snapshot` / 原 NMDB 本地模式）。
+
+接口与 CLI：
+
+- `load_source(..., online=False, online_cache_dir=None, online_timeout=20.0, online_retries=2, fetched_at=None)`；`preview_source_window` / `generate_from_source` 透传同名参数。结果新增 `data_mode`、`data_role`、覆盖范围与 `online_fetch`（在线时）。
+- `source_summary` 与 Web `/api/multisource/sources` 新增 `data_role`、`online_supported`、`online_url`、`online_mode_note`。
+- CLI：`python -m lightyear_moment multisource --source NMDB_OULU --start ... --end ... --count 10 --online [--online-cache-dir DIR] [--online-timeout 20] [--online-retries 2]`。
+
+验证：`tests/test_multisource_online.py` 5 项（元数据/归档拒绝；NMDB 模拟快照缓存/哈希/标准化/复用/增量去重/预览一致；GOES 质量过滤与复用；网络失败不回退且不建状态/空目录；无效载荷拒绝与缓存篡改检测）通过；主仓库全量 `121 tests OK`。另做真实匿名联网 smoke（NMDB OULU 实时快照 69 行、GOES-18 XRS-B 1 日快照 1,438 条有效行）与无头 Chrome 前端端到端流程验证。GOES 在线源为 SWPC 1 分钟业务产品，不是 NCEI 1 秒科学级数据；近实时不等于实时，观测年龄由 manifest 明示。

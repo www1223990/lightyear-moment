@@ -4,6 +4,15 @@ All notable changes to **光年一瞬 / Lightyear Moment** are recorded here.
 
 ## [Unreleased] — 2026-12-24
 
+### Added — near-real-time online mode for multisource (NMDB / GOES)
+
+- Added `lightyear_moment/multisource/online.py`: anonymous stdlib HTTP fetching of public near-real-time feeds for `NMDB_OULU`, `NMDB_APTY`, `NMDB_NAIN` (`https://www.nmdb.eu/rt/realtime.txt`) and `GOES18_XRSB` / `GOES19_XRSB` (NOAA SWPC `xrays-1-day.json` primary/secondary), with explicit timeouts, bounded response sizes, limited retries for 429/5xx, and strict parsing/quality filtering (NMDB station + finite countrate; GOES XRS-B energy/satellite/electron contamination/finite positive flux/UTC-minute dedupe).
+- Online snapshots are immutable and content-addressed under `~/LightyearMoment/multisource_online_cache/<SOURCE>/` (override with `LIGHTYEAR_MULTISOURCE_ONLINE_CACHE_DIR`, `--online-cache-dir`, or Web `online_cache_dir`): raw bytes and normalized NMDB CSV are written atomically, re-read for SHA-256 verification, recorded in `lightyear-moment.online-snapshot/v1` manifests, and reused without rewriting when the upstream bytes are unchanged. Network failures never fall back to local snapshots and never create empty cache/state directories.
+- `SourceSpec` / `source_summary` now expose `data_role` (`near_real_time` for NMDB and GOES; `archive` for Parkes and IceCube), `online_supported`, `online_url`, and `online_mode_note`; requesting online mode for Parkes or IceCube is rejected explicitly.
+- `load_source`, `preview_source_window`, and `generate_from_source` accept `online`, `online_cache_dir`, `online_timeout`, `online_retries`, and `fetched_at`; preview/generation results carry `data_mode`, `data_role`, coverage bounds, and full `online_fetch` provenance. Deduplication, late/revision policy (in-snapshot duplicate minute keeps last value; already-committed minutes are never re-ingested even if upstream revises them; out-of-order observations are rejected), whitening, rejection sampling, output formats, and `state_version=4` are unchanged.
+- CLI `multisource` adds `--online`, `--online-cache-dir`, `--online-timeout`, `--online-retries` and prints online data mode/snapshot summaries.
+- Added `tests/test_multisource_online.py` (5 tests: capability metadata/archive rejection, NMDB mock snapshot + cache reuse + incremental dedupe + preview parity, GOES quality filters, network failure no fallback/no state, invalid payload + cache tamper detection). Full core suite: `121 tests OK`.
+
 ### Added — China public pulsar sources & expanded catalog
 
 - Added `sources/china.py` with anonymous XAO Nanshan 25 m TAP search, multi-file `.FTp` PSRFITS download/validation/cache, and NADC CTPA DR1 polarization-profile archive download/extraction; both sources verify cached file size and SHA-256 on offline fallback and record full provenance.
