@@ -126,7 +126,7 @@ python scripts/verify_multisource_integration.py
 | NMDB_NAIN | 6,125 | 758 | 24,256 | 6,125 个 1 分钟值 | 100 |
 | GOES19_XRSB | 8,641 | 1,078 | 34,496 | 8,641 个 1 分钟值 | 100 |
 
-注意：PARKES 哈希块数包含整个 SUBINT 净化载荷的块，但本次只消费其中 100 位骰子所需的少数字节；剩余白化字节保存在临时状态中（验证脚本结束后临时目录销毁）。实际生成数字序列见验证 JSON 的 `sources_generated[].digits`。
+注意：PARKES 哈希块数包含整个 SUBINT 净化载荷的块，但本次只消费其中 100 位骰子所需的少数字节；剩余白化字节保存在临时状态中（验证脚本结束后临时目录销毁）。IceCube 验证脚本为控制报告体积显式使用 `icecube_max_events=8`（8 个真实事件、9,113 个 hit）；统一接口与 Web Studio 默认扫描上限为 64 个事件，并明确报告 `events_scan_limit` / `events_scan_limit_reached`。实际生成数字序列见验证 JSON 的 `sources_generated[].digits`。
 
 ## 6. 使用方式
 
