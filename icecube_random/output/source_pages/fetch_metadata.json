@@ -1,0 +1,37 @@
+[
+  {
+    "name": "publicdata",
+    "url": "https://icecube.umd.edu/PublicData/",
+    "retrieved_at_utc": "2026-12-24T01:25:09Z",
+    "html_sha256": "ea5cc382c627683aaba724fc68b057c09f6b6ea7f4cf9cf5128d61f5aacced3f",
+    "text_chars": 6363
+  },
+  {
+    "name": "icecube_data_releases",
+    "url": "https://icecube.wisc.edu/science/data-releases/",
+    "retrieved_at_utc": "2026-12-24T01:25:30Z",
+    "html_sha256": "c01b5462712497f66640bba976cf99741779061a1b6d6aff451e044f5e3003d6",
+    "text_chars": 6110
+  },
+  {
+    "name": "gcn_icecube",
+    "url": "https://gcn.nasa.gov/missions/icecube",
+    "retrieved_at_utc": "2026-12-24T01:25:31Z",
+    "html_sha256": "fda031d0e3091d16e72c4321e2b6bfcea05ca4d86ceffa03d63de7e79ae7258f",
+    "text_chars": 29156
+  },
+  {
+    "name": "icecube_detector",
+    "url": "https://icecube.wisc.edu/science/icecube/",
+    "retrieved_at_utc": "2026-12-24T01:26:06Z",
+    "html_sha256": "230e122e2b3f9d7eeb04c251d19b3c0defafd39c2fd2e791a06cc7c96de36149",
+    "text_chars": 8245
+  },
+  {
+    "name": "gcn_news",
+    "url": "https://gcn.nasa.gov/news",
+    "retrieved_at_utc": "2026-12-24T01:26:09Z",
+    "html_sha256": "45b8a07389b24dcd37f4619b6f186158eca471d2a1e2986fd44cf90b52dbae6a",
+    "text_chars": 42375
+  }
+]

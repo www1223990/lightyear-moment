@@ -1,0 +1,10 @@
+OULU 7d_original rows 10081 missing 0 gaps 0 last 2026-12-24T03:00:00Z fetch_delay_s 2511.521
+OULU 24h_original rows 1441 missing 0 gaps 0 last 2026-12-24T03:00:00Z fetch_delay_s 2512.931
+OULU 24h_revised_original rows 1441 missing 0 gaps 0 last 2026-12-24T03:00:00Z fetch_delay_s 2513.995
+NAIN 7d_original rows 6099 missing 3982 gaps 16 last 2026-12-24T03:00:00Z fetch_delay_s 2514.989
+NAIN 24h_original rows 1431 missing 10 gaps 4 last 2026-12-24T03:00:00Z fetch_delay_s 2516.302
+NAIN 24h_revised_original rows 1431 missing 10 gaps 4 last 2026-12-24T03:00:00Z fetch_delay_s 2517.091
+APTY 7d_original rows 10081 missing 0 gaps 0 last 2026-12-24T03:00:00Z fetch_delay_s 2518.521
+APTY 24h_original rows 1441 missing 0 gaps 0 last 2026-12-24T03:00:00Z fetch_delay_s 2519.538
+APTY 24h_revised_original rows 1441 missing 0 gaps 0 last 2026-12-24T03:00:00Z fetch_delay_s 2520.376
+WROTE /home/user/Doubao/chats/38461728159424770/phase4/NMDB/historical/phase4_download_index.json

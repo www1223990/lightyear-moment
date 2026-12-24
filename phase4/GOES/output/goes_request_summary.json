@@ -1,0 +1,65 @@
+{
+  "created_utc": "2026-12-24T03:57:51Z",
+  "monitor_span_seconds_first_to_last_request": 873.0,
+  "rows": 58,
+  "sources": {
+    "GOES18_XRSB": {
+      "source": "GOES18_XRSB",
+      "polls": 29,
+      "http_status_counts": {
+        "200": 29
+      },
+      "http_200_rate": 1.0,
+      "failed_polls": 0,
+      "request_latency_s": {
+        "min": 0.44,
+        "median": 0.473,
+        "max": 2.665,
+        "mean": 0.5841724137931036
+      },
+      "poll_interval_s": {
+        "min": 31.0,
+        "median": 31.0,
+        "max": 33.0
+      },
+      "latest_observation_age_s": {
+        "min": 144.257,
+        "median": 228.208,
+        "max": 261.454,
+        "final": 214.501
+      },
+      "first_latest_time_tag_utc": "2026-12-24T03:38:00Z",
+      "final_latest_time_tag_utc": "2026-12-24T03:53:00Z",
+      "errors": []
+    },
+    "GOES19_XRSB": {
+      "source": "GOES19_XRSB",
+      "polls": 29,
+      "http_status_counts": {
+        "200": 29
+      },
+      "http_200_rate": 1.0,
+      "failed_polls": 0,
+      "request_latency_s": {
+        "min": 0.409,
+        "median": 0.453,
+        "max": 0.603,
+        "mean": 0.46375862068965523
+      },
+      "poll_interval_s": {
+        "min": 31.0,
+        "median": 31.0,
+        "max": 32.0
+      },
+      "latest_observation_age_s": {
+        "min": 158.197,
+        "median": 237.806,
+        "max": 275.001,
+        "final": 275.001
+      },
+      "first_latest_time_tag_utc": "2026-12-24T03:38:00Z",
+      "final_latest_time_tag_utc": "2026-12-24T03:52:00Z",
+      "errors": []
+    }
+  }
+}

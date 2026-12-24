@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html>
+<head>
+  <title>IceCube Open Data Format</title>
+</head>
+
+<body>
+
+<img src="logos/nsf1.jpg" align="left" width="70" height="70" />
+<img src="logos/ICE_CUBE_LOGO_4c.jpg" width="60" height="70" align="right"/>
+<h1 align = "center"> The IceCube Public Data Project</h1>
+<hr/>
+<p>The purpose of IceCube's open data format is to provide the general scientific community 
+access to IceCube's data, without requiring the use of internal proprietary
+software. More information about the IceCube project can be found <a href="http://www.icecube.wisc.edu">
+here</a>. For more information and for IceCube neutrino public data samples 
+see <a href="https://icecube.wisc.edu/science/data-releases/">this page</a>.
+
+<p>
+A list of results and details illustrating the function of the IceCube detector
+can be found on <a href="https://icecube.wisc.edu/science/publications/">this page</a>.<br>
+
+<h1>Project Overview</h1>
+This project aims to provide the community with calibrated IceCube data, without reconstructions,
+consisting of the run number, trigger information (i.e. time and type), and an array of
+photo-electron signals. Photo-electrons represent the electrical signal created when photons
+strike the surface of IceCube's Digital Optical Modules (DOM), so their amplitude (i.e. "charge"),
+position (the position of the DOM that was struck), and the photon's arrival time are recorded
+in the data.  
+<p>
+The data will be grouped together by year starting with the 2011 86 string (i.e. complete) detector.  
+The size of each dataset will be on the order of 10 TB (TeraByte) per year and instructions on how 
+to obtain datasets will be provided through this project. Along with the full datasets, smaller 
+neutrino samples and test datasets will also be provided.
+<p>
+Below is a brief list of what this project will provide:
+<ul> 
+  <li> <b>Getting the Data</b> - Instructions on how to obtain full datasets (or smaller test samples)
+    will be provided.  The final dataset sizes are projected to be on the order of 10 TB (TeraByte) <i>per year</i>. </li>
+  <li> <b>Bytestream Description</b> - A low-level description of the data format will be documented, 
+    allowing users to write their own readers and analysis tools in the language of their choice 
+    (e.g. C/C++, Fortran, IDL, etc...).</li>
+  <li> <b>Yearly Configuration</b> - Documentation about the yearly detector configuration, including
+    the geometry and trigger conditions will be provided. </li>
+  <li> <b>Tools</b> - For convenience a lightweight toolset (e.g. reader and event viewer) written
+    in Python can be downloaded to allow users to quickly gain access to the data.</li>
+</ul>
+
+<h2>IceCube86/IceTop80 Triggers by Year</h2>
+<ul>
+  <li> <a href="per_year_docs/IC86-I.html"> Season I</a> May 13, 2011 - May 14, 2012</li>
+  <li> <a href="per_year_docs/IC86-II.html"> Season II</a> May15, 2012 - May 1, 2013</li>
+  <li> <a href="per_year_docs/IC86-III.html"> Season III</a> May 2, 2013 - ongoing <br>
+    <a href="http://icecube.umd.edu/PublicData/data/LargeNChSample_122252.odf.gz"> Large NChannel sample from April 27th 2013</a><br>
+    <a href="http://icecube.umd.edu/PublicData/data/neutrinos_run_121585.odf.gz"> Neutrino enriched sample from January 10th 2013</a><br>
+</ul>
+
+<h2>The IceCube Coordinate System </h2>
+<img src="images/Distances.i86.jpg" height="300" width="300" align="right"/>
+The position of the hits (x,y,z) are in units of <b>meters</b> where
+the +y-axis is in the direction of grid north (i.e. parallel to the prime
+meridian), the +x-axis is in the direction of grid east, and the origin 
+is in the center of the IceCube detector, approximately 1500m below 
+the surface of the ice.
+
+<h2>The Event Bytestream </h2>
+
+The Event is a python class which contains all the information in an
+event.  The binary file is then simply a stream of serialized Event
+objects. The documentation for the source code can be found 
+<a href="source_code_html/index.html">here</a>.
+Below is the defintion of the event bytestream:
+
+<ol>
+  <li> 4 bytes - runID(unsigned int) </li>
+  <li> 4 bytes - year(unsigned int)</li>
+  <li> 8 bytes - startTime (long) Number of tenths of nanoseconds since
+    the beginning of the year.</li>
+  <li> 8 bytes - eventLength(float) - Units of microseconds.</li>
+  <li> 4 bytes - (long) - Number of triggers.  This is not a member
+    of the Event class, since it's simply the size of the trigger list.
+    For each trigger the byte structure is given as :
+    <ol>
+        <li>  8 bytes - trigger time (float) - Time of the trigger with respect
+        to the start of the event.</li>
+        <li>  4 bytes - nchar (int) - Number of characters in the trigger name.</li>
+        <li>  nchar * 1 byte - The characters that make up the trigger name.</li>
+    </ol>
+  </li>
+  <li>8 bytes - nhits (long) - Number of hits in the event.  The next set
+    consists of nhits*5*8 bytes (one chunk of 8 bytes for each float of q,t,x,y,z). </li>
+  </ol>
+
+<h1>Getting Started</h1>
+To get up and running quickly all one needs is access to Python, which is
+widely distributed on nearly all systems and certainly available on
+even more.  Access to python, however, is not a requirement.  This
+document provides enough information about the data structure that
+the stream can be decoded in any language (e.g. C/C++, Fortran, IDL, etc...)
+and on any archictecture (e.g. 32-bit, 64-bit, big and little endian). What
+this project provides is the outline of the data structure and a set of 
+tools to decode it.
+
+The data is provided as a stream of triggered and filtered events.  In
+each event the timestamp and basic hit and trigger information is provided.
+<ul>
+  <li> <b>Accessing the Data</b> -  <a href="http://icecube.umd.edu/PublicData/data/test-data.tgz"> Here</a>
+  is a link to a very small fraction of the data and a geometry file.  In the future this will be replaced with instructions on how to get the full dataset.</li>
+  <li> <b> Getting the Tools </b> - Check out the <a href="http://icecube.umd.edu/PublicData/data/odf_tools.tgz"> ODF tools</a>.  These are not
+  strictly needed but will allow quicker access to the data.</li>
+  <li> <b>Installing Python</b>  - Most systems come with a native installation of Python.  
+    Make sure the version is 2.6 or greater. 
+  </li>
+  <li> <b>Installing MatPlotLib  </b>- To use the provided event viewer you need to install <a href="http://matplotlib.sourceforge.net/">MatPlotLib</a>.
+    </li>
+  <li> <b>Installing iPython  </b>- For better performance from the event viewer it's 
+    recommended that you install <a href="http://ipython.scipy.org/moin/">iPython</a>.
+    </li>
+  <li>  <b>Setting up your environment </b> -  To use the tools provided you only need to source the  env.sh script provided. 
+  To easily follow the examples below unpack the tools first, and then unpack the data in that same directory.
+    <pre>
+      $ tar -zxvf odf_tools.tgz
+      $ cd odf-tarball
+      $ cp ~/Downloads/test-data.odf.gz .
+    </pre>
+  </li>
+  <li>  <b>Reading the data </b>-  Below is an example python session that illustrates how to read the data with a tools provided
+from within an iPython session.
+    <pre>
+In [1]: from fileio import read
+In [2]: import gzip 
+In [3]: odffn = "test-data/Level1_IC59_data_Run00115150_Part00000000.odf.gz"
+In [4]: f = gzip.open(odffn)
+In [5]: ev = read(f)
+In [6]: print ev.runID
+<b>115150</b>
+In [8]: print ev.event_time()
+<b>2010-01-01 16:44:13.1945487298</b>
+In [10]: print ev.eventLength
+<b>20.0</b>
+In [11]: print ev.triggers
+<b>[(10000.0, 'IN_ICE_STRING'), (10000.0, 'IN_ICE_SIMPLE_MULTIPLICITY')]</b>
+In [12]: print len(ev.hits)
+<b>30</b>
+In [13]: print ev.hits[0]
+<b>(0.27176223088296952, 11293.742776375493, 114.38999938964838, -461.98999023437466, -369.39001464843727)</b>
+      </pre>
+  </li>
+</ul>
+
+<h1>Tutorials</h1>
+The event reader is a simple function that uses the provided <font face="monospace">write</font> in the fileio module to
+translate IceCube events from the open data format. When the end of the file is reached 
+<font face="monospace">read</font> returns <b>None</b>.  Below is an set of tutorials that show
+how to read the data. 
+
+<ul>
+  <li> <a href="tutorials/ReadingAllEvents.html">Reading All Events</a></li>
+  <li> <a href="tutorials/TheEventViewer.html">The Event Viewer</a></li>
+  <li> <a href="tutorials/EventTime.html">Event Time</a></li>
+</ul>
+
+<address>Last Updated 17 Oct 2024<br>
+  by E. Blaufuss.</address>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HitSpooling for Supernova</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+<!-- style the dropdown menu -->
+<style>
+.dropdown {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    color: #2196F3;
+}
+</style>
+
+<div style="text-align:center">
+
+<!-- make the dropdown menu-->
+<div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown" color=blue>Select Data Set 
+  <span class="caret"></span></button>
+  <ul class="dropdown-menu">
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160306_034932.html">2016-03-06 03:49:32</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160302_073314.html">2016-03-02 07:33:14</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160227_131236.html">2016-02-27 13:12:36</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160227_115803.html">2016-02-27 11:58:03</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160222_223137.html">2016-02-22 22:31:37</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160221_072753.html">2016-02-21 07:27:53</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160220_192748.html">2016-02-20 19:27:48</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160218_010316.html">2016-02-18 01:03:16</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160217_191949.html">2016-02-17 19:19:49</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160206_151225.html">2016-02-06 15:12:25</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160205_211137.html">2016-02-05 21:11:37</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160205_170955.html">2016-02-05 17:09:55</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160127_203227.html">2016-01-27 20:32:27</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160116_050005.html">2016-01-16 05:00:05</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20160108_161909.html">2016-01-08 16:19:09</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151231_183132.html">2015-12-31 18:31:32</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151230_202157.html">2015-12-30 20:21:57</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151228_071639.html">2015-12-28 07:16:39</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151223_133550.html">2015-12-23 13:35:50</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151209_091641.html">2015-12-09 09:16:41</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151202_084216.html">2015-12-02 08:42:16</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151201_205741.html">2015-12-01 20:57:41</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151126_170806.html">2015-11-26 17:08:06</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151126_015633.html">2015-11-26 01:56:33</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151121_052459.html">2015-11-21 05:24:59</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151114_033857.html">2015-11-14 03:38:57</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151105_183809.html">2015-11-05 18:38:09</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151104_153309.html">2015-11-04 15:33:09</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151101_181237.html">2015-11-01 18:12:37</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151027_160218.html">2015-10-27 16:02:18</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151026_142402.html">2015-10-26 14:24:02</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20151014_104210.html">2015-10-14 10:42:10</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150922_085200.html">2015-09-22 08:52:00</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150919_092109.html">2015-09-19 09:21:09</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150901_140112.html">2015-09-01 14:01:12</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150818_062115.html">2015-08-18 06:21:15</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150815_141122.html">2015-08-15 14:11:22</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150730_152226.html">2015-07-30 15:22:26</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150705_163915.html">2015-07-05 16:39:15</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150702_142417.html">2015-07-02 14:24:17</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150624_231815.html">2015-06-24 23:18:15</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150624_231033.html">2015-06-24 23:10:33</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150325_113554.html">2015-03-25 11:35:54</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150321_111759.html">2015-03-21 11:17:59</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150319_122030.html">2015-03-19 12:20:30</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150315_225947.html">2015-03-15 22:59:47</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150303_122657.html">2015-03-03 12:26:57</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150301_031013.html">2015-03-01 03:10:13</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150228_225419.html">2015-02-28 22:54:19</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150226_132326.html">2015-02-26 13:23:26</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150221_112506.html">2015-02-21 11:25:06</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150219_083734.html">2015-02-19 08:37:34</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150121_095233.html">2015-01-21 09:52:33</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150109_060617.html">2015-01-09 06:06:17</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150106_190457.html">2015-01-06 19:04:57</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20150106_053102.html">2015-01-06 05:31:02</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141217_140314.html">2014-12-17 14:03:14</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141214_040816.html">2014-12-14 04:08:16</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141211_165528.html">2014-12-11 16:55:28</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141204_164203.html">2014-12-04 16:42:03</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141202_235325.html">2014-12-02 23:53:25</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141130_091341.html">2014-11-30 09:13:41</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141124_120151.html">2014-11-24 12:01:51</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141122_204030.html">2014-11-22 20:40:30</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141114_053834.html">2014-11-14 05:38:34</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141113_041922.html">2014-11-13 04:19:22</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141101_235714.html">2014-11-01 23:57:14</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141031_151412.html">2014-10-31 15:14:12</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20141010_152508.html">2014-10-10 15:25:08</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140903_185722.html">2014-09-03 18:57:22</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140829_220943.html">2014-08-29 22:09:43</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140822_152819.html">2014-08-22 15:28:19</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140816_160759.html">2014-08-16 16:07:59</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140815_062550.html">2014-08-15 06:25:50</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140510_160500.html">2014-05-10 16:05:00</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140504_093008.html">2014-05-04 09:30:08</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140427_080418.html">2014-04-27 08:04:18</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140407_071728.html">2014-04-07 07:17:28</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140303_145931.html">2014-03-03 14:59:31</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140215_190539.html">2014-02-15 19:05:39</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140214_161636.html">2014-02-14 16:16:36</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140205_153223.html">2014-02-05 15:32:23</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140203_111750.html">2014-02-03 11:17:50</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140127_102158.html">2014-01-27 10:21:58</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140125_023026.html">2014-01-25 02:30:26</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140124_213753.html">2014-01-24 21:37:53</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140124_005326.html">2014-01-24 00:53:26</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20140114_201839.html">2014-01-14 20:18:39</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131230_140730.html">2013-12-30 14:07:30</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131221_073313.html">2013-12-21 07:33:13</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131213_183427.html">2013-12-13 18:34:27</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131211_130000.html">2013-12-11 13:00:00</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131211_120000.html">2013-12-11 12:00:00</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131124_045454.html">2013-11-24 04:54:54</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131120_024122.html">2013-11-20 02:41:22</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131118_124040.html">2013-11-18 12:40:40</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131118_003252.html">2013-11-18 00:32:52</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131116_175813.html">2013-11-16 17:58:13</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131116_065747.html">2013-11-16 06:57:47</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131111_165708.html">2013-11-11 16:57:08</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131104_044818.html">2013-11-04 04:48:18</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20131101_144040.html">2013-11-01 14:40:40</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20130803_141121.html">2013-08-03 14:11:21</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20130508_015839.html">2013-05-08 01:58:39</a></li>
+<li><a href="http://icecube.wisc.edu/~hitspool/SNALERT_20130403_061113.html">2013-04-03 06:11:13</a></li>
+  </ul>
+ </div>
+</div>
+</html>
+</body>

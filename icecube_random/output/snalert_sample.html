@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HitSpool SNALERT 20140816_160759</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="hsanastyle.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+  <style>
+  body {
+      position: relative; 
+  }
+  #section1 {padding-top:50px;height:100%;color: #ffff;}
+  #section2 {padding-top:50px;height:100%;color: #ffff;}
+  #section3 {padding-top:50px;height:100%;color: #ffff;}
+  #section4 {padding-top:50px;height:100%;color: #ffff;}
+  </style>
+</head>
+<body data-spy="scroll" data-target=".navbar" data-offset="50">
+
+<div class="container">
+<!-- 
+<div class="jumbotron">
+   <h2>SNALERT 20140816_160759</h2>
+    <p>Results from the Automated Processing</p>
+</div>
+ -->
+
+
+<nav class="navbar navbar-inverse navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">SNALERT 20140816_160759</a>
+    </div>
+    <div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav">
+	  <!--<li class="active"><a href="#">Home</a></li>-->
+	  	  <li><a href="#section1">Data Location</a></li>
+          <li><a href="#section2">Significances</a></li>
+          <li><a href="#section3">Fast Flux Analysis</a></li>
+          <li><a href="#section4">Lightcurves</a></li>
+	  <li><a href="#section5">Hit Maps</a> </li>
+        </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="../main/main.html"><span class="glyphicon glyphicon-home"></span> Main Page </a></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<div id="section1" class="container-fluid">
+<div class="panel panel-default">
+  <div class="panel-heading">
+  	<h1>Data Location</h1>
+  </div>
+  </div>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+  	<table class="table">
+            <thead>
+              <tr>
+                <th> Data Type</th>
+                <th> Location</th>
+                <th> Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td> .i3 files</td>
+                <td> /data/ana/Supernova/Hitspool/SNLERT_20140816_160759/I3Files/</td>
+                <td> 3 Levels: rawdata, triggered, subthreshold </td>
+              </tr>
+               <tr>
+                <td> Hittables </td>
+                <td> /data/ana/Supernova/Hitspool/SNLERT_20140816_160759/HitTables/</td>
+                <td> A time-sorted hdf5 list of all hits </td>
+              </tr>
+              <tr>
+                <td> 1ms Scalers </td>
+                <td> /data/ana/Supernova/Hitspool/SNALERT_20140816_160759/HitTables/SNALERT_20140816_160759_hitspool_subthreshold_1msSCALERS.txt</td>
+                <td> A simple text file containing htis in 1 ms binning for multiple hit groups.</td>
+              </tr>
+            </tbody>
+          </table>
+  </div>
+
+
+
+
+<div id="section2" class="container-fluid">
+<div class="panel panel-default">
+  <div class="panel-heading">
+  	<h1>Significances &xi;</h1>
+</div>
+</div>
+<object data="http://convey.icecube.wisc.edu/data/ana/Supernova/Hitspool/SNALERT_20140816_160759/Summary/sigsummary.html" width="100%" height="400"></object>
+</div>
+
+
+
+<div id="section3" class="container-fluid">
+<div class="panel panel-default">
+  <div class="panel-heading">
+  <h1>Fast Flux Analysis</h1>
+</div>
+</div>
+<p>For &xi;> 20 a fast flux analysis is performed. Otherwise, a test-page will be displayed</p>
+<p>The detailed plots of the fast flux analysis can be found <a href="../hs_sn/hsfastanalysistestpage.html">here</a></p>
+<object data="../hs_sn/fitparameter_table_test.html" width="100%" height="400"></object>
+</div>
+
+
+
+
+<div id="section4" class="container-fluid">
+<div class="panel panel-default">
+  <div class="panel-heading">
+<h1>Lightcurves</h1>
+</div>
+</div>
+<p>We show six different binnings of the data (1 ms, 2ms, 500 ms, 1.5 s, 4.0 s and 10 s). The binning in which SNDAQ triggered the alert is underlined in red.</p>
+
+<h3> All hits</h3>
+
+<p><img class="img-responsive"class="img-responsive"  src="http://convey.icecube.wisc.edu/data/ana/Supernova/Hitspool/SNALERT_20140816_160759/Lightcurves/20140816_160759_lightcurves_hitspool_nodeadtime.png" Alt="HitSpool LightcurvHitSpool Lightcurve Plots" LIGN=absmiddle></p>
+
+<h3>Deadtime applied to the hit series of each DOM and compared to SNDAQ scalers</h3>
+
+<p><img class="img-responsive"class="img-responsive"  src="http://convey.icecube.wisc.edu/data/ana/Supernova/Hitspool/SNALERT_20140816_160759/Lightcurves/20140816_160759_lightcurves_hitspool_sndaq_deadtime.png" Alt="HitSpool Lightcurve Plots" LIGN=absmiddle></p>
+
+<h3>Trigger hits subtracted additinally to deadtime and compared to deadtime only hitspool data<h3>
+
+
+<p><img class="img-responsive"class="img-responsive"  src="http://convey.icecube.wisc.edu/data/ana/Supernova/Hitspool/SNALERT_20140816_160759/Lightcurves/20140816_160759_lightcurves_hitspool_deadtime_notrig.png" Alt="HitSpool Lightcurve Plots" LIGN=absmiddle></p>
+
+<h3>Subtrigger correction added and compared to only deadtime and triggger correction</h3>
+
+<p><img class="img-responsive"class="img-responsive"  src="http://convey.icecube.wisc.edu/data/ana/Supernova/Hitspool/SNALERT_20140816_160759/Lightcurves/20140816_160759_lightcurves_hitspool_deadtime_notrig_nosubtrig.png" Alt="HitSpool Lightcurve Plots" LIGN=absmiddle></p>
+</div>
+<div id="section5" class="container-fluid">
+<div class="panel panel-default">
+  <div class="panel-heading">
+  <h1>Hit Maps</h1>
+</div>
+</div> 
+<div class="panel panel-default">
+  <div class="panel-heading">
+<h3> All hits </h3>
+</div>
+</div> 
+<p><img class="img-responsive"class="img-responsive"  src="http://convey.icecube.wisc.edu/data/ana/Supernova/Hitspool/SNALERT_20140816_160759/HitMaps/SNALERT_20140816_160759_rebinned_HitMap_100DOMs_500ms_bin_ichub_01_70_allhits.gif" height='70%' width='70%' Alt="HitSpool HitMap GIF" LIGN=absmiddle></p>
+
+<div class="panel panel-default">
+  <div class="panel-heading">
+<h3> Cleaned hits </h3>
+</div>
+</div>
+<p><img class="img-responsive"class="img-responsive"  src="http://convey.icecube.wisc.edu/data/ana/Supernova/Hitspool/SNALERT_20140816_160759/HitMaps/SNALERT_20140816_160759_rebinned_HitMap_100DOMs_500ms_bin_ichub_01_70_cleanedhits.gif" height='70%' width='70%' Alt="HitSpool HitMap GIF" LIGN=absmiddle></p>
+</div>
+</div>
+
+<footer class="container-fluid text-center">
+  <p><script language="Javascript">
+document.write("This page was last modified on: " + document.lastModified +"");
+</SCRIPT></p>
+</footer>
+
+<!-- 
+<script>
+$(document).ready(function(){
+  // Initialize Tooltip
+  $('[data-toggle="tooltip"]').tooltip(); 
+  
+  // Add smooth scrolling to all links in navbar + footer link
+  $(".navbar a, footer a[href='#myPage']").on('click', function(event) {
+
+    // Prevent default anchor click behavior
+    event.preventDefault();
+
+    // Store hash
+    var hash = this.hash;
+    // Using jQuery's animate() method to add smooth page scroll
+    // The optional number (900) specifies the number of milliseconds it takes to scroll to the specified area
+    $('html, body').animate({
+      scrollTop: $(hash).offset().top
+    }, 900, function(){
+   
+      // Add hash (#) to URL when done scrolling (default click behavior)
+      window.location.hash = hash;
+    });
+  });
+})
+</script>
+-->
+
+</body>
+</html>

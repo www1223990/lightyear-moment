@@ -1,0 +1,3 @@
+source,polls,http_status_counts,http_200_rate,failed_polls,request_latency_s,poll_interval_s,latest_observation_age_s,first_latest_time_tag_utc,final_latest_time_tag_utc,errors
+GOES18_XRSB,29,"{""200"": 29}",1.0,0,"{""min"": 0.44, ""median"": 0.473, ""max"": 2.665, ""mean"": 0.5841724137931036}","{""min"": 31.0, ""median"": 31.0, ""max"": 33.0}","{""min"": 144.257, ""median"": 228.208, ""max"": 261.454, ""final"": 214.501}",2026-12-24T03:38:00Z,2026-12-24T03:53:00Z,[]
+GOES19_XRSB,29,"{""200"": 29}",1.0,0,"{""min"": 0.409, ""median"": 0.453, ""max"": 0.603, ""mean"": 0.46375862068965523}","{""min"": 31.0, ""median"": 31.0, ""max"": 32.0}","{""min"": 158.197, ""median"": 237.806, ""max"": 275.001, ""final"": 275.001}",2026-12-24T03:38:00Z,2026-12-24T03:52:00Z,[]

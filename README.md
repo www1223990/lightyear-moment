@@ -124,6 +124,14 @@ python -m lightyear_moment generate \
 # TOML 配置默认值 + 批处理任务（支持 --resume 跳过已完成任务）
 python -m lightyear_moment batch --config examples/batch.toml --resume
 
+# 第五阶段统一多源持久状态接口（8 个真实来源：NMDB 三站 / GOES 两星 / Parkes 两星 / IceCube ODF）
+python -m lightyear_moment multisource --list-sources
+python -m lightyear_moment multisource \
+  --source NMDB_OULU --start 2026-12-17T03:00:00Z --end 2026-12-24T04:09:00Z \
+  --count 100 --state-dir .cache/ms_state \
+  --out outputs/phase5_nmdb_oulu_100.txt --report reports/phase5_nmdb_oulu_100.json
+python scripts/verify_multisource_integration.py   # 八源真实数据冒烟验证与报告
+
 # 打包分发
 python scripts/build_dist.py --all   # wheel + sdist + PyInstaller 单文件 exe（输出到 dist/）
 docker build -t lightyear-moment .   # 可选容器镜像
@@ -152,7 +160,8 @@ lightyear-moment/
 ├─ docs/
 │  ├─ architecture.md
 │  ├─ data_sources.md
-│  └─ honesty_boundaries.md
+│  ├─ honesty_boundaries.md
+│  └─ phase5_integration.md     # 第五阶段多源统一接入说明与诚实边界
 ├─ lightyear_moment/            # 主包（v1.0.0）
 │  ├─ config.py                 # 路径、受保护产物哈希、v1 域分离标签
 │  ├─ cli.py                    # lightyear-moment / python -m 入口
@@ -164,6 +173,7 @@ lightyear-moment/
 │  ├─ automation.py             # 高层自动任务 run_job：联网查找→校验→生成→输出文件夹
 │  ├─ compat_pulsar_entropy.py  # 旧包名兼容注册
 │  ├─ sources/                  # PSRFITS / .fil / SigMF / merge / registry / online（联网优先查询 CSIRO DAP）
+│  ├─ multisource/              # 第五阶段统一多源持久状态接口（NMDB/GOES/Parkes/IceCube + ODF 解析）
 │  ├─ timeaxis/                 # 时间/长度切片
 │  ├─ core/                     # purify / whiten / map_digits
 │  └─ validators/               # 十进制随机性验证套件与双样本比较
@@ -172,11 +182,14 @@ lightyear-moment/
 │  ├─ data/downloads/           # 第二颗真实脉冲星 J1022+1001 原始观测
 │  ├─ outputs/                  # 历史受保护输出（原路径不变）
 │  └─ reports/                  # 历史受保护报告（原路径不变）
-├─ tests/                       # 96 项 unittest（原 62 项 + 仓库化/兼容/加固/星表/扩展/在线自动任务测试）
+├─ phase4/                      # 云主机阶段四快照（五源原始数据/状态/输出/日志/报告）
+├─ icecube_random/              # 云主机 IceCube ODF 代码、真实原始文件与历史输出/报告
+├─ audit/                       # 第五阶段前置审计表、证据、脚本与 reports/ 中文报告
+├─ tests/                       # 104 项 unittest（含新增多源接口 8 项测试）
 ├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf` + 元数据型 provenance sidecar
 ├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
-├─ reports/                     # 公开报告树（含 release_demo 报告与 repo_manifest.json）
-├─ scripts/                     # build_repo_manifest.py / verify_observations.py / build_dist.py
+├─ reports/                     # 公开报告树（含 release_demo 报告、phase5 多源验证与 repo_manifest.json）
+├─ scripts/                     # build_repo_manifest.py / verify_observations.py / verify_multisource_integration.py / build_dist.py
 ├─ examples/                    # TOML 配置与批处理示例
 ├─ legacy/stage0/               # 阶段 0 实验脚本与辅助 CSV 的只读归档
 ```

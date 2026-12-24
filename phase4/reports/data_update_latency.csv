@@ -1,0 +1,25 @@
+dataset,metric,samples,min_s,median_s,max_s,notes
+NMDB_NEST_OULU_24h_original,latest_observation_to_download_s,1,2512.931,2512.931,2512.931,download_utc=2026-12-24T03:41:52Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_OULU_24h_revised_original,latest_observation_to_download_s,1,2513.995,2513.995,2513.995,download_utc=2026-12-24T03:41:53Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_OULU_7d_original,latest_observation_to_download_s,1,2511.521,2511.521,2511.521,download_utc=2026-12-24T03:41:51Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_NAIN_24h_original,latest_observation_to_download_s,1,2516.302,2516.302,2516.302,download_utc=2026-12-24T03:41:56Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_NAIN_24h_revised_original,latest_observation_to_download_s,1,2517.091,2517.091,2517.091,download_utc=2026-12-24T03:41:57Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_NAIN_7d_original,latest_observation_to_download_s,1,2514.989,2514.989,2514.989,download_utc=2026-12-24T03:41:54Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_APTY_24h_original,latest_observation_to_download_s,1,2519.538,2519.538,2519.538,download_utc=2026-12-24T03:41:59Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_APTY_24h_revised_original,latest_observation_to_download_s,1,2520.376,2520.376,2520.376,download_utc=2026-12-24T03:42:00Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_NEST_APTY_7d_original,latest_observation_to_download_s,1,2518.521,2518.521,2518.521,download_utc=2026-12-24T03:41:58Z; latest_obs=2026-12-24T03:00:00Z
+NMDB_realtime_OULU,http_request_latency_s,59,0.713,0.862,1.465,polling_log all stations share HTTP latency
+NMDB_realtime_OULU,new_observation_first_seen_age_s,28,131.191,145.099,161.131,observation timestamp to first poll that delivered it
+NMDB_realtime_OULU,latest_observation_age_at_poll_s,59,131.0,160.0,190.0,request time minus latest observation timestamp in each poll
+NMDB_realtime_NAIN,http_request_latency_s,59,0.713,0.862,1.465,polling_log all stations share HTTP latency
+NMDB_realtime_NAIN,new_observation_first_seen_age_s,26,198.224,241.872,260.701,observation timestamp to first poll that delivered it
+NMDB_realtime_NAIN,latest_observation_age_at_poll_s,59,198.0,256.0,289.0,request time minus latest observation timestamp in each poll
+NMDB_realtime_APTY,http_request_latency_s,59,0.713,0.862,1.465,polling_log all stations share HTTP latency
+NMDB_realtime_APTY,new_observation_first_seen_age_s,28,111.168,127.13749999999999,140.701,observation timestamp to first poll that delivered it
+NMDB_realtime_APTY,latest_observation_age_at_poll_s,59,111.0,140.0,169.0,request time minus latest observation timestamp in each poll
+GOES_SWPC_swpc_goes18_primary_xrays_7day.json,latest_time_tag_to_file_mtime_s,1,228.586632,228.586632,228.586632,mtime=2026-12-24T03:39:48Z; latest=2026-12-24T03:36:00Z
+GOES_SWPC_swpc_goes19_secondary_xrays_7day.json,latest_time_tag_to_file_mtime_s,1,230.873814,230.873814,230.873814,mtime=2026-12-24T03:39:50Z; latest=2026-12-24T03:36:00Z
+GOES_SWPC_request_GOES18_XRSB,http_request_latency_s,29,0.44,0.473,2.665,HTTP200=1.0
+GOES_SWPC_request_GOES18_XRSB,latest_observation_age_at_poll_s,29,144.257,228.208,261.454,final_latest=2026-12-24T03:53:00Z
+GOES_SWPC_request_GOES19_XRSB,http_request_latency_s,29,0.409,0.453,0.603,HTTP200=1.0
+GOES_SWPC_request_GOES19_XRSB,latest_observation_age_at_poll_s,29,158.197,237.806,275.001,final_latest=2026-12-24T03:52:00Z

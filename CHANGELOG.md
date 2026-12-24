@@ -2,6 +2,25 @@
 
 All notable changes to **光年一瞬 / Lightyear Moment** are recorded here.
 
+## [Unreleased] — 2026-12-24
+
+### Added — fifth-stage multi-source integration
+
+- Imported cloud-hosted snapshots without overwriting existing files: `phase4/` (stateful five-source experiment), `icecube_random/` (real ODF files, parser/code and historical outputs), and `audit/` (fifth-stage asset/accessibility/quality audit tables, evidence, scripts and `audit/reports/`).
+- Added `lightyear_moment/multisource/` implementing one persistent-state interface over 8 audited real sources: NMDB OULU/APTY/NAIN, GOES-18/19 XRS-B, Parkes J0437/J1022 PSRFITS, and IceCube ODF q/t events.
+- Added per-source durable state (`state_version=4`): monotonic 64-bit block counter, pending raw/whitened bytes, processed identity set, segment records, input/output accounting; supports migration from cloud phase4 `state_version=3` state.
+- Exact identity deduplication: UTC timestamps for 1-minute time series; PSRFITS file SHA-256 + SUBINT row; IceCube file SHA-256 + event index + real start tick. No interpolation, gap fill, or repeated-input padding.
+- Added `InsufficientSourceData` rejection that leaves committed state untouched and logs exact batch counts; out-of-order new observations are rejected.
+- Added CLI command `python -m lightyear_moment multisource` (`--list-sources`, `--source`, `--start`, `--end`, `--count`, `--ingest-only`, `--state-dir`, `--out`, `--report`).
+- Added `tests/test_multisource.py` (8 tests) and `scripts/verify_multisource_integration.py`; real-data verification report at `reports/phase5_multisource_verification.json`.
+- Added `docs/phase5_integration.md` and `audit/README.md`.
+
+### Preserved
+
+- `sha256_counter_whiten_v2` block formula and `generate_dice` rejection mapping are unchanged; local pulsar pipeline v1 domain label remains `lightyear-moment:v1:whiten:sha256-ctr`.
+- Multi-source state uses the legacy cloud v2 domain label explicitly so cloud counters remain continuous and the 1000-digit `NMDB_OULU` phase4 output is reproduced byte-for-byte.
+- No changes to sealed historical outputs/reports or protected artifact hashes; 84 duplicate groups remain untouched.
+
 ## [1.0.0] — 2026-12-23
 
 Consolidates stages 0–3 into a clean, transferable, release-ready repository.

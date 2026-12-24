@@ -1,0 +1,20 @@
+{
+  "file": "raw/test-data/geometry.odf",
+  "size_bytes": 175360,
+  "sha256": "58d22dadb9f2b559554881171a2336a7011cf2a93ce747c7553504747dc83774",
+  "dom_records": 5480,
+  "unique_strings": 86,
+  "x_range_m": [
+    -571.195983886718,
+    604.3400268554681
+  ],
+  "y_range_m": [
+    -521.2819824218747,
+    549.2440185546875
+  ],
+  "z_range_m": [
+    -513.619995117187,
+    1950.0799560546857
+  ],
+  "note": "Geometry file describes DOM (string, om) -> x,y,z in metres. Observed DOM counts for each observation file below are counted as distinct quantized hit coordinates (0.01 m) because detector geometry changed across years and the 2013 hit coordinates do not all coincide with this test-data geometry file."
+}

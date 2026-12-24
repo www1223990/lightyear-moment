@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-24T03:54:32Z",
+  "files": {
+    "swpc_goes18_primary_xrays_7day.json": {
+      "path": "GOES/raw/swpc_goes18_primary_xrays_7day.json",
+      "bytes": 4601745,
+      "sha256": "7b7187b8acc74e4288188475ccad57b4c60441088645eadb974c2d6d1dbfa8dd",
+      "mtime_utc": "2026-12-24T03:39:48Z",
+      "xfactor_rows": 20154,
+      "xrsb_rows": 10077,
+      "first_time_tag_utc": "2026-12-17T03:39:00Z",
+      "last_time_tag_utc": "2026-12-24T03:36:00Z",
+      "file_mtime_minus_last_observation_s": 228.586632
+    },
+    "swpc_goes19_secondary_xrays_7day.json": {
+      "path": "GOES/raw/swpc_goes19_secondary_xrays_7day.json",
+      "bytes": 4489140,
+      "sha256": "c27bee3d17321832ecf61a32daf24297b34097c4139696d5e18174284d75607f",
+      "mtime_utc": "2026-12-24T03:39:50Z",
+      "xfactor_rows": 20152,
+      "xrsb_rows": 10076,
+      "first_time_tag_utc": "2026-12-17T03:39:00Z",
+      "last_time_tag_utc": "2026-12-24T03:36:00Z",
+      "file_mtime_minus_last_observation_s": 230.873814
+    }
+  }
+}

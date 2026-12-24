@@ -1,0 +1,22 @@
+{
+  "g18_products": {
+    "status": 200,
+    "data_length": 0,
+    "sample": "[]"
+  },
+  "g19_products": {
+    "status": 200,
+    "data_length": 0,
+    "sample": "[]"
+  },
+  "g18_s3": {
+    "status": 200,
+    "s3_key_count": 0,
+    "keys": []
+  },
+  "g19_s3": {
+    "status": 200,
+    "s3_key_count": 0,
+    "keys": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "retrieved_at_utc": "2026-12-24T01:27:02Z",
+  "source_portal": "https://icecube.umd.edu/PublicData/",
+  "downloads": [
+    {
+      "file": "raw/test-data.tgz",
+      "url": "https://icecube.umd.edu/PublicData/data/test-data.tgz",
+      "size_bytes": 9118372,
+      "sha256": "64f85e5a3d199b3cea5ac01925aa1e4d01f9a3bc9f0db866eb19088f3408a367"
+    },
+    {
+      "file": "raw/odf_tools.tgz",
+      "url": "https://icecube.umd.edu/PublicData/data/odf_tools.tgz",
+      "size_bytes": 6252,
+      "sha256": "ff9e53144ea7768cf572f6bfd2caf25dc164a2ea05285c3c429ad89fab7af227"
+    },
+    {
+      "file": "raw/LargeNChSample_122252.odf.gz",
+      "url": "https://icecube.umd.edu/PublicData/data/LargeNChSample_122252.odf.gz",
+      "size_bytes": 28203163,
+      "sha256": "f3886f083596e3c2cd541ff7786bd5ac8a0d6d760acec42b777ce385d3e6ba60"
+    },
+    {
+      "file": "raw/neutrinos_run_121585.odf.gz",
+      "url": "https://icecube.umd.edu/PublicData/data/neutrinos_run_121585.odf.gz",
+      "size_bytes": 233982,
+      "sha256": "4e380dd9400a53b9d35c7f601036f7a50f0fe925d03a1b120ce1647c2d4a4966"
+    }
+  ]
+}

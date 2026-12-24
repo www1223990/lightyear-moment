@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>HitSpool Summary Pages</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="../main/hsanastyle.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+</head>
+
+
+<body data-spy="scroll" data-target=".navbar" data-offset="50">
+
+<div class="container"> 
+
+<nav class="navbar navbar-inverse navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle navbar-link" data-toggle="collapse" data-target="#myNavbar">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>                        
+          <span class="icon-bar"></span>                        
+
+      </button>
+      <a class="navbar-brand" href="#">About Us</a>
+    </div>
+    <div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav">
+          <li><a href="#section1">HsProcessSuite</a></li>
+          <li><a href="#section2">Sn2msHTML</a></li>
+          <li><a href="#section3"l>Fast Analysis Test Page</a></li>
+          <li><a href="#section4">HsHeseProcess</a></li>
+		  <li><a href="#section5">HsAnaHTML</a></li>
+        </ul>
+      <ul class="nav navbar-nav navbar-right navbar-link">
+        <li><a href="../main/main.html"><span class="glyphicon glyphicon-home"></span> Main Page</a></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+This page documents the software side of the various prject hosted here as well as the production code of the page itself.
+
+<div id="section1" class="container-fluid">
+  <h2>HitSpooling for Supernova Alerts (HsProcessSuite)</h2>
+  <p>The processing of hitspool data for supernova alerts is split into three levels: LowLevel, HighLEvel and AnaLevel. Source code of the automated processing tool 
+  can be found as <b>HsProcessSuite</b> in <a href="http://code.icecube.wisc.edu/svn/sandbox/dheereman/HitSpoolAna/HsProcessSuite/"> my sandbox</a> .The various services are
+  explained in the code and as an overview also <a href=""https://drive.google.com/open?id=0BzuWztHREUXzLUppUWpIbllHVlE>in this GDrive folder</a>.</p>
+     <div style="text-align:center">
+  <img src="../graphics/HsProcessSuite.png" class="img-responsive" style=""width:50%;height:50%"></img>
+	</div>
+<p> The above graphic explains the structure of the worker scripts that run the automated processing of hitspool data. Columns from left to right represent one processing level. These levels are 
+also managed in three different <b>DAGMan jobs</b> on the condor cluster.</p>
+
+<p> New data in the DHW is automatically detected through a scheduled cronjob on the submitter note. The wrapper routine for processing new data is <b>HsProcessSuite.py</b></p>
+  <div style="text-align:center">
+  <img src="../graphics/HsProcessSuite2.png" class="img-responsive" style=""width:50%;height:50%"></img>	
+ </div>
+ 
+ <p>The wrapper script (HsProcessSuite.py) handles all three processing levels. It submits the processing jobs to the cluster with the help of DAGMan, a tool to facilitate multiple job management. The sructure of the 
+ DAGMan scripts is shown in the figure below.</p>
+ <div style="text-align:center">
+  <img src="../graphics/AutomatedHitSpoolProcessing_dagmans.png" class="img-responsive" style=""width:50%;height:50%"></img>	
+ </div>
+</div>
+
+
+<div id="section2" class="container-fluid">
+  <h2>Sn2ms fast scaler data processing (Sn2msHTML)</h2>
+   <p> 	The 2ms scaler data is sent North via RUDICS in case of a supernova cadidate trigger with &xi; > 7.6. This stream is fast because RUDICS has a 14/7 conncetion to the north. The limitation is  bandwith and 
+	thus the 90000 scaler entries ([-30s, +60] around trigger time in 2ms wide bins) are sometimes chunked up in smaller peaces.
+	The source code fo rdealing with these and producing the plots is in <a href="http://code.icecube.wisc.edu/svn/sandbox/dheereman/Sn2msHTML/"> my sandbox</a>.
+	</p>
+	<div style="text-align:center">
+  <img src="../graphics/Sn2msHTML.png" class="img-responsive" style=""width:50%;height:50%"></img>	
+ </div>	
+</div>
+
+<div id="section3" class="container-fluid">
+<h2>Hitspool data fast analysis for supernova (HsAnaSuite) </h2>
+ <a href=../hs_sn/FastAnalysisTestPage-Explained.html><h5 class=" glyphicon 	glyphicon-link">  Fast Analysis Test Page Explained</h5></a>
+ <p> <a href="http://code.icecube.wisc.edu/svn/sandbox/dheereman/HitSpoolAna/HsAnaSuite/">And here is the code</a> </p>
+</div>
+
+
+
+<div id="section4" class="container-fluid">
+  <h2>HitSpooling for HESE (HsHeseProcess)</h2>
+   <p> 	In great parallelism to the HsProcessSuite, hitspooling data for hese events is processed entirely the same until 
+   after the HighLEvel processing step (left and right column in the worker scripts figure above). 
+   <a href="http://code.icecube.wisc.edu/svn/sandbox/dheereman/HitSpoolAna/HsHeseProcess">Here is the source code</a>.
+	</p>
+		<div style="text-align:center">
+  <img src="../graphics/HsHeseProcess2_1.jpg" class="img-responsive" style=""width:50%;height:50%"></img>	
+ </div>	
+</div>
+
+
+<div id="section5" class="container-fluid">
+  <h2>Webpage Production (HsAnaHTML)</h2>
+   <p> 	All these pages, main and details pages, are created by code located in the
+   <a href="http://code.icecube.wisc.edu/svn/sandbox/dheereman/HsAnaHTML"> HsAnaHTML project</a>. The project structure is shon in the following graphic. 
+	</p>
+		<div style="text-align:center">
+  <img src="../graphics/HsAnaHTML1.png" class="img-responsive" style=""width:50%;height:50%"></img>	
+ </div>		
+ <p> The page is updated via a wrapper script that combines the various sub script that  build the html pages. </p>
+	<div style="text-align:center">
+  <img src="../graphics/HsAnaHTML.png" class="img-responsive" style=""width:50%;height:50%"></img>	
+ </div>		
+</div>
+
+
+
+
+</div>
+<footer class="container-fluid text-center">
+  <p><script language="Javascript">
+document.write("This page was last modified on: " + document.lastModified +"");
+</SCRIPT></p>
+</footer>
+</div>
+</body>
+</html>

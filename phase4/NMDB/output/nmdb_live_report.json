@@ -1,0 +1,178 @@
+{
+  "created_utc": "2026-12-24T04:11:59Z",
+  "run_start_utc": "2026-12-24T03:41:30Z",
+  "baseline_captured_utc": "2026-12-24T03:41:30Z",
+  "state_updated_utc": "2026-12-24T04:11:48Z",
+  "polls_completed_total": 59,
+  "polls_in_log": 59,
+  "http_status_counts": {
+    "200": 59
+  },
+  "http_200_rate": 1.0,
+  "request_latency_s": {
+    "min": 0.713,
+    "median": 0.862,
+    "max": 1.465,
+    "mean": 0.9128305084745763
+  },
+  "actual_monitoring_seconds_first_to_last_request": 1797.0,
+  "request_interval_s": {
+    "min": 30.0,
+    "median": 31.0,
+    "max": 33.0,
+    "mean": 30.982758620689655
+  },
+  "baseline_definition": "complete rolling-hour snapshot at first launch; all rows origin=baseline; historical",
+  "new_definition": "observation timestamp strictly > run_start_utc and never seen before (baseline or new); origin=new",
+  "old_definition": "rows downloaded again that are in baseline/new or timestamp <= run_start_utc; counted, never appended",
+  "sessions_recorded_in_state": [
+    {
+      "session_id": "S1_20261224",
+      "started_utc": "2026-12-24T03:41:30Z",
+      "duration_minutes_target": 45.0,
+      "interval_seconds": 30,
+      "polls_completed": 59,
+      "http_200": 59,
+      "new_rows": {
+        "OULU": 28,
+        "NAIN": 26,
+        "APTY": 28
+      },
+      "old_rows_downloaded": {
+        "OULU": 4043,
+        "NAIN": 3952,
+        "APTY": 4063
+      },
+      "first_new_timestamp_utc": {
+        "OULU": "2026-12-24T03:42:00Z",
+        "NAIN": "2026-12-24T03:42:00Z",
+        "APTY": "2026-12-24T03:42:00Z"
+      },
+      "last_new_timestamp_utc": {
+        "OULU": "2026-12-24T04:09:00Z",
+        "NAIN": "2026-12-24T04:07:00Z",
+        "APTY": "2026-12-24T04:09:00Z"
+      },
+      "ended_utc": "2026-12-24T04:11:48Z",
+      "actual_duration_seconds": 1817.969,
+      "stopped_by_signal": true
+    }
+  ],
+  "stations": {
+    "OULU": {
+      "baseline_rows": 69,
+      "baseline_duplicate_timestamps": 0,
+      "baseline_first_timestamp_utc": "2026-12-24T02:31:00Z",
+      "baseline_last_timestamp_utc": "2026-12-24T03:39:00Z",
+      "baseline_non_60s_gaps": 0,
+      "baseline_values_distinct": 69,
+      "new_rows": 28,
+      "new_duplicate_timestamps": 0,
+      "new_first_timestamp_utc": "2026-12-24T03:42:00Z",
+      "new_last_timestamp_utc": "2026-12-24T04:09:00Z",
+      "new_non_60s_gaps": 0,
+      "new_values_distinct": 28,
+      "polls_with_new": 28,
+      "max_new_rows_in_single_poll": 1,
+      "new_rows_per_poll_distribution": {
+        "0": 31,
+        "1": 28
+      },
+      "repeated_old_rows_downloaded_total": 4043,
+      "repeated_old_rows_downloaded_min_max_per_poll": [
+        68,
+        69
+      ],
+      "latest_observation_age_s": {
+        "min": 131.0,
+        "median": 160.0,
+        "max": 190.0,
+        "final": 147.0
+      },
+      "new_row_first_seen_age_s": {
+        "min": 131.191,
+        "median": 145.099,
+        "max": 161.131
+      },
+      "estimated_minutes_covered_by_new": 28,
+      "new_per_hour_rate_observed": 56.09348914858097
+    },
+    "NAIN": {
+      "baseline_rows": 67,
+      "baseline_duplicate_timestamps": 0,
+      "baseline_first_timestamp_utc": "2026-12-24T02:31:00Z",
+      "baseline_last_timestamp_utc": "2026-12-24T03:37:00Z",
+      "baseline_non_60s_gaps": 0,
+      "baseline_values_distinct": 63,
+      "new_rows": 26,
+      "new_duplicate_timestamps": 0,
+      "new_first_timestamp_utc": "2026-12-24T03:42:00Z",
+      "new_last_timestamp_utc": "2026-12-24T04:07:00Z",
+      "new_non_60s_gaps": 0,
+      "new_values_distinct": 24,
+      "polls_with_new": 24,
+      "max_new_rows_in_single_poll": 2,
+      "new_rows_per_poll_distribution": {
+        "0": 35,
+        "1": 22,
+        "2": 2
+      },
+      "repeated_old_rows_downloaded_total": 3952,
+      "repeated_old_rows_downloaded_min_max_per_poll": [
+        66,
+        68
+      ],
+      "latest_observation_age_s": {
+        "min": 198.0,
+        "median": 256.0,
+        "max": 289.0,
+        "final": 267.0
+      },
+      "new_row_first_seen_age_s": {
+        "min": 198.224,
+        "median": 241.872,
+        "max": 260.701
+      },
+      "estimated_minutes_covered_by_new": 26,
+      "new_per_hour_rate_observed": 52.08681135225376
+    },
+    "APTY": {
+      "baseline_rows": 69,
+      "baseline_duplicate_timestamps": 0,
+      "baseline_first_timestamp_utc": "2026-12-24T02:31:00Z",
+      "baseline_last_timestamp_utc": "2026-12-24T03:39:00Z",
+      "baseline_non_60s_gaps": 0,
+      "baseline_values_distinct": 69,
+      "new_rows": 28,
+      "new_duplicate_timestamps": 0,
+      "new_first_timestamp_utc": "2026-12-24T03:42:00Z",
+      "new_last_timestamp_utc": "2026-12-24T04:09:00Z",
+      "new_non_60s_gaps": 0,
+      "new_values_distinct": 28,
+      "polls_with_new": 28,
+      "max_new_rows_in_single_poll": 1,
+      "new_rows_per_poll_distribution": {
+        "0": 31,
+        "1": 28
+      },
+      "repeated_old_rows_downloaded_total": 4063,
+      "repeated_old_rows_downloaded_min_max_per_poll": [
+        68,
+        70
+      ],
+      "latest_observation_age_s": {
+        "min": 111.0,
+        "median": 140.0,
+        "max": 169.0,
+        "final": 147.0
+      },
+      "new_row_first_seen_age_s": {
+        "min": 111.168,
+        "median": 127.13749999999999,
+        "max": 140.701
+      },
+      "estimated_minutes_covered_by_new": 28,
+      "new_per_hour_rate_observed": 56.09348914858097
+    }
+  }
+}

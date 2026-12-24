@@ -1,0 +1,69 @@
+{
+  "root": "/home/user/Doubao/chats/38461728159424770",
+  "generated_utc": "2026-12-24T04:39:24Z",
+  "scope": "all pre-existing project files under root, excluding audit/ deliverables and .tmp-tool-results; includes __pycache__/.pyc marked cache",
+  "file_count": 949,
+  "total_bytes": 188933351,
+  "by_top_project": {
+    "__pycache__": {
+      "files": 1,
+      "bytes": 20192
+    },
+    "data_raw": {
+      "files": 1,
+      "bytes": 9529920
+    },
+    "root": {
+      "files": 13,
+      "bytes": 18453903
+    },
+    "icecube_background_sources": {
+      "files": 34,
+      "bytes": 11464500
+    },
+    "icecube_random": {
+      "files": 73,
+      "bytes": 53399916
+    },
+    "multi_source_random": {
+      "files": 162,
+      "bytes": 35454199
+    },
+    "phase3": {
+      "files": 375,
+      "bytes": 32296153
+    },
+    "phase4": {
+      "files": 202,
+      "bytes": 16285026
+    },
+    "pulsar_entropy": {
+      "files": 88,
+      "bytes": 12029542
+    }
+  },
+  "by_role": {
+    "cache": 46,
+    "raw_or_input_data": 267,
+    "digits": 62,
+    "table_data": 84,
+    "documentation": 17,
+    "source_code": 108,
+    "figure": 28,
+    "json_report_or_state": 244,
+    "other": 20,
+    "source_page_or_evidence": 14,
+    "manifest": 4,
+    "log": 29,
+    "archive": 4,
+    "state": 22
+  },
+  "duplicate_groups": 84,
+  "duplicate_files": 179,
+  "significant_duplicate_notes": [
+    "NMDB Original and Revised Original 24h/7d CSVs are byte-identical within station/window (expected comparator duplicate, not independent data).",
+    "multi_source_random and phase3 share identical archived GOES/NMDB raw snapshots and some deterministic outputs.",
+    "icecube_random/output copies of hitspool HTML/publicdata pages duplicate icecube_background_sources/raw evidence.",
+    "phase3 and phase4 share analysis.py; phase3/phase4 raw GOES/NMDB window differs (different download time), so not identical."
+  ]
+}

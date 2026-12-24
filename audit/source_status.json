@@ -1,0 +1,438 @@
+{
+  "audit_title": "第五阶段前置任务：多源物理随机数生成器全面资产盘点与可用性审计",
+  "audit_root": "/home/user/Doubao/chats/38461728159424770",
+  "generated_utc": "2026-12-24T04:41:10Z",
+  "latest_probe_utc": "2026-12-24T04:29:43Z",
+  "project_scope": {
+    "pre_audit_file_count": 949,
+    "pre_audit_total_bytes": 188933351,
+    "duplicate_groups": 84,
+    "authoritative_latest_phase": "phase4",
+    "superseded_snapshots": [
+      "multi_source_random",
+      "phase3"
+    ]
+  },
+  "source_counts": {
+    "physical_source_families": 4,
+    "families": [
+      "Parkes PSRFITS pulsar observations",
+      "IceCube DOM ODF/SNDAQ products",
+      "NMDB neutron monitors",
+      "GOES XRS satellite products"
+    ],
+    "local_physical_data_product_sequences": 11,
+    "local_products_list": [
+      "PULSAR_J0437_PSRFITS",
+      "PULSAR_J1022_PSRFITS",
+      "ICECUBE_ODF_QT",
+      "ICECUBE_SNDAQ_ALARM",
+      "NMDB_OULU",
+      "NMDB_NAIN",
+      "NMDB_APTY",
+      "GOES18_XRSB",
+      "GOES19_XRSB",
+      "GOES18_XRSA",
+      "GOES19_XRSA"
+    ],
+    "physical_rows_including_pending_and_external": 31,
+    "classification_counts": {
+      "A": 3,
+      "B": 6,
+      "C": 3,
+      "D": 8,
+      "E": 11
+    },
+    "latest_unified_generate_from_source_sources": 5,
+    "latest_unified_sources": [
+      "NMDB_OULU",
+      "NMDB_NAIN",
+      "NMDB_APTY",
+      "GOES18_XRSB",
+      "GOES19_XRSB"
+    ]
+  },
+  "classification_definitions": {
+    "A": "可持续使用：公开、已完成接入，能够持续获得新观测，输出可验证。",
+    "B": "可使用的历史数据：真实物理观测，能公开下载，但只能使用已有历史记录或无法确认持续更新。",
+    "C": "有限使用：公开数据存在，但质量、缺失、处理层级或体量存在明显限制。",
+    "D": "备用来源：可下载，但当前不适合作为主要生成输入（事件级/强处理/被废弃通道等）。",
+    "E": "暂不可用：需要内部权限、服务器拒绝匿名访问、数据文件不存在，或目前无法取得有效数据。"
+  },
+  "sources": [
+    {
+      "source_id": "PULSAR_J0437_PSRFITS",
+      "source_name": "Parkes PSRFITS J0437-4715 (paf_241017_160822_B02.rf)",
+      "is_physical_data_source": "yes",
+      "current_class": "B",
+      "local_asset_status": "1 real .rf (9,529,920 B) + root stage0 and pulsar_entropy outputs/reports",
+      "continuous_update": "no continuous public stream; archive observations only",
+      "integrated_latest_interface": "no (separate pulsar_entropy/root stage0 pipeline)",
+      "notes": "Real observation; not timing residuals; 100000 dice output in root stage0; pulsar_entropy stage2/3 outputs are decimal 0–9."
+    },
+    {
+      "source_id": "PULSAR_J1022_PSRFITS",
+      "source_name": "Parkes PSRFITS J1022+1001 (paf_241013_233305_B01.rf)",
+      "is_physical_data_source": "yes",
+      "current_class": "B",
+      "local_asset_status": "1 real .rf (7,156,800 B) + provenance JSON; used in stage2 multi-source hash_mix 1000",
+      "continuous_update": "no continuous public stream; archive only",
+      "integrated_latest_interface": "no (separate pulsar_entropy pipeline; multi-source hash_mix only)",
+      "notes": "Only a 1000-symbol multi-source run exists in saved reports; no dedicated J1022 10000 run found."
+    },
+    {
+      "source_id": "PULSAR_PTD_II",
+      "source_name": "Parkes Transient Database II (PTD II)",
+      "is_physical_data_source": "yes",
+      "current_class": "B",
+      "local_asset_status": "absent: no file, code, download log or output found in latest project",
+      "continuous_update": "no (historical archive)",
+      "integrated_latest_interface": "no",
+      "notes": "Public historical candidate only; not actually used by current project; file-level download not verified."
+    },
+    {
+      "source_id": "PULSAR_PSR_J1745_3040",
+      "source_name": "PSR J1745-3040 data (any product)",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "absent: no filename/content match (J1745/1745-3040/1745−3040) in latest project",
+      "continuous_update": "unknown",
+      "integrated_latest_interface": "no",
+      "notes": "Must not claim it was used; no data or code evidence."
+    },
+    {
+      "source_id": "PULSAR_MJD50690",
+      "source_name": "MJD 50690 experiment data",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "absent: no file, code or log mentions MJD 50690",
+      "continuous_update": "unknown",
+      "integrated_latest_interface": "no",
+      "notes": "Could not confirm which product/archive was intended; no fabricated substitution."
+    },
+    {
+      "source_id": "PULSAR_1BIT_SEARCH",
+      "source_name": "1-bit search-mode pulsar data",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "absent: no file/code/log; parser supports PSRFITS and synthetic .fil/SigMF fixtures only",
+      "continuous_update": "no data obtained",
+      "integrated_latest_interface": "no",
+      "notes": "No basis to call any 1-bit data IQ baseband."
+    },
+    {
+      "source_id": "PULSAR_M2_MAPPING",
+      "source_name": "M2 3-bit packing mapping",
+      "is_physical_data_source": "no",
+      "current_class": "E",
+      "local_asset_status": "absent: no M2/mapping implementation or data found",
+      "continuous_update": "n/a",
+      "integrated_latest_interface": "no",
+      "notes": "Not an independent data source; listed because task requires checking it; no implementation evidence."
+    },
+    {
+      "source_id": "PULSAR_NANOGRAV_TIMING",
+      "source_name": "NANOGrav public timing data releases",
+      "is_physical_data_source": "yes",
+      "current_class": "B",
+      "local_asset_status": "absent: no local files, code or logs",
+      "continuous_update": "no (periodic data releases)",
+      "integrated_latest_interface": "no",
+      "notes": "Not actually used by this project; timing products would not fit raw-payload adapter without separate design."
+    },
+    {
+      "source_id": "PULSAR_EPTA_DR2",
+      "source_name": "EPTA Data Release 2",
+      "is_physical_data_source": "yes",
+      "current_class": "B",
+      "local_asset_status": "absent: no local files, code or logs",
+      "continuous_update": "no (data release)",
+      "integrated_latest_interface": "no",
+      "notes": "Not actually used by this project."
+    },
+    {
+      "source_id": "ICECUBE_ODF_QT",
+      "source_name": "IceCube PublicData ODF DOM hit q/t records",
+      "is_physical_data_source": "yes",
+      "current_class": "B",
+      "local_asset_status": "3 ODF files + parsed CSV/JSON + 1000/10000 dice outputs",
+      "continuous_update": "no (static public sample; small fraction of data)",
+      "integrated_latest_interface": "no (separate icecube_random adapter; not in phase4 generate_from_source)",
+      "notes": "Only LargeNChSample_122252 used for saved generation; test-data and neutrinos_run parsed for dataset stats."
+    },
+    {
+      "source_id": "ICECUBE_SNDAQ_ALARM",
+      "source_name": "IceCube public SNDAQ alarm_list.txt",
+      "is_physical_data_source": "yes",
+      "current_class": "C",
+      "local_asset_status": "1 public file 5,188,575 B + parsed 42,476 sn records + fallback outputs",
+      "continuous_update": "no (static 2008-09-03 to 2018-08-09 snapshot)",
+      "integrated_latest_interface": "no; fallback_generator only",
+      "notes": "Fallback outputs are explicitly labelled fallback, not SNDAQ 2ms/HitSpool results."
+    },
+    {
+      "source_id": "ICECUBE_SNDAQ_2MS",
+      "source_name": "SNDAQ 2 ms per-DOM scaler",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "0 files; dataset pages under convey.icecube.wisc.edu return 401",
+      "continuous_update": "not accessible anonymously",
+      "integrated_latest_interface": "no",
+      "notes": "Current audit re-confirmed HTTP 401 for dataset pages; 401 != public download."
+    },
+    {
+      "source_id": "ICECUBE_HITSPOOL_ALL",
+      "source_name": "HitSpool All Hits",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "0 raw hit files; only public HTML/README/PNG evidence",
+      "continuous_update": "not accessible anonymously",
+      "integrated_latest_interface": "no",
+      "notes": "No fabricated parser/results."
+    },
+    {
+      "source_id": "ICECUBE_HITSPOOL_DEADTIME",
+      "source_name": "HitSpool Deadtime Hits",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "0 files",
+      "continuous_update": "not accessible anonymously",
+      "integrated_latest_interface": "no",
+      "notes": "Not separately downloadable; described publicly, data internal."
+    },
+    {
+      "source_id": "ICECUBE_HITSPOOL_NOTRIG",
+      "source_name": "HitSpool NoTrig Hits",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "0 files",
+      "continuous_update": "not accessible anonymously",
+      "integrated_latest_interface": "no",
+      "notes": "Not separately downloadable."
+    },
+    {
+      "source_id": "ICECUBE_HITSPOOL_NOSUBTRIG",
+      "source_name": "HitSpool NoSubTrig Hits",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "0 files",
+      "continuous_update": "not accessible anonymously",
+      "integrated_latest_interface": "no",
+      "notes": "Not separately downloadable."
+    },
+    {
+      "source_id": "ICECUBE_ATWD_FADC",
+      "source_name": "IceCube raw ATWD/FADC waveforms",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "0 waveform files; ATWD manual link redirects to SSO",
+      "continuous_update": "not accessible anonymously",
+      "integrated_latest_interface": "no",
+      "notes": "ODF q/t is NOT raw waveform; do not conflate."
+    },
+    {
+      "source_id": "ICECUBE_HESE_12YR",
+      "source_name": "IceCube HESE 12-year data release",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "absent: page/DOI only; no file downloaded/used",
+      "continuous_update": "no (data release)",
+      "integrated_latest_interface": "no",
+      "notes": "Backup/event-level only; not suitable as current hit-level generator input."
+    },
+    {
+      "source_id": "ICECUBE_ICETRACKS_DR2",
+      "source_name": "IceTracks-DR2 (2008–2022 track events)",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "absent: page/DOI only; not downloaded/used",
+      "continuous_update": "no (data release)",
+      "integrated_latest_interface": "no",
+      "notes": "Backup only; no per-DOM q/t."
+    },
+    {
+      "source_id": "ICECUBE_ICECAT1",
+      "source_name": "ICECAT-1 IceCube Event Catalog of Alert Tracks",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "absent: page/DOI only; not downloaded/used",
+      "continuous_update": "no (catalog release)",
+      "integrated_latest_interface": "no",
+      "notes": "Backup only."
+    },
+    {
+      "source_id": "ICECUBE_GCN",
+      "source_name": "IceCube GCN real-time alerts (Gold/Bronze)",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "public GCN page snapshot; no live alert data files used by generator",
+      "continuous_update": "yes (real-time alerts, ~0.5–1 min latency per saved GCN page)",
+      "integrated_latest_interface": "no",
+      "notes": "Continuous but event-level only; cannot replace hit-level physical input."
+    },
+    {
+      "source_id": "NMDB_OULU",
+      "source_name": "NMDB OULU neutron monitor",
+      "is_physical_data_source": "yes",
+      "current_class": "A",
+      "local_asset_status": "24h/7d Original + 24h Revised + realtime baseline/new + phase4 outputs/state",
+      "continuous_update": "yes (current 04:27 UTC latest; ~157 s age; phase4 30-min session +28 new rows)",
+      "integrated_latest_interface": "yes (phase4 generate_from_source; independent state)",
+      "notes": "No missing minutes in 24h/7d; repeat excess 64%/87%; lag1 0.30/0.82; continuous counter state 0–1260."
+    },
+    {
+      "source_id": "NMDB_NAIN",
+      "source_name": "NMDB NAIN neutron monitor",
+      "is_physical_data_source": "yes",
+      "current_class": "C",
+      "local_asset_status": "24h/7d Original + 24h Revised + realtime baseline/new + phase4 outputs/state",
+      "continuous_update": "yes (current 04:25 UTC latest; ~277 s age; phase4 +26 new rows)",
+      "integrated_latest_interface": "yes (phase4; independent state)",
+      "notes": "Missing 10 min/24h (4 gaps) and 3982 min/7d (16 gaps, 17 segments); lag1 0.76/0.95; not interpolated; still continuously updating but quality-limited."
+    },
+    {
+      "source_id": "NMDB_APTY",
+      "source_name": "NMDB APTY neutron monitor",
+      "is_physical_data_source": "yes",
+      "current_class": "A",
+      "local_asset_status": "24h/7d Original + 24h Revised + realtime baseline/new + phase4 outputs/state",
+      "continuous_update": "yes (current 04:27 UTC latest; ~157 s age; phase4 +28 new rows)",
+      "integrated_latest_interface": "yes (phase4; independent state)",
+      "notes": "No missing minutes in 24h/7d; repeat excess 53%/81%; lag1 0.43/0.87; continuous counter state 0–1260."
+    },
+    {
+      "source_id": "NMDB_KIEL",
+      "source_name": "NMDB KIEL station",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "absent from current and saved realtime snapshots; no NEST historical file found",
+      "continuous_update": "no current realtime record observed",
+      "integrated_latest_interface": "no",
+      "notes": "KIEL2 is a different station code; do not substitute KIEL2 or other station for KIEL."
+    },
+    {
+      "source_id": "NMDB_KIEL2",
+      "source_name": "NMDB KIEL2 station",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "current realtime snapshot only; no dedicated historical/live CSV/state",
+      "continuous_update": "present now; long-term stability not tested in project",
+      "integrated_latest_interface": "no",
+      "notes": "Backup station candidate; distinct from KIEL; not integrated."
+    },
+    {
+      "source_id": "NMDB_OTHER_STATIONS",
+      "source_name": "NMDB other 27 stations in realtime snapshot (aggregate)",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "current 1-hour rolling snapshot only; not individually audited/integrated",
+      "continuous_update": "present in snapshot; individual continuity not tested",
+      "integrated_latest_interface": "no",
+      "notes": "Only aggregate count; OULU/NAIN/APTY/KIEL2 counted separately; do not treat all as vetted."
+    },
+    {
+      "source_id": "GOES18_XRSB",
+      "source_name": "GOES-18 XRS-B 0.1–0.8 nm (SWPC operational 1-min)",
+      "is_physical_data_source": "yes",
+      "current_class": "A",
+      "local_asset_status": "phase4 7-day JSON (4.6 MB) + 1-day 2026-12-24 JSON + parsed reports/outputs/state",
+      "continuous_update": "yes (current 7d latest 04:26 UTC, ~223 s age; phase4 poll 29/29 200)",
+      "integrated_latest_interface": "yes (phase4; GOES19 same adapter excludes invalid)",
+      "notes": "7d n=10077 valid=10077 zero=0 missing slot=1; lag1=0.992; 1-min product; 3-decimal? no, float flux."
+    },
+    {
+      "source_id": "GOES19_XRSB",
+      "source_name": "GOES-19 XRS-B 0.1–0.8 nm (SWPC operational 1-min)",
+      "is_physical_data_source": "yes",
+      "current_class": "C",
+      "local_asset_status": "phase4 7-day JSON (4.5 MB) + 1-day 2026-12-24 JSON + parsed reports/outputs/state",
+      "continuous_update": "yes (current 7d latest 04:27 UTC, ~163 s age; phase4 poll 29/29 200)",
+      "integrated_latest_interface": "yes (phase4; invalid/zero rows excluded, no interpolation)",
+      "notes": "7d rows=10076 valid=8641 zero=1435 (1434 flagged, 1 unflagged 2026-12-21T04:30Z); 6 gaps/7 segments; lag1=0.991."
+    },
+    {
+      "source_id": "GOES18_XRSA",
+      "source_name": "GOES-18 XRS-A 0.05–0.4 nm (SWPC operational 1-min)",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "multi_source_random parsed CSV and old outputs; not used in phase4 unified generator",
+      "continuous_update": "yes (same product)",
+      "integrated_latest_interface": "no (phase3/4 deliberately use XRS-B only)",
+      "notes": "7d clamp ~1e-9 ratio 45.9% (4628/10077), distinct 5449, adjacent equal 38.98%, longest 354; old output has repeat artifacts due pre-fix counter."
+    },
+    {
+      "source_id": "GOES19_XRSA",
+      "source_name": "GOES-19 XRS-A 0.05–0.4 nm (SWPC operational 1-min)",
+      "is_physical_data_source": "yes",
+      "current_class": "D",
+      "local_asset_status": "multi_source_random parsed CSV and old outputs; not used in phase4 unified generator",
+      "continuous_update": "yes (same product)",
+      "integrated_latest_interface": "no",
+      "notes": "7d valid 8641, zero 1435, clamp ~1e-9 7040/8641 (81.5%), distinct 1602, adjacent equal 77.87%, longest 589; old output 568-digit repeated substring; do not use as main."
+    },
+    {
+      "source_id": "GOES_NCEI_L2_XRS_1S",
+      "source_name": "NOAA NCEI EXIS XRS L2 1-second science-quality product",
+      "is_physical_data_source": "yes",
+      "current_class": "E",
+      "local_asset_status": "0 NetCDF files; only saved NCEI/SPOT evidence pages from earlier phase",
+      "continuous_update": "cannot be confirmed while directories unavailable",
+      "integrated_latest_interface": "no",
+      "notes": "NCEI product page 200 is NOT data availability; no fake/old-satellite substitution."
+    }
+  ],
+  "current_live_evidence": {
+    "nmdb_realtime_snapshot_utc": "2026-12-24T04:29:43Z",
+    "nmdb_latest_observation_utc": {
+      "OULU": "2026-12-24T04:27:00Z",
+      "NAIN": "2026-12-24T04:25:00Z",
+      "APTY": "2026-12-24T04:27:00Z"
+    },
+    "nmdb_latest_age_s": {
+      "OULU": 157,
+      "NAIN": 277,
+      "APTY": 157
+    },
+    "nmdb_realtime_station_count": 31,
+    "KIEL_present": false,
+    "KIEL2_present": true,
+    "goes18_swpc_7d_latest_utc": "2026-12-24T04:26:00Z",
+    "goes19_swpc_7d_latest_utc": "2026-12-24T04:27:00Z",
+    "goes18_current_7d_rows": 10077,
+    "goes18_current_zero_rows": 0,
+    "goes19_current_7d_rows": 10076,
+    "goes19_current_zero_rows": 1435,
+    "goes_ncei_l2": {
+      "GOES18_dir": "timeout/RemoteDisconnected",
+      "GOES19_dir": "HTTP 503",
+      "SPOT_products": "[] both",
+      "S3_EXIS_L2_keys": 0
+    }
+  },
+  "key_corrections_and_conflicts": [
+    "multi_source_random旧版存在分段处理时每段计数器从0重启的问题；phase3/phase4已用持久化计数器修复。旧multi_source的输出（GOES-18 XRS-A最长重复子串95位、GOES-19 XRS-A 568位）不能作为当前生成器的验证结果；phase4的1000/10000输出与一致性测试才代表最新版。",
+    "phase3与phase4的NMDB历史统计不同是因为NEST窗口终点分别为02:00Z与03:00Z（phase4是03:00Z窗口）；两版均是当时有效的快照，phase4为最新，不把phase3数字当当前值。",
+    "phase4实时轮询会话跨度29.95分钟，不是24小时；其24h NEST下载是真实历史观测窗口，不能当作实时轮询。",
+    "Parkes PTD II / PSR J1745-3040 / MJD 50690 / 1-bit search / M2 mapping / NANOGrav / EPTA在当前最新项目中均无本地文件、代码或运行日志；未实际使用，报告不将其算作当前项目资产。",
+    "GOES-19 XRS-B的1435行零值在本审计中均作为无效/缺失排除（1434行electron_contaminaton=true，另1行2026-12-21T04:30Z未标记）；没有公开逐字段JSON schema给出未标记零值的官方定义，报告只陈述可核验证据边界。",
+    "SWPC GOES JSON是1分钟业务平均产品，不是NCEI EXIS L2 1秒科学级数据；NCEI L2目录当前超时/503，SPOT与S3均无EXIS-L2-XRSF文件。",
+    "“GOES XRS-B与NMDB 10000位输出无长重复”是历史输出统计；它不等于物理真随机性证明，也没有计算min-entropy。"
+  ],
+  "top3_recommended_next_focus": [
+    {
+      "rank": 1,
+      "source": "NMDB OULU + APTY real-time (NAIN only backup/limited)",
+      "reason": "Only verified continuously updating integrated source with independent station states; OULU/APTY complete 24h/7d, live collector + state recovery already work; quality caveats: 3-decimal quantized, high autocorrelation."
+    },
+    {
+      "rank": 2,
+      "source": "GOES-18 XRS-B SWPC 1-min operational",
+      "reason": "Continuously updating, public, zero-free in 7d, integrated with 1000/10000 outputs; must label operational 1-min not science 1-s; GOES-19 XRS-B only limited backup pending zero handling/NCEI."
+    },
+    {
+      "rank": 3,
+      "source": "IceCube ODF historical q/t (LargeNCh sample)",
+      "reason": "Largest genuine hit-level table (9,748 events, 2.27M hits), already parsed and generates 1–6 outputs; static historical only and needs stateful adapter before multi-batch production."
+    }
+  ]
+}

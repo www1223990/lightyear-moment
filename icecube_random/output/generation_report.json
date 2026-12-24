@@ -1,0 +1,225 @@
+{
+  "source_file": "/home/user/Doubao/chats/38461728159424770/icecube_random/raw/LargeNChSample_122252.odf.gz",
+  "outputs": [
+    {
+      "generated_at_utc": "2026-12-24T01:28:11Z",
+      "source_label": "LargeNChSample_122252.odf.gz",
+      "source_file": "raw/LargeNChSample_122252.odf.gz",
+      "source_size_bytes": 28203163,
+      "source_sha256": "f3886f083596e3c2cd541ff7786bd5ac8a0d6d760acec42b777ce385d3e6ba60",
+      "format": "dice",
+      "range": [
+        1,
+        6
+      ],
+      "n_symbols": 1000,
+      "budget": {
+        "alphabet_size": 6,
+        "bytes_per_draw": 1,
+        "accept_limit": 252,
+        "acceptance_rate_theory": 0.984375,
+        "expected_bytes_for_symbols": 1016,
+        "whiten_margin_bytes": 2048,
+        "whiten_output_bytes_target": 3064,
+        "whiten_blocks": 96,
+        "whiten_output_bytes": 3072,
+        "merged_raw_bytes_needed": 6144
+      },
+      "input_construction": {
+        "description": "Concatenated per-event frames: FRAME_START + uint64_be(n_hits) + n_hits * (raw_odf_q_8bytes || raw_odf_t_8bytes) + FRAME_END, in original ODF file/event/hit order.",
+        "frame_start_hex": "00494345435542455f4f44465f4556454e545f563100",
+        "frame_end_hex": "00454e445f494345435542455f4f44465f4556454e545f563100",
+        "frame_len_field": "uint64 big-endian hit count (framing metadata, not entropy)",
+        "hit_payload_bytes": 16,
+        "hit_payload_fields": [
+          "raw 8-byte ODF q",
+          "raw 8-byte ODF t"
+        ],
+        "fields_not_used_as_entropy": [
+          "x",
+          "y",
+          "z",
+          "runID",
+          "year",
+          "event index",
+          "trigger info"
+        ],
+        "modifications_to_signal": "none (no filtering, outlier removal, smoothing, or subsampling)",
+        "event_boundaries_preserved": true,
+        "boundary_note": "Event frames never treat t as one continuous waveform across events; each event's t values remain relative to that event and explicit framing bytes separate events.",
+        "stream_bytes_built": 13560,
+        "raw_bytes_consumed_by_whitening": 6144,
+        "input_prefix_sha256": "2d5edcb93e63821f3ecbe76018a2d771f323ddc16f7a35ba9d091d8e55852cd7"
+      },
+      "data_used": {
+        "raw_bytes_consumed_by_whitening": 6144,
+        "events_touched": 1,
+        "events_fully_consumed": 0,
+        "events_hit_counts_touched": [
+          844
+        ],
+        "dom_hits_touched": 383,
+        "dom_hits_fully_consumed": 382,
+        "partial_final_hit": true,
+        "physical_q_t_bytes_in_consumed_prefix": 6114,
+        "framing_bytes_in_consumed_prefix": 30,
+        "physical_entropy_source_bytes": 6114,
+        "note": "dom_hits_touched counts hits whose 16-byte q/t payload intersects the consumed prefix; the last hit may be partially consumed. dom_hits_fully_consumed counts only complete 16-byte hit payloads inside the prefix."
+      },
+      "whitening": {
+        "algorithm": "SHA-256 counter mode: SHA256(domain_sep || raw_chunk || salt || counter_be64)",
+        "domain_sep_ascii": "pulsar-entropy:v2:whiten:sha256-ctr",
+        "digest_bytes": 32,
+        "chunk_bytes": 64,
+        "hash_blocks": 96,
+        "raw_bytes_consumed": 6144,
+        "output_bytes": 3072,
+        "salt_length_bytes": 32,
+        "salt_source": "caller-provided reproducible salt (value not logged)",
+        "salt_generated_in_memory": false,
+        "salt_persisted": false,
+        "raw_chunk_reuse": false,
+        "function": "pulsar_entropy.core.whiten.sha256_counter_whiten_v2",
+        "source_module_unchanged": true,
+        "salt_policy_for_this_experiment": "Fixed public reproducibility salt from SHA-256 of a fixed label (not a private salt, not extra entropy) so rerunning the same ODF gives identical output.",
+        "salt_derivation": "SHA-256('icecube-random-experiment:v1:reproducible-salt')"
+      },
+      "mapping": {
+        "function": "pulsar_entropy.core.map_digits.generate_dice",
+        "method": "b<252 accepted; die=(b%6)+1",
+        "accept_limit": 252,
+        "bytes_consumed": 1012,
+        "bytes_accepted": 1000,
+        "bytes_discarded": 12,
+        "empirical_discard_rate": 0.011857707509881422,
+        "take_from_index": 1,
+        "take_count": 1000
+      },
+      "output": {
+        "count": 1000,
+        "min": 1,
+        "max": 6,
+        "sha256_of_txt": "ac66dc3a4b7cac303e47846b49eb549cff9732ae5d4011e5b43f273b75728a5e",
+        "preview_first_200": "52651146654564366135264113111613425436421334533554556243331262164351256134526156261554116454534655612152422533316232265625335234534633133224653632341525111153234225363565311135565146246422415235536211",
+        "txt_file": "output/icecube_dice_1000.txt"
+      },
+      "honesty_notes": [
+        "All q/t bytes are from a real IceCube public ODF file; no synthetic random bytes.",
+        "Rerunning the same file does not create new physical entropy; output reproducibility comes from the fixed public salt and deterministic algorithm, not from new observation.",
+        "ODF is calibrated/triggered/filtered DOM hit data, not raw PMT voltage waveform.",
+        "Statistical tests are sanity checks, not a proof of cryptographic randomness."
+      ]
+    },
+    {
+      "generated_at_utc": "2026-12-24T01:28:11Z",
+      "source_label": "LargeNChSample_122252.odf.gz",
+      "source_file": "raw/LargeNChSample_122252.odf.gz",
+      "source_size_bytes": 28203163,
+      "source_sha256": "f3886f083596e3c2cd541ff7786bd5ac8a0d6d760acec42b777ce385d3e6ba60",
+      "format": "dice",
+      "range": [
+        1,
+        6
+      ],
+      "n_symbols": 10000,
+      "budget": {
+        "alphabet_size": 6,
+        "bytes_per_draw": 1,
+        "accept_limit": 252,
+        "acceptance_rate_theory": 0.984375,
+        "expected_bytes_for_symbols": 10159,
+        "whiten_margin_bytes": 2048,
+        "whiten_output_bytes_target": 12207,
+        "whiten_blocks": 382,
+        "whiten_output_bytes": 12224,
+        "merged_raw_bytes_needed": 24448
+      },
+      "input_construction": {
+        "description": "Concatenated per-event frames: FRAME_START + uint64_be(n_hits) + n_hits * (raw_odf_q_8bytes || raw_odf_t_8bytes) + FRAME_END, in original ODF file/event/hit order.",
+        "frame_start_hex": "00494345435542455f4f44465f4556454e545f563100",
+        "frame_end_hex": "00454e445f494345435542455f4f44465f4556454e545f563100",
+        "frame_len_field": "uint64 big-endian hit count (framing metadata, not entropy)",
+        "hit_payload_bytes": 16,
+        "hit_payload_fields": [
+          "raw 8-byte ODF q",
+          "raw 8-byte ODF t"
+        ],
+        "fields_not_used_as_entropy": [
+          "x",
+          "y",
+          "z",
+          "runID",
+          "year",
+          "event index",
+          "trigger info"
+        ],
+        "modifications_to_signal": "none (no filtering, outlier removal, smoothing, or subsampling)",
+        "event_boundaries_preserved": true,
+        "boundary_note": "Event frames never treat t as one continuous waveform across events; each event's t values remain relative to that event and explicit framing bytes separate events.",
+        "stream_bytes_built": 26416,
+        "raw_bytes_consumed_by_whitening": 24448,
+        "input_prefix_sha256": "c35b79618733596281e742d34f1b49119ec12befb49637e3dda22faeeb97bbcf"
+      },
+      "data_used": {
+        "raw_bytes_consumed_by_whitening": 24448,
+        "events_touched": 2,
+        "events_fully_consumed": 1,
+        "events_hit_counts_touched": [
+          844,
+          800
+        ],
+        "dom_hits_touched": 1523,
+        "dom_hits_fully_consumed": 1522,
+        "partial_final_hit": true,
+        "physical_q_t_bytes_in_consumed_prefix": 24362,
+        "framing_bytes_in_consumed_prefix": 86,
+        "physical_entropy_source_bytes": 24362,
+        "note": "dom_hits_touched counts hits whose 16-byte q/t payload intersects the consumed prefix; the last hit may be partially consumed. dom_hits_fully_consumed counts only complete 16-byte hit payloads inside the prefix."
+      },
+      "whitening": {
+        "algorithm": "SHA-256 counter mode: SHA256(domain_sep || raw_chunk || salt || counter_be64)",
+        "domain_sep_ascii": "pulsar-entropy:v2:whiten:sha256-ctr",
+        "digest_bytes": 32,
+        "chunk_bytes": 64,
+        "hash_blocks": 382,
+        "raw_bytes_consumed": 24448,
+        "output_bytes": 12224,
+        "salt_length_bytes": 32,
+        "salt_source": "caller-provided reproducible salt (value not logged)",
+        "salt_generated_in_memory": false,
+        "salt_persisted": false,
+        "raw_chunk_reuse": false,
+        "function": "pulsar_entropy.core.whiten.sha256_counter_whiten_v2",
+        "source_module_unchanged": true,
+        "salt_policy_for_this_experiment": "Fixed public reproducibility salt from SHA-256 of a fixed label (not a private salt, not extra entropy) so rerunning the same ODF gives identical output.",
+        "salt_derivation": "SHA-256('icecube-random-experiment:v1:reproducible-salt')"
+      },
+      "mapping": {
+        "function": "pulsar_entropy.core.map_digits.generate_dice",
+        "method": "b<252 accepted; die=(b%6)+1",
+        "accept_limit": 252,
+        "bytes_consumed": 10185,
+        "bytes_accepted": 10000,
+        "bytes_discarded": 185,
+        "empirical_discard_rate": 0.018163966617574866,
+        "take_from_index": 1,
+        "take_count": 10000
+      },
+      "output": {
+        "count": 10000,
+        "min": 1,
+        "max": 6,
+        "sha256_of_txt": "8c50ed2663b1e1e03aa89db1e5894c5607970190a131e8236d9fb0e60e51cb45",
+        "preview_first_200": "52651146654564366135264113111613425436421334533554556243331262164351256134526156261554116454534655612152422533316232265625335234534633133224653632341525111153234225363565311135565146246422415235536211",
+        "txt_file": "output/icecube_dice_10000.txt"
+      },
+      "honesty_notes": [
+        "All q/t bytes are from a real IceCube public ODF file; no synthetic random bytes.",
+        "Rerunning the same file does not create new physical entropy; output reproducibility comes from the fixed public salt and deterministic algorithm, not from new observation.",
+        "ODF is calibrated/triggered/filtered DOM hit data, not raw PMT voltage waveform.",
+        "Statistical tests are sanity checks, not a proof of cryptographic randomness."
+      ]
+    }
+  ],
+  "generated_at_utc": "2026-12-24T01:28:12Z"
+}

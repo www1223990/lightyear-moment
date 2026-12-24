@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>HitSpool Summary Pages</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="hsanastyle.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+</head>
+
+
+<body data-spy="scroll" data-target=".navbar" data-offset="50">
+
+<div class="container"> 
+<!---
+<div class="jumbotron">
+   <h2>HitSpool Data Summary Pages</h2>
+    <p>Results and Monitoring from the automated Processing</p> 
+</div>
+-->
+
+<nav class="navbar navbar-inverse navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>                        
+          <span class="icon-bar"></span>                        
+
+      </button>
+      <a class="navbar-brand" href="#">HitSpool Analysis</a>
+    </div>
+    <div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav">
+	  <!--<li class="active"><a href="#">Home</a></li>-->
+	  <li class="dropdown">
+        <a class="dropdown-toggle" data-toggle="dropdown" href="#section">Supernova
+        <span class="caret"></span></a>
+        <ul class="dropdown-menu">
+          <li><a href="#hs">HitSpool</a></li>
+          <li><a href="#sn2ms">SNDAQ 2ms</a></li>
+        </ul>
+      </li>
+          <!--<li><a href="#section1">Supernova</a></li>-->
+          <li><a href="#hese">HESE</a></li>
+          <li><a href="#sf">SolarFlares</a></li>
+          <li><a href="#moni">Monitoring</a></li>
+          <li><a href="info.html">About this Page</a></li>
+          <li> <a href="mailto:hitspool@icecube.wisc.edu?subject=Question About HitSpool Page" style="color=#ffff"><span class="glyphicon glyphicon-envelope"></span> Contact</a>
+          </li>
+        </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="#"><span class=" 	glyphicon glyphicon-menu-up"></span> Back to Top</a></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</nav>  
+
+<!--
+<div id="myCarousel" class="carousel slide" data-ride="carousel">
+  
+  <ol class="carousel-indicators">
+    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+    <li data-target="#myCarousel" data-slide-to="1"></li>
+    <li data-target="#myCarousel" data-slide-to="2"></li>
+    <li data-target="#myCarousel" data-slide-to="3"></li>
+  </ol>
+
+  
+  <div class="carousel-inner" role="listbox">
+    <div class="item active">
+      <div class="row">
+      <div class="col-md-2">
+      <img class="img-responsive center-block" src="../graphics/supernova_inv.png" alt="Supernova logo">
+      </div>
+      <div class="col-md-10">
+      <h1> HitSpooling for Supernova </h1>
+      <p> By identifying all hits possibly caused by atmospheric muons (triggering ones and sub-threshold) and also cutting out the correlated (bursty) 
+      noise hits, we retrieve a data set of hits that represents the Poissonian part of the noise in the detector. This is the basis for a corrected 
+      significance statement for any supernova candidate trigger as well as a chance to improve our supernova detection capabilities beyond the Milky Way.</p>
+      </div>
+
+    </div>
+    </div>
+
+    <div class="item">
+	<div class="row">
+	   <div class="col-md-2">
+      <img class="img-responsive center-block" src="../graphics/hese_inv.png" alt="HESE logo">
+      </div>
+      <div class="col-md-10">
+      <h1> HitSpooling for HESE </h1>
+      <p> In hadronic cascades - in contrast to electromagnetic showers - a multitude of neutrons is produced. These neutrons subsequently scatter down 
+      to thermal energies and can get captured by hydrogen atoms in the ice. The relaxation of hydrogen leads to a delayed photon signal which follows 
+      an exponential decay with a decay time of approximately 200 microseconds. Taking Hitspool data around every HESE event will allow us to record the
+       delayed signal and thus provide the possibility to determine the hadronic and electromagnetic fraction of cascade events. 
+       Based on this, e.g. interaction types can be distinguished and energy reconstruction can be refined.</p>
+      </div>
+
+    </div>
+    </div>
+
+    <div class="item">
+	<div class="row">
+	      <div class="col-md-2">
+      <img class="img-responsive center-block" src="../graphics/sun_inv.png" alt="Solar Flare logo">
+      </div>
+      <div class="col-md-10">
+      <h1> HitSpooling for Solar Flares </h1>
+      <p>A neutrino signal is expected to arise from hadron acceleration in solar flares. These flare neutrinos would confirm the hadronic
+		nature of solar flares. In combination with photons this process would give insight into the acceleration mechanism(s). Neutrino observatories could
+		help to constrain current parameters in solar flare physics. </p>
+      </div>
+
+    </div>
+    </div>
+
+    <div class="item">
+	<div class="row">
+      <div class="col-md-2">
+      <img class="img-responsive center-block" src="../graphics/moni_inv.png" alt="HitSpool Moni logo">
+      </div>
+      <div class="col-md-10">
+      <h1> HitSpool Monitoring </h1>
+      <p>Monitoring values for hitspool data taking and processing. Eventually to be integrated into i3live at some point.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+  <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+    <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+    <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+-->
+
+<!-- <div class="alert alert-danger">
+    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+    <strong>Attention!</strong> Hitspool data processing for supernova or HESE events is currecntly paused due to a chnage in the icetray environment that needs attention first. Changes
+    affect trigger-sim (due to multiple voume triggers enabled in the GCD) and hitspool-reader (due to serialization project))
+  </div> -->
+  
+ 
+<div class="container-fluid">
+ <div class="row row-padded ">
+    <div class="col-sm-3">
+      <img class="img-responsive center-block" src="../graphics/supernova_inv	.png" alt="Supernova logo">
+      <h4>Supernova</h4>
+      <p> By identifying all hits possibly caused by atmospheric muons (triggering ones and sub-threshold) and also cutting out the correlated (bursty) 
+      noise hits, we retrieve a data set of hits that represents the Poissonian part of the noise in the detector. This is the basis for a corrected 
+      significance statement for any supernova candidate trigger as well as a chance to improve our supernova detection capabilities beyond the Milky Way.</p>
+    </div>
+    <div class="col-sm-3">
+      <img class="img-responsive center-block" src="../graphics/hese_inv.png" alt="HESE logo">
+      <h4>HESE</h4>
+		<p> In hadronic cascades - in contrast to electromagnetic showers - a multitude of neutrons is produced. These neutrons subsequently scatter down 
+      to thermal energies and can get captured by hydrogen atoms in the ice. The relaxation of hydrogen leads to a delayed photon signal which follows 
+      an exponential decay with a decay time of approximately 200 microseconds. Taking Hitspool data around every HESE event will allow us to record the
+       delayed signal and thus provide the possibility to determine the hadronic and electromagnetic fraction of cascade events. 
+       Based on this, e.g. interaction types can be distinguished and energy reconstruction can be refined.</p>
+    </div>
+    <div class="col-sm-3">
+      <img class="img-responsive center-block" src="../graphics/sun_inv.png" alt="Solar Flare logo">
+      <h4>Solar Flares</h4>
+      <p>A neutrino signal is expected to arise from hadron acceleration in solar flares. These flare neutrinos would confirm the hadronic
+		nature of solar flares. In combination with photons this process would give insight into the acceleration mechanism(s). Neutrino observatories could
+		help to constrain current parameters in solar flare physics. </p>
+    </div>
+    <div class="col-sm-3">
+      <img class="img-responsive center-block" src="../graphics/moni_inv.png" alt="HitSpool Moni logo">
+      <h4>Monitoring</h4>
+      <p>Monitoring values for hitspool data taking and processing. SNDAQ Monitoring could be included here as well. Eventually to be integrated into i3live at some point.</p>
+    </div>
+ </div>
+</div>
+
+
+<div id="section1" class="container-fluid">
+<h1>Supernova Analysis</h1>
+Bla
+<p>We summarize here the analyses of <b>HitSpool</b> data related to supernova candidate triggers. We furthermore show the 2 ms fast analysis data stream of <b>SNDAQ</b>. </p>
+
+</div>
+<!--#include file="http://icecube.wisc.edu/~hitspool/overview_plot_mpld3.html" -->
+<div id="hs" class="container-fluid">
+<h2> Supernova Hitspool Data Sets</h2>
+<div class="well">Click on a data point to get to its details page. You ca also pan and zoom into the plot. </div>
+<p> The displayed significance values &xi; are calculated from hitspool data after subtreshold muon correction using the entire available data range [-30s, +90s] around the trigger time. The size of the data point indicates the binning size in which the candidate triggered (small = 500ms, middle = 1.5 s , large = 4.0 s) .</p>
+<div style="text-align:center">
+<!-- the mpld3 plot for navigating to the datasets -->
+<object data=http://convey.icecube.wisc.edu//data/ana/Supernova/Hitspool/Summaries/datasets_plotter_out.html width="100%" height="300"></object>
+</div>
+<div class="well">Or choose a data set by date </div>
+  <p> Entire list of completely processed datasets</p>
+  <div style="text-align:center">
+  <object data=http://convey.icecube.wisc.edu//data/ana/Supernova/Hitspool/Summaries/sn_dropdown_datasets.html width="100%" height="100%"></object>
+  </div>
+
+
+
+  <h3> Motivation </h3>
+  <p> By identifying all hits possibly caused by atmospheric muons (triggering ones and sub-threshold) and also cutting out the correlated (bursty) noise hits, we retrieve
+a data set of hits that represents the Poissonian part of the noise in the detector. This is the basis for a corrected significance statement for any supernova candidate trigger
+as well as a chance to improve our supernova detection capabilities beyond the Milky Way.</p> 
+
+  <h3> Processing Chain </h3>
+
+The diagram illustrates the processing steps involved to derive the subthreshold muon hit identification in hitspool data.
+ <div style="text-align:center">
+ <object data=../graphics/data_pulse_primary_muonidentification_chain.jpg width="100%" height="100%"></object>
+ </div>
+
+ <h3> HitSpool Data Groups for Supernova </h3>
+
+ <p> In summary, we have four levels of hit identification starting at considering all possible hits up to hits cleaned from triggering and subtrigger muons. In order to account for the bursty noise in IceCube we add
+a non paralyzing deadtime to all hits just as done in SNDAQ. </p>
+ <p> The hits that survive all of the below mentioned criteria are considered to be our noise hits sample that we investigate. The idea is that the supernova signal will present itself via an enhancement of that noise rate. By subtracting all possible atmospheric background hits due to muons we hope to improve / reduce the false positive alerts and to detect even at
+ lower significances.  </p>
+ <div class="row">
+    <div class="col-sm-3">
+      <h4>All Hits</h4>
+      <p>All (SLC and HLC) hits from all DOMs present during data taking.</p>
+    </div>
+    <div class="col-sm-3">
+      <h4>Deadtime Hits</h4>
+      <p>The hit category basically comparable with the standard supernova scalers. An artificial deadtime of 247.5 &mu;s is applied to the hits series of every DOM. Only hits surviving this deadtime are considered in this group.</p>
+    </div>
+    <div class="col-sm-3">
+      <h4>NoTrig Hits</h4>
+      <p>Standard trigger (SMT3, SMT8, String and Volume) causing hits are identified by re-applying the trigger conditions to all hitspool hits and tagging the ones that are responsible for a trigger launch. Subtracting these hits from the rest froms the NoTrig group and eliminates the hits from triggering atmospheric muons in the data set.</p>
+    </div>
+    <div class="col-sm-3">
+      <h4>NoSubTrig Hits</h4>
+      <p>Hits in the detector that are caused by atmospheric muons below the trigger threshold are identified by using the HiveSplitter cluster algorithm in combination with NoiseEngine.</p>
+    </div>
+ </div>
+ 
+  <h3> Significance Calculation</h3>
+  <p> Performed on a sliding time window as done in the online sndaq analysis. Since in hitspool data we usually have only [-30s,+60s] around the trigger time recorded, we perform two significance calculations: once considering a <mark>symmetrical</mark> time-window [-30s,+30s] and once the full data range i.e. an <mark>asymmetrical</mark> time-window [-30s,+60s]. Both analyses are done with all four data types (see above) but only in the binsize in which the original sndaq scaler online analys triggered.</p>
+  
+  <h3> Fast Flux Analysis </h3>
+  <p> The Supernova flux parameterization by Pagliaroli et al (<a href="http://arxiv.org/pdf/0810.0466">here</a> 
+  and <a href="http://arxiv.org/pdf/0903.1191v1">here</a>) is a minimum multi-parameter model than can be fit to 
+  the lightcurve in order to obtain valuable insight in the underlying process such a signal onset time, the rise-time 
+  &tau;<sub>r</sub>, the accreting tie constant &tau;<sub>a</sub> and cooling time constant &tau;<sub>c</sub></p>
+  
+  <p>Since the parameterization mentioned above is not needed in order to determine the signal onset and the rise-time &tau;;<sub>r</sub>, we fit a simplier expression to the rising edge of the signal, 
+  following the model of Halzen & Raffelt for the signal onset (<a href="http://arxiv.org/pdf/0908.2317">read more here</a>)</p>
+  
+  <p> Here is a <a href="http://icecube.wisc.edu/~hitspool/hs_sn/hsfastanalysistestpage.html">test page</a> </p>
+  
+  <h3> Lightcurves </h3>
+  <p> Lightcurves are produced from all 4 data gorps mentioned above each in 6 panel plots representing the 6 binnings in which the data is grouped: 
+1 ms, 2ms, 500ms, 1.5s 4 s and 10 second wide bins. The bin size in which the candidate triggered SNDAQ is underlayed in red.</p>
+  <h3>Hit Maps</h3>
+  <p>The inice detector (without deepcore string) grouped in sets of 100 DOMs with binsize of 500 ms displayed in a sequence to illustrate the local hits distribution during the given time window. <mark>All hits </mark> refers to all hitspool hits whereas <mark>cleaned hits</mark> are thos hits surviving deadtime, trigger correction and subtrigger subtraction.</p>
+
+ </div>
+ <div id="sn2ms" class="container-fluid">
+  <h2> Supernova SNDAQ 2ms Data Sets</h2>
+  <p> The SNDAQ 2 ms datastream is transfered North for supernova candidate triggers with &xi; orig > 7.30 or orig > 4.00 and corr > 7.30</p> 
+  <p> Lightcurves for these alerts will also be resented here. If a HitSpool data sets is available for the snalarm as well, we provide both on the same page for convenience.</p>
+ <div class="well">Click on a data point to get to its details page. You ca also pan and zoom into the plot. </div>
+ <object data=http://convey.icecube.wisc.edu/data/ana/Supernova/sn2ms/main/sn2ms_datasets_plotter_out.html width="100%" height="300"></object>
+ </div>
+ <div class="well">Or choose a data set by date </div>
+  <p> Entire list of completely processed datasets</p>
+  <div style="text-align:center">
+  <object data=http://convey.icecube.wisc.edu//data/ana/Supernova/sn2ms/main/sn2ms_dropdown_datasets.html width="100%" height="100%"></object>
+  </div>
+ 
+
+ <div id="hese" class="container-fluid">
+  <h2> HESE Data Sets</h2>
+
+  <h3>Motivation</h3>
+  <p> In hadronic cascades - in contrast to electromagnetic showers - a multitude of neutrons is produced. These neutrons subsequently scatter down to thermal energies and can get captured by hydrogen atoms in the ice. The disexcitation of hydrogen leads to a delayed photon signal which follows an exponential decay with a decay time of approximately 200 microseconds. Taking Hitsspool data around every HESE event will allow us to record the delayed signal and thus provide the possibility to determine the hadronic and electromagnetic fraction of cascade events. Based on this, e.g. interaction types can be distinguished and energy reconstruction can be refined.</p>
+ </div>
+
+ <div id="sf" class="container-fluid">
+  <h2>Solar Flares Data Sets</h2>
+  <h3>Motivation</h3>
+  <p> A neutrino signal is expected to arise from hadron acceleration in solar flares. These flare neutrinos would confirm the hadronic nature of solar flares. In combination with photons this process would give insight into the acceleration mechanism(s). 
+  Neutrino observatories could help to constrain current parameters in solar flare physics..</p>
+ </div>
+
+ <div id="moni" class="container-fluid">
+  	<h2> HitSpool Monitoring</h2>
+		
+	<div class="container-fluid">
+ <div class="row ">
+    <div class="col-sm-5">
+      <a href="../hs_moni//hs_moni_main_online.html"><h2 class=" 	glyphicon glyphicon-signal"> Online</h2></a>
+      <p> Moni and logs from hitspool data taking via the hitspool interface at SPS. <a href= "https://live.icecube.wisc.edu/hitspool/"> HitSpool Moni on I3Live</a></p>
+    </div>
+    <div class="col-sm-1">
+		<p> </p>
+    </div>
+    <div class="col-sm-5">
+      <a href="../hs_moni/hs_moni_main_offline.html"><h2 class=" 	glyphicon glyphicon-oil"> Offline</h2></a>
+      <p>HitSpool data processing logs and moni from the condor job cluster visualized.</p>
+    </div>
+    <div class="col-sm-1">
+      <p></p>
+    </div>
+ </div>
+
+ <div class="row ">
+    <div class="col-sm-5">
+      <a href="https://docs.google.com/document/d/19jDbEjcokuMsowELhg0TfIk2ZrGCV_J_32C_UvzWDq4/edit?usp=sharing"><h2 class=" 	glyphicon glyphicon-sunglasses"> Weekly Shift Tasks</h2></a> 
+      <p> A short check list on what to check on a weakly basis with respect to processing and data taking of hitspool data.</p>
+    </div>
+    <div class="col-sm-1">
+		<p> </p>
+    </div>
+    <div class="col-sm-5">
+      <a href="https://docs.google.com/document/d/1aIheLxVoFPnXUl59VE93bpNHYVTkUJ_T1FHbuXhVC88/edit?usp=sharing"><h2 class="glyphicon glyphicon-flash"> Debugging HitSpool Issues</h2></a>
+      <p> The various issues that may arise in hitspool data grabbing or processing are documented 
+    </div>
+    <div class="col-sm-1">
+    
+    
+      <p></p>
+    </div>
+ </div>
+</div>
+</div>
+
+
+ </div>
+</div>
+
+
+<footer class="container-fluid text-center">
+  <p><script language="Javascript">
+document.write("This page was last modified on: " + document.lastModified );
+</SCRIPT></p>
+</footer>
+
+<!-- 
+<script>
+$(document).ready(function(){
+  // Initialize Tooltip
+  $('[data-toggle="tooltip"]').tooltip(); 
+  
+  // Add smooth scrolling to all links in navbar + footer link
+  $(".navbar a, footer a[href='#myPage']").on('click', function(event) {
+
+    // Prevent default anchor click behavior
+    event.preventDefault();
+
+    // Store hash
+    var hash = this.hash;
+    // Using jQuery's animate() method to add smooth page scroll
+    // The optional number (900) specifies the number of milliseconds it takes to scroll to the specified area
+    $('html, body').animate({
+      scrollTop: $(hash).offset().top
+    }, 900, function(){
+   
+      // Add hash (#) to URL when done scrolling (default click behavior)
+      window.location.hash = hash;
+    });
+  });
+})
+</script>
+ -->
+
+
+</body>
+</html>

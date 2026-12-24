@@ -1,0 +1,4 @@
+source,new_observations,poll_batches_with_new,segments,blocks_hashed,whitened_bytes_total,whitened_bytes_pending,digits_generated,supported_1000,supported_10000,output_txt,note
+NMDB_OULU,28,28,1,3,96,0,95,False,False,NMDB/output/NMDB_OULU_live_new_dice_95.txt,live-new only; baseline/historical/repeats excluded; no padding
+NMDB_NAIN,26,24,1,3,96,0,93,False,False,NMDB/output/NMDB_NAIN_live_new_dice_93.txt,live-new only; baseline/historical/repeats excluded; no padding
+NMDB_APTY,28,28,1,3,96,0,95,False,False,NMDB/output/NMDB_APTY_live_new_dice_95.txt,live-new only; baseline/historical/repeats excluded; no padding

@@ -35,6 +35,10 @@ from .configfile import (
     ConfigError, config_cache_dir, load_config, resolve_config_path, run_batch,
 )
 from .automation import JobError, run_job
+from .multisource import (
+    InsufficientSourceData, OutOfOrderIngestError, SourceUnavailableError,
+    SOURCE_NAMES, generate_from_source, source_catalog,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -692,6 +696,62 @@ def cmd_anniversary(args) -> int:
     return 0
 
 
+def cmd_multisource(args) -> int:
+    """Unified persistent-state multi-source generation (fifth-stage integration)."""
+    if getattr(args, "list_sources", False):
+        rows = source_catalog(data_root=args.data_root, nmdb_mode=args.nmdb_mode,
+                              icecube_max_events=args.icecube_max_events)
+        print(json.dumps(rows, ensure_ascii=False, indent=2, default=str))
+        return 0
+    if not args.source:
+        print(f"ERROR: --source is required (choose from: {', '.join(SOURCE_NAMES)})", file=sys.stderr)
+        return 2
+    if not args.start or not args.end:
+        print("ERROR: --start and --end are required (ISO-8601 UTC timestamps)", file=sys.stderr)
+        return 2
+    count = 0 if args.ingest_only else int(args.count)
+    try:
+        if args.out:
+            ensure_output_writable(args.out, force=getattr(args, "force", False), label="output")
+        if args.report:
+            ensure_output_writable(args.report, force=getattr(args, "force", False), label="report")
+        result = generate_from_source(
+            args.source, args.start, args.end, count,
+            state_dir=args.state_dir, data_root=args.data_root,
+            nmdb_mode=args.nmdb_mode, icecube_max_events=args.icecube_max_events,
+        )
+    except InsufficientSourceData as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        print(json.dumps({"error": "insufficient_source_data", "details": exc.details},
+                         ensure_ascii=False, indent=2, default=str), file=sys.stderr)
+        return 2
+    except (OutOfOrderIngestError, SourceUnavailableError, ValueError, OSError) as exc:
+        print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    if args.out and count > 0:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(result["text"], encoding="utf-8")
+    if args.report:
+        Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.report).write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str),
+                                     encoding="utf-8")
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, default=str))
+    else:
+        print(f"source                : {result['source']} (tier {result['source_tier']}, {result['source_class']})")
+        print(f"window (UTC)          : {result['start_time_utc']} .. {result['end_time_utc']}")
+        print(f"new real observations : {result['new_timestamps_count']} "
+              f"(duplicates skipped={result['duplicates_skipped_in_window']})")
+        print(f"blocks hashed / hashB : {result['blocks_hashed_this_call']} / {result['hash_output_bytes_this_call']}")
+        print(f"counter               : {result['counter_start']} -> {result['counter_end_exclusive']}")
+        print(f"digits generated      : {result['digits_generated']}")
+        if count > 0:
+            print(f"output sha256         : {result['output_sha256']}")
+            print(result["text"].strip())
+        print(f"state file            : {result['state_file']}")
+    return 0
+
+
 def cmd_final_summary(args) -> int:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     report_path = args.report or str(REPORTS_DIR / f"final_summary_{stamp}.json")
@@ -956,6 +1016,32 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--json", action="store_true", help="emit machine-readable job result JSON")
     pr.add_argument("--quiet", action="store_true", help="suppress progress lines")
     pr.set_defaults(func=cmd_run)
+
+    pm = sub.add_parser(
+        "multisource",
+        help="unified persistent-state multi-source generation (NMDB/GOES/Parkes/IceCube)")
+    pm.add_argument("--list-sources", action="store_true",
+                    help="list supported sources with real-file availability and quality stats")
+    pm.add_argument("--source", default=None, help=f"source name ({', '.join(SOURCE_NAMES)})")
+    pm.add_argument("--start", default=None, help="window start UTC (ISO-8601)")
+    pm.add_argument("--end", default=None, help="window end UTC (ISO-8601)")
+    pm.add_argument("--count", type=int, default=100, help="number of dice symbols (default 100)")
+    pm.add_argument("--ingest-only", action="store_true",
+                    help="ingest new observations into persistent state without producing digits")
+    pm.add_argument("--state-dir", default=None,
+                    help="per-source persistent state folder (default: ~/LightyearMoment/multisource_state)")
+    pm.add_argument("--data-root", default=None,
+                    help="repository/data root containing phase4/, data_raw/, icecube_random/")
+    pm.add_argument("--nmdb-mode", default="original_plus_live",
+                    choices=["original_plus_live", "original_only", "live_only", "live_new_only"])
+    pm.add_argument("--icecube-max-events", type=int, default=None,
+                    help="max ODF events scanned per call (default 64; scan limit is reported)")
+    pm.add_argument("--out", default=None, help="write dice digits to this text file")
+    pm.add_argument("--report", default=None, help="write full JSON result/provenance report")
+    pm.add_argument("--json", action="store_true", help="emit full result JSON to stdout")
+    pm.add_argument("--force", action="store_true",
+                    help="allow explicitly overwriting a protected historical artifact")
+    pm.set_defaults(func=cmd_multisource)
 
     pf = sub.add_parser("final-summary", help="run full unittest suite and write reports/final_summary.json")
     pf.add_argument("--validation-report", default=str(REPORTS_DIR / "decimal_validation.json"))

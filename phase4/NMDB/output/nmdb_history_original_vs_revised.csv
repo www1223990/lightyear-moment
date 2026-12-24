@@ -1,0 +1,4 @@
+station,window,original_rows,revised_rows,common_timestamps,only_original,only_revised,differing_values,max_abs_diff,values_identical
+OULU,24h,1441,1441,1441,0,0,0,0.0,True
+NAIN,24h,1431,1431,1431,0,0,0,0.0,True
+APTY,24h,1441,1441,1441,0,0,0,0.0,True

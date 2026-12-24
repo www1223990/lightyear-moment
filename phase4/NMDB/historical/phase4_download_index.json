@@ -1,0 +1,101 @@
+[
+  {
+    "station": "OULU",
+    "label": "7d_original",
+    "ok": true,
+    "rows": 10081,
+    "missing": 0,
+    "gaps": 0,
+    "first": "2026-12-17T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2511.521
+  },
+  {
+    "station": "OULU",
+    "label": "24h_original",
+    "ok": true,
+    "rows": 1441,
+    "missing": 0,
+    "gaps": 0,
+    "first": "2026-12-23T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2512.931
+  },
+  {
+    "station": "OULU",
+    "label": "24h_revised_original",
+    "ok": true,
+    "rows": 1441,
+    "missing": 0,
+    "gaps": 0,
+    "first": "2026-12-23T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2513.995
+  },
+  {
+    "station": "NAIN",
+    "label": "7d_original",
+    "ok": true,
+    "rows": 6099,
+    "missing": 3982,
+    "gaps": 16,
+    "first": "2026-12-17T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2514.989
+  },
+  {
+    "station": "NAIN",
+    "label": "24h_original",
+    "ok": true,
+    "rows": 1431,
+    "missing": 10,
+    "gaps": 4,
+    "first": "2026-12-23T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2516.302
+  },
+  {
+    "station": "NAIN",
+    "label": "24h_revised_original",
+    "ok": true,
+    "rows": 1431,
+    "missing": 10,
+    "gaps": 4,
+    "first": "2026-12-23T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2517.091
+  },
+  {
+    "station": "APTY",
+    "label": "7d_original",
+    "ok": true,
+    "rows": 10081,
+    "missing": 0,
+    "gaps": 0,
+    "first": "2026-12-17T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2518.521
+  },
+  {
+    "station": "APTY",
+    "label": "24h_original",
+    "ok": true,
+    "rows": 1441,
+    "missing": 0,
+    "gaps": 0,
+    "first": "2026-12-23T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2519.538
+  },
+  {
+    "station": "APTY",
+    "label": "24h_revised_original",
+    "ok": true,
+    "rows": 1441,
+    "missing": 0,
+    "gaps": 0,
+    "first": "2026-12-23T03:00:00Z",
+    "last": "2026-12-24T03:00:00Z",
+    "fetch_delay_s": 2520.376
+  }
+]

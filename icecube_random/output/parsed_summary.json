@@ -1,0 +1,658 @@
+{
+  "schema": "icecube-random.parsed_summary/v1",
+  "generated_at_utc": "2026-12-24T01:27:02Z",
+  "data_classification": {
+    "is_real_icecube_observation": true,
+    "is_dom_photoelectron_record": true,
+    "record_type": "Calibrated, triggered, filtered IceCube DOM hit records in official Open Data Format (ODF): per-hit photoelectron charge q, arrival time t, and DOM position x,y,z. ODF is NOT raw uncalibrated PMT voltage waveform and NOT timing residuals.",
+    "processing_level": "Calibrated + triggered + filtered event stream, without physics reconstructions (per IceCube Public Data Project description). Not a reconstructed neutrino catalog.",
+    "source_url": "https://icecube.umd.edu/PublicData/",
+    "odf_format_verified_from_official_source": "https://icecube.umd.edu/PublicData/data/odf_tools.tgz"
+  },
+  "parser": {
+    "implementation": "code/odf_parser.py",
+    "reference": "official odf_tools/odf-tarball/python/{fileio.py,encoder.py,event.py,event_time.py,geo_reader.py}",
+    "integer_encoding": "big-endian unsigned: 4-byte runID/year/nchar, 8-byte startTime/ntriggers/nhits",
+    "float_encoding": "Official custom 8-byte encoding: sign(1 bit) + biased exponent(11 bits, bias 1023) + mantissa(52 bits); value = sign * (mantissa/1e15) * 2**(exponent-1023). This is NOT IEEE-754 binary64; decode was taken from official encoder.py.",
+    "event_time": "year + startTime ticks; 1 tick = 0.1 ns (1e-10 s) since Jan 1 of year (UTC)",
+    "hit_tuple": "(q, t, x, y, z); q in photo-electrons, t in ns relative to event, x/y/z in metres",
+    "official_tools_modified": false,
+    "porting_notes": "tools/odf_tools/PORTING_NOTES.md"
+  },
+  "files": [
+    {
+      "label": "test_data_IC59_run_115150",
+      "file": "raw/test-data/Level1_IC59_data_Run00115150_Part00000000.odf.gz",
+      "archive_url": "https://icecube.umd.edu/PublicData/data/test-data.tgz",
+      "note": "Level1 IC59 sample bundled in official test-data.tgz",
+      "size_bytes": 9064793,
+      "sha256": "a8ffca3722b2a75db23dc30466ae989d65e9a64afe2490665b3967984b02e367",
+      "format": "IceCube ODF stream, gzip-compressed",
+      "events": 8348,
+      "hits": 466727,
+      "dom_count_distinct_hit_coords": 3467,
+      "run_ids": [
+        115150
+      ],
+      "years": [
+        2010
+      ],
+      "event_start_utc_min": "2010-01-01T16:44:13.194548Z",
+      "event_start_utc_max": "2010-01-01T16:45:35.803400Z",
+      "first_event_start_time_ticks": 602531945487298,
+      "last_event_start_time_ticks": 603358034004069,
+      "time_span_seconds_from_event_starts": 82.608852,
+      "event_length_units": "microseconds per official PublicData page",
+      "event_length_min": 2.0,
+      "event_length_max": 63.9909,
+      "trigger_names_seen": [
+        "ICE_TOP_CALIBRATION",
+        "ICE_TOP_MIN_BIAS",
+        "ICE_TOP_SIMPLE_MULTIPLICITY",
+        "IN_ICE_MIN_BIAS",
+        "IN_ICE_SIMPLE_MULTIPLICITY",
+        "IN_ICE_STRING"
+      ],
+      "q": {
+        "count": 466727,
+        "min": 0.0,
+        "max": 390.9364316668406,
+        "mean": 1.085331088453506,
+        "std": 2.597650828923004,
+        "median": 0.893517517427047,
+        "p0_01": 0.11576992850510305,
+        "p0_1": 0.1904120832265954,
+        "p1": 0.30562901850862034,
+        "p50": 0.893517517427047,
+        "p99": 4.5561040453398505,
+        "p99_9": 19.172169087799286,
+        "p99_99": 116.15448724365618,
+        "nonfinite": 0
+      },
+      "t": {
+        "count": 466727,
+        "min": -98.21725353236032,
+        "max": 57275.17445749991,
+        "mean": 12302.578267342124,
+        "std": 3320.682499697929,
+        "median": 11324.35213633744,
+        "p0_01": 1912.0891436480945,
+        "p0_1": 8989.844873814205,
+        "p1": 9876.147369101765,
+        "p50": 11324.35213633744,
+        "p99": 28089.957029724173,
+        "p99_9": 35978.69912938174,
+        "p99_99": 52835.32433582765,
+        "nonfinite": 0
+      },
+      "anomaly_counts": {
+        "q_le_0": 1,
+        "q_lt_0": 0,
+        "q_gt_100": 66,
+        "q_gt_400": 0,
+        "t_lt_0": 3,
+        "t_gt_1e6_ns": 0,
+        "nonfinite_q": 0,
+        "nonfinite_t": 0
+      },
+      "dom_summary": {
+        "dom_records": 3467,
+        "doms_with_ge_100_hits": 2407,
+        "top_10_doms": [
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": 500.43,
+            "y_m": -58.45,
+            "z_m": 347.77,
+            "hits": 703,
+            "q_mean_pe": 1.332235270882768,
+            "q_std_pe": 1.707284703201868,
+            "t_mean_ns": 13229.947768139209,
+            "t_std_ns": 2405.1149363722693
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": 46.29,
+            "y_m": -34.88,
+            "z_m": -316.02,
+            "hits": 401,
+            "q_mean_pe": 0.9765620247523465,
+            "q_std_pe": 0.6107414353105313,
+            "t_mean_ns": 13147.650343372074,
+            "t_std_ns": 3748.863765245347
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": -347.88,
+            "y_m": 451.52,
+            "z_m": 448.64,
+            "hits": 400,
+            "q_mean_pe": 1.3403873952266054,
+            "q_std_pe": 2.262072052652498,
+            "t_mean_ns": 11587.687595554271,
+            "t_std_ns": 2492.1110490403057
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": 113.19,
+            "y_m": -60.47,
+            "z_m": -385.06,
+            "hits": 385,
+            "q_mean_pe": 0.9252667485585172,
+            "q_std_pe": 0.6148785771292049,
+            "t_mean_ns": 12914.699541354039,
+            "t_std_ns": 3037.1685286654006
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": -347.88,
+            "y_m": 451.52,
+            "z_m": 414.6,
+            "hits": 383,
+            "q_mean_pe": 1.0682282880886753,
+            "q_std_pe": 0.8401118893157672,
+            "t_mean_ns": 12081.324440647875,
+            "t_std_ns": 2804.5903880169158
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": 46.29,
+            "y_m": -34.88,
+            "z_m": -333.04,
+            "hits": 382,
+            "q_mean_pe": 1.0469231602420592,
+            "q_std_pe": 0.8346493003916514,
+            "t_mean_ns": 12803.992719209511,
+            "t_std_ns": 3399.8452129908815
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": 282.18,
+            "y_m": -325.74,
+            "z_m": 243.03,
+            "hits": 381,
+            "q_mean_pe": 1.0468861531878195,
+            "q_std_pe": 0.894656403101029,
+            "t_mean_ns": 12257.37826031996,
+            "t_std_ns": 2635.554575986013
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": -347.88,
+            "y_m": 451.52,
+            "z_m": 431.62,
+            "hits": 369,
+            "q_mean_pe": 1.178139502048463,
+            "q_std_pe": 0.7305606279488732,
+            "t_mean_ns": 11742.517815677134,
+            "t_std_ns": 2458.7123376387635
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": 282.18,
+            "y_m": -325.74,
+            "z_m": 277.07,
+            "hits": 366,
+            "q_mean_pe": 1.6862478332923803,
+            "q_std_pe": 5.0925850298001745,
+            "t_mean_ns": 11830.407048544539,
+            "t_std_ns": 2458.299888568586
+          },
+          {
+            "file_label": "test_data_IC59_run_115150",
+            "x_m": 113.19,
+            "y_m": -60.47,
+            "z_m": -392.07,
+            "hits": 358,
+            "q_mean_pe": 0.8351802212882848,
+            "q_std_pe": 0.4479687823366982,
+            "t_mean_ns": 12687.438364905256,
+            "t_std_ns": 2789.6220633541466
+          }
+        ],
+        "q_mean_pe_across_doms_ge_100": {
+          "min": 0.7203822172866332,
+          "max": 11.199394367642961,
+          "spread": 10.479012150356327
+        },
+        "t_std_ns_across_doms_ge_100": {
+          "min": 877.143598899857,
+          "max": 9815.905791986756
+        }
+      },
+      "parse_elapsed_sec": 1.83
+    },
+    {
+      "label": "LargeNChSample_122252",
+      "file": "raw/LargeNChSample_122252.odf.gz",
+      "archive_url": "https://icecube.umd.edu/PublicData/data/LargeNChSample_122252.odf.gz",
+      "note": "Official Large NChannel sample from 2013-04-27",
+      "size_bytes": 28203163,
+      "sha256": "f3886f083596e3c2cd541ff7786bd5ac8a0d6d760acec42b777ce385d3e6ba60",
+      "format": "IceCube ODF stream, gzip-compressed",
+      "events": 1329,
+      "hits": 1788984,
+      "dom_count_distinct_hit_coords": 5070,
+      "run_ids": [
+        122252
+      ],
+      "years": [
+        2013
+      ],
+      "event_start_utc_min": "2013-04-27T03:46:39.821430Z",
+      "event_start_utc_max": "2013-04-27T03:57:56.284489Z",
+      "first_event_start_time_ticks": 100359998214307428,
+      "last_event_start_time_ticks": 100366762844899400,
+      "time_span_seconds_from_event_starts": 676.463059,
+      "event_length_units": "microseconds per official PublicData page",
+      "event_length_min": 14.017,
+      "event_length_max": 40.249,
+      "trigger_names_seen": [
+        "IN_ICE_SIMPLE_MULTIPLICITY",
+        "IN_ICE_STRING",
+        "IN_ICE_VOLUME"
+      ],
+      "q": {
+        "count": 1788984,
+        "min": 7.33115957700647e-05,
+        "max": 404.5306396484373,
+        "mean": 1.0688862424156742,
+        "std": 1.8039307391696555,
+        "median": 0.925000011920929,
+        "p0_01": 0.012170050434488792,
+        "p0_1": 0.07500000298023213,
+        "p1": 0.125,
+        "p50": 0.925000011920929,
+        "p99": 5.148802137374855,
+        "p99_9": 16.514083692550884,
+        "p99_99": 58.4424223009212,
+        "nonfinite": 0
+      },
+      "t": {
+        "count": 1788984,
+        "min": -114.1143188476562,
+        "max": 10008707.999999994,
+        "mean": 247038.9643880292,
+        "std": 1088091.1056273037,
+        "median": 13381.0,
+        "p0_01": 441.0222049957274,
+        "p0_1": 5353.210711425778,
+        "p1": 9725.882958984375,
+        "p50": 13381.0,
+        "p99": 7252440.804999989,
+        "p99_9": 9691240.390999993,
+        "p99_99": 9967749.459299915,
+        "nonfinite": 0
+      },
+      "anomaly_counts": {
+        "q_le_0": 0,
+        "q_lt_0": 0,
+        "q_gt_100": 70,
+        "q_gt_400": 1,
+        "t_lt_0": 45,
+        "t_gt_1e6_ns": 98712,
+        "nonfinite_q": 0,
+        "nonfinite_t": 0
+      },
+      "dom_summary": {
+        "dom_records": 5070,
+        "doms_with_ge_100_hits": 4122,
+        "top_10_doms": [
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 72.37,
+            "y_m": -66.6,
+            "z_m": -292.99,
+            "hits": 3047,
+            "q_mean_pe": 1.1646844809945192,
+            "q_std_pe": 1.8211095478568355,
+            "t_mean_ns": 56491.347320847075,
+            "t_std_ns": 474286.6516007826
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 31.25,
+            "y_m": -72.93,
+            "z_m": -334.34,
+            "hits": 3015,
+            "q_mean_pe": 0.9906595452520286,
+            "q_std_pe": 0.9298079751190662,
+            "t_mean_ns": 76784.63319648503,
+            "t_std_ns": 484105.5664369873
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 72.37,
+            "y_m": -66.6,
+            "z_m": -342.05,
+            "hits": 3009,
+            "q_mean_pe": 0.973201399029947,
+            "q_std_pe": 1.0441576470295253,
+            "t_mean_ns": 58561.724372942364,
+            "t_std_ns": 443831.3263493585
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 46.29,
+            "y_m": -34.88,
+            "z_m": -333.04,
+            "hits": 3005,
+            "q_mean_pe": 1.0250791153337453,
+            "q_std_pe": 1.2206927606870472,
+            "t_mean_ns": 55127.92893582311,
+            "t_std_ns": 369500.92998137197
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 46.29,
+            "y_m": -34.88,
+            "z_m": -367.08,
+            "hits": 2997,
+            "q_mean_pe": 0.9466532828820161,
+            "q_std_pe": 0.7968585123129932,
+            "t_mean_ns": 47008.611919210874,
+            "t_std_ns": 350339.7641420612
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 72.37,
+            "y_m": -66.6,
+            "z_m": -335.04,
+            "hits": 2943,
+            "q_mean_pe": 1.0231308874832683,
+            "q_std_pe": 2.6880032718471827,
+            "t_mean_ns": 75605.82643833089,
+            "t_std_ns": 565569.5082222075
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 46.29,
+            "y_m": -34.88,
+            "z_m": -316.02,
+            "hits": 2932,
+            "q_mean_pe": 1.0162565460426054,
+            "q_std_pe": 1.1734402622521793,
+            "t_mean_ns": 54921.1192205619,
+            "t_std_ns": 369943.15735493804
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 72.37,
+            "y_m": -66.6,
+            "z_m": -328.04,
+            "hits": 2919,
+            "q_mean_pe": 1.0915541377718745,
+            "q_std_pe": 1.6449675442972933,
+            "t_mean_ns": 76449.44937448477,
+            "t_std_ns": 577036.011683074
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 72.37,
+            "y_m": -66.6,
+            "z_m": -356.07,
+            "hits": 2885,
+            "q_mean_pe": 1.2110420314469201,
+            "q_std_pe": 6.920218282040176,
+            "t_mean_ns": 88542.85810022206,
+            "t_std_ns": 646354.3159435863
+          },
+          {
+            "file_label": "LargeNChSample_122252",
+            "x_m": 72.37,
+            "y_m": -66.6,
+            "z_m": -363.08,
+            "hits": 2882,
+            "q_mean_pe": 0.9184969637586912,
+            "q_std_pe": 0.7301291091158566,
+            "t_mean_ns": 44233.50288380524,
+            "t_std_ns": 291702.9120152378
+          }
+        ],
+        "q_mean_pe_across_doms_ge_100": {
+          "min": 0.7838484085182105,
+          "max": 17.928789927891103,
+          "spread": 17.144941519372892
+        },
+        "t_std_ns_across_doms_ge_100": {
+          "min": 149364.16244351858,
+          "max": 3668303.651043515
+        }
+      },
+      "parse_elapsed_sec": 6.73
+    },
+    {
+      "label": "neutrinos_run_121585",
+      "file": "raw/neutrinos_run_121585.odf.gz",
+      "archive_url": "https://icecube.umd.edu/PublicData/data/neutrinos_run_121585.odf.gz",
+      "note": "Official neutrino-enriched sample from 2013-01-10 (local South Pole date)",
+      "size_bytes": 233982,
+      "sha256": "4e380dd9400a53b9d35c7f601036f7a50f0fe925d03a1b120ce1647c2d4a4966",
+      "format": "IceCube ODF stream, gzip-compressed",
+      "events": 71,
+      "hits": 15975,
+      "dom_count_distinct_hit_coords": 4188,
+      "run_ids": [
+        121585
+      ],
+      "years": [
+        2013
+      ],
+      "event_start_utc_min": "2013-01-09T23:07:57.696850Z",
+      "event_start_utc_max": "2013-01-10T03:07:12.849540Z",
+      "first_event_start_time_ticks": 7744776968501434,
+      "last_event_start_time_ticks": 7888328495407656,
+      "time_span_seconds_from_event_starts": 14355.15269,
+      "event_length_units": "microseconds per official PublicData page",
+      "event_length_min": 10.457,
+      "event_length_max": 32.327,
+      "trigger_names_seen": [
+        "IN_ICE_SIMPLE_MULTIPLICITY",
+        "IN_ICE_STRING",
+        "IN_ICE_VOLUME"
+      ],
+      "q": {
+        "count": 15975,
+        "min": 0.07500000298023213,
+        "max": 9.425000190734863,
+        "mean": 0.9850187797091188,
+        "std": 0.6152734672234383,
+        "median": 0.925000011920929,
+        "p0_01": 0.07500000298023213,
+        "p0_1": 0.125,
+        "p1": 0.125,
+        "p50": 0.925000011920929,
+        "p99": 3.275000095367428,
+        "p99_9": 7.17630018329628,
+        "p99_99": 8.895779695319414,
+        "nonfinite": 0
+      },
+      "t": {
+        "count": 15975,
+        "min": 3954.0,
+        "max": 2012470.0,
+        "mean": 451474.3044131453,
+        "std": 585720.8607133946,
+        "median": 99002.9999999999,
+        "p0_01": 4184.7792,
+        "p0_1": 5406.648,
+        "p1": 6463.74,
+        "p50": 99002.9999999999,
+        "p99": 1964540.26,
+        "p99_9": 2007621.6940000004,
+        "p99_99": 2012143.2219999982,
+        "nonfinite": 0
+      },
+      "anomaly_counts": {
+        "q_le_0": 0,
+        "q_lt_0": 0,
+        "q_gt_100": 0,
+        "q_gt_400": 0,
+        "t_lt_0": 0,
+        "t_gt_1e6_ns": 3120,
+        "nonfinite_q": 0,
+        "nonfinite_t": 0
+      },
+      "dom_summary": {
+        "dom_records": 4188,
+        "doms_with_ge_100_hits": 0,
+        "top_10_doms": [
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": -10.97,
+            "y_m": 6.72,
+            "z_m": -409.31,
+            "hits": 30,
+            "q_mean_pe": 1.2050000011920927,
+            "q_std_pe": 1.229945813047651,
+            "t_mean_ns": 533625.533333333,
+            "t_std_ns": 540899.4050686766
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": 174.47,
+            "y_m": 315.54,
+            "z_m": 478.7,
+            "hits": 29,
+            "q_mean_pe": 1.0749999921897362,
+            "q_std_pe": 0.9760051970250854,
+            "t_mean_ns": 480939.99999999965,
+            "t_std_ns": 522491.22956796887
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": -10.97,
+            "y_m": 6.72,
+            "z_m": -178.03,
+            "hits": 26,
+            "q_mean_pe": 1.3596153901173513,
+            "q_std_pe": 0.9522007810965678,
+            "t_mean_ns": 1001874.9230769228,
+            "t_std_ns": 334917.14833314955
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": -189.98,
+            "y_m": 257.42,
+            "z_m": 297.11,
+            "hits": 25,
+            "q_mean_pe": 0.9489999985694884,
+            "q_std_pe": 0.37897756751966377,
+            "t_mean_ns": 446100.07999999984,
+            "t_std_ns": 172479.02746314852
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": -10.97,
+            "y_m": 6.72,
+            "z_m": -213.07,
+            "hits": 22,
+            "q_mean_pe": 0.9590909101746298,
+            "q_std_pe": 0.3273121845838611,
+            "t_mean_ns": 290592.1818181817,
+            "t_std_ns": 172165.47794455188
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": 57.2,
+            "y_m": -105.52,
+            "z_m": -273.54,
+            "hits": 22,
+            "q_mean_pe": 1.5159090676090932,
+            "q_std_pe": 1.6975674492833124,
+            "t_mean_ns": 1095655.6818181814,
+            "t_std_ns": 720707.8900412226
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": -9.13,
+            "y_m": -481.74,
+            "z_m": 277.96,
+            "hits": 21,
+            "q_mean_pe": 0.9464285742668875,
+            "q_std_pe": 0.4412027441434954,
+            "t_mean_ns": 472117.4285714284,
+            "t_std_ns": 729063.2313025991
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": -9.13,
+            "y_m": -481.74,
+            "z_m": 294.99,
+            "hits": 21,
+            "q_mean_pe": 0.6369047540993917,
+            "q_std_pe": 0.287395843007188,
+            "t_mean_ns": 178637.1904761904,
+            "t_std_ns": 188053.3183358021
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": 11.87,
+            "y_m": 179.19,
+            "z_m": 366.18,
+            "hits": 21,
+            "q_mean_pe": 0.865476192463012,
+            "q_std_pe": 0.3734074287727375,
+            "t_mean_ns": 620038.0952380949,
+            "t_std_ns": 385703.0885576925
+          },
+          {
+            "file_label": "neutrinos_run_121585",
+            "x_m": 101.04,
+            "y_m": 412.79,
+            "z_m": -363.64,
+            "hits": 21,
+            "q_mean_pe": 0.7059523810942965,
+            "q_std_pe": 0.3862136715335748,
+            "t_mean_ns": 202032.6190476189,
+            "t_std_ns": 468272.55849003897
+          }
+        ],
+        "q_mean_pe_across_doms_ge_100": {
+          "min": null,
+          "max": null,
+          "spread": null
+        },
+        "t_std_ns_across_doms_ge_100": {
+          "min": null,
+          "max": null
+        }
+      },
+      "parse_elapsed_sec": 0.15
+    }
+  ],
+  "totals": {
+    "observation_files": 3,
+    "geometry_files": 1,
+    "events": 9748,
+    "hits": 2271686,
+    "distinct_dom_coords_union_all_files": 8248,
+    "event_start_utc_min": "2010-01-01T16:44:13.194548Z",
+    "event_start_utc_max": "2013-04-27T03:57:56.284489Z",
+    "time_span_seconds_between_earliest_and_latest_event": 104670823.089941
+  },
+  "geometry": {
+    "file": "raw/test-data/geometry.odf",
+    "size_bytes": 175360,
+    "sha256": "58d22dadb9f2b559554881171a2336a7011cf2a93ce747c7553504747dc83774",
+    "dom_records": 5480,
+    "unique_strings": 86,
+    "x_range_m": [
+      -571.195983886718,
+      604.3400268554681
+    ],
+    "y_range_m": [
+      -521.2819824218747,
+      549.2440185546875
+    ],
+    "z_range_m": [
+      -513.619995117187,
+      1950.0799560546857
+    ],
+    "note": "Geometry file describes DOM (string, om) -> x,y,z in metres. Observed DOM counts for each observation file below are counted as distinct quantized hit coordinates (0.01 m) because detector geometry changed across years and the 2013 hit coordinates do not all coincide with this test-data geometry file."
+  },
+  "samples_csv": "output/q_t_samples.csv",
+  "per_dom_csv": "output/per_dom_stats.csv",
+  "totals_note": "DOM count is counted as distinct hit coordinates quantized to 0.01 m because hit x/y/z already carry the DOM position and detector geometry differs between 2010 and 2013 samples.",
+  "elapsed_sec": 8.74
+}

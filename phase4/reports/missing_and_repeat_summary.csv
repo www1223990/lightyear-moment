@@ -1,0 +1,9 @@
+dataset,requested_slots,valid_rows,missing_minutes,gaps,segments,invalid_zero_rows,duplicate_timestamps,notes
+NMDB_OULU_24h_original,1441,1441,0,0,1,0,0,Original countrate; no interpolation
+NMDB_OULU_7d_original,10081,10081,0,0,1,0,0,Original countrate; no interpolation
+NMDB_NAIN_24h_original,1441,1431,10,4,5,0,0,Original countrate; no interpolation
+NMDB_NAIN_7d_original,10081,6099,3982,16,17,0,0,Original countrate; no interpolation
+NMDB_APTY_24h_original,1441,1441,0,0,1,0,0,Original countrate; no interpolation
+NMDB_APTY_7d_original,10081,10081,0,0,1,0,0,Original countrate; no interpolation
+GOES18_XRSB,10078,10077,1,1,2,0,0,invalid zero/electron-flagged rows excluded; absent slots counted; no interpolation
+GOES19_XRSB,10078,8641,1437,6,7,1435,0,invalid zero/electron-flagged rows excluded; absent slots counted; no interpolation

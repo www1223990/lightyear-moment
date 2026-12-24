@@ -1,0 +1,66 @@
+{
+  "hese": {
+    "url": "https://icecube.wisc.edu/data-releases/2023/07/icecube-hese-12-year-data-release/",
+    "status": 200,
+    "title": "IceCube HESE 12-year data release – IceCube",
+    "excerpt": "IceCube HESE 12-year data release – IceCube Skip to content About Us IceCube Overview Press Guide FAQs IceCube Quick Facts #IceCube10 Science Research Highlights IceCube Beyond IceCube Data Releases Real-Time Alerts Publications Collaboration Meet the Collaboration Organization Institution List Impact Awards Current Authors Funding Agencies Outreach IceCube and Neutrinos Educational Programs Interactive Experiences Activities and Resources Connect with Us Life @ Pole Daily Life Working at the Pole Antarctic Animals Antarctic Weather Galleries News All Awards Collaboration Detector Life at the Pole Outreach Press Releases Research IceCube HESE 12-year data release Posted on July 26, 2023 by Staff Introduction This data release accompanies results presented at ICRC 2023 describing a revisited analysis of the HESE (high-energy starting events) sample with an additional 4.5 years of data tha",
+    "links": [
+      [
+        "dataverse.harvard.edu",
+        "https://doi.org/10.7910/DVN/PZNO2T"
+      ],
+      [
+        "Observation of high-energy neutrinos from the Galactic plane",
+        "https://icecube.wisc.edu/data-releases/2023/06/observation-of-high-energy-neutrinos-from-the-galactic-plane/"
+      ],
+      [
+        "Searching for Decoherence from Quantum Gravity at the IceCub",
+        "https://icecube.wisc.edu/data-releases/2024/03/searching-for-decoherence-from-quantum-gravity-at-the-icecube-south-pole-neutrino-observatory/"
+      ]
+    ]
+  },
+  "icecat": {
+    "url": "https://icecube.wisc.edu/data-releases/2023/04/icecat-1-the-icecube-event-catalog-of-alert-tracks/",
+    "status": 200,
+    "title": "ICECAT-1: the IceCube Event Catalog of Alert Tracks – IceCube",
+    "excerpt": "ICECAT-1: the IceCube Event Catalog of Alert Tracks – IceCube Skip to content About Us IceCube Overview Press Guide FAQs IceCube Quick Facts #IceCube10 Science Research Highlights IceCube Beyond IceCube Data Releases Real-Time Alerts Publications Collaboration Meet the Collaboration Organization Institution List Impact Awards Current Authors Funding Agencies Outreach IceCube and Neutrinos Educational Programs Interactive Experiences Activities and Resources Connect with Us Life @ Pole Daily Life Working at the Pole Antarctic Animals Antarctic Weather Galleries News All Awards Collaboration Detector Life at the Pole Outreach Press Releases Research ICECAT-1: the IceCube Event Catalog of Alert Tracks Posted on April 24, 2023 by Staff Introduction This data release accompanies a report published in The Astrophysical Journal Supplement presenting the first IceCube Event Catalog of Alert Trac",
+    "links": [
+      [
+        "dataverse.harvard.edu",
+        "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SCRUCD"
+      ],
+      [
+        "Evidence for neutrino emission from the nearby active galaxy",
+        "https://icecube.wisc.edu/data-releases/2022/11/evidence-for-neutrino-emission-from-the-nearby-active-galaxy-ngc-1068/"
+      ],
+      [
+        "Observation of high-energy neutrinos from the Galactic plane",
+        "https://icecube.wisc.edu/data-releases/2023/06/observation-of-high-energy-neutrinos-from-the-galactic-plane/"
+      ]
+    ]
+  },
+  "icetracks": {
+    "url": "https://icecube.wisc.edu/data-releases/2026/05/icecube-second-track-data-release-icetracks-dr2-data-from-2008-2022-for-neutrino-source-searches/",
+    "status": 200,
+    "title": "IceCube Second Track Data Release IceTracks-DR2: Data from 2008-2022 for Neutrino Source Searches – IceCube",
+    "excerpt": "IceCube Second Track Data Release IceTracks-DR2: Data from 2008-2022 for Neutrino Source Searches – IceCube Skip to content About Us IceCube Overview Press Guide FAQs IceCube Quick Facts #IceCube10 Science Research Highlights IceCube Beyond IceCube Data Releases Real-Time Alerts Publications Collaboration Meet the Collaboration Organization Institution List Impact Awards Current Authors Funding Agencies Outreach IceCube and Neutrinos Educational Programs Interactive Experiences Activities and Resources Connect with Us Life @ Pole Daily Life Working at the Pole Antarctic Animals Antarctic Weather Galleries News All Awards Collaboration Detector Life at the Pole Outreach Press Releases Research IceCube Second Track Data Release IceTracks-DR2: Data from 2008-2022 for Neutrino Source Searches Posted on May 21, 2026 by Jean DeMerit Introduction This data release (referred to as “IceTracks-DR2",
+    "links": [
+      [
+        "here",
+        "https://icecube.wisc.edu/data-releases/2021/01/all-sky-point-source-icecube-data-years-2008-2018/"
+      ],
+      [
+        "here",
+        "https://doi.org/10.7910/DVN/VKL316"
+      ],
+      [
+        "dataverse.harvard.edu",
+        "https://doi.org/10.7910/DVN/MMIIZA"
+      ],
+      [
+        "Physics potential of the IceCube Upgrade for atmospheric neu",
+        "https://icecube.wisc.edu/data-releases/2026/01/physics-potential-of-the-icecube-upgrade-for-atmospheric-neutrino-oscillations/"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "run_start_utc": "2026-12-24T03:41:30Z",
+  "baseline_captured_utc": "2026-12-24T03:41:30Z",
+  "polls_completed_total": 59,
+  "sessions": 1,
+  "session": {
+    "session_id": "S1_20261224",
+    "started_utc": "2026-12-24T03:41:30Z",
+    "duration_minutes_target": 45.0,
+    "interval_seconds": 30,
+    "polls_completed": 59,
+    "http_200": 59,
+    "new_rows": {
+      "OULU": 28,
+      "NAIN": 26,
+      "APTY": 28
+    },
+    "old_rows_downloaded": {
+      "OULU": 4043,
+      "NAIN": 3952,
+      "APTY": 4063
+    },
+    "first_new_timestamp_utc": {
+      "OULU": "2026-12-24T03:42:00Z",
+      "NAIN": "2026-12-24T03:42:00Z",
+      "APTY": "2026-12-24T03:42:00Z"
+    },
+    "last_new_timestamp_utc": {
+      "OULU": "2026-12-24T04:09:00Z",
+      "NAIN": "2026-12-24T04:07:00Z",
+      "APTY": "2026-12-24T04:09:00Z"
+    },
+    "ended_utc": "2026-12-24T04:11:48Z",
+    "actual_duration_seconds": 1817.969,
+    "stopped_by_signal": true
+  },
+  "baseline": {
+    "OULU": {
+      "rows": 69,
+      "first_timestamp_utc": "2026-12-24T02:31:00Z",
+      "last_timestamp_utc": "2026-12-24T03:39:00Z",
+      "latest_observation_age_s": 150.497
+    },
+    "NAIN": {
+      "rows": 67,
+      "first_timestamp_utc": "2026-12-24T02:31:00Z",
+      "last_timestamp_utc": "2026-12-24T03:37:00Z",
+      "latest_observation_age_s": 270.497
+    },
+    "APTY": {
+      "rows": 69,
+      "first_timestamp_utc": "2026-12-24T02:31:00Z",
+      "last_timestamp_utc": "2026-12-24T03:39:00Z",
+      "latest_observation_age_s": 150.497
+    }
+  },
+  "new_rows_total": {
+    "OULU": 28,
+    "NAIN": 26,
+    "APTY": 28
+  }
+}
