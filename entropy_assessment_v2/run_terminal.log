@@ -1,0 +1,15 @@
+NIST tool: usnistgov/SP800-90B_EntropyAssessment version=1.1.8 commit=87c104d0ed4cbc96103e7b8b38d6f2c7e0a6b289
+input: data_raw/paf_241017_160822_B02.rf kept_samples=4713650 outliers_removed=334
+legacy_int16_clip: clipped=109440 (2.3218%), 0x00=1.5379%, 0xFF=1.5464%, combined=3.0843%
+mod16_wrap low8: clipped=0, 0x00=0.3878%, 0xFF=0.3922%, combined=0.7800%
+int32_diff_low8: clipped=0, identical_to_mod16_low8=True
+mod16_low8: global_min=7.294468713639780 bits/symbol (= bits/byte), limiting=Compression Test (for bit strings only), H_original=7.669166393255575, H_bitstring=0.911808589204973 bits/bit
+int32_low8: global_min=7.294468713639780 bits/symbol (= bits/byte), limiting=Compression Test (for bit strings only), H_original=7.669166393255575, H_bitstring=0.911808589204973 bits/bit
+mod16_u16le: global_min=6.085742399516724 bits/symbol (= bits/byte), limiting=Collision Test (for bit strings only), H_original=7.427984320679065, H_bitstring=0.760717799939591 bits/bit
+compression[legacy_int16_clip_low8]: zlib ratio=0.999569760 (4711622 B), lzma ratio=1.000063221 (4713948 B)
+compression[mod16_low8]: zlib ratio=1.000306769 (4715096 B), lzma ratio=1.000063221 (4713948 B)
+compression[int32_low8]: zlib ratio=1.000306769 (4715096 B), lzma ratio=1.000063221 (4713948 B)
+compression[mod16_u16le]: zlib ratio=0.999930097 (9426641 B), lzma ratio=1.000056008 (9427828 B)
+protected_artifacts.all_unchanged=True
+report: reports/entropy_assessment_v2.json
+conclusion: non-clipping quantization eliminates the observed int16 saturation boundary pile-up (0x00+0xFF 3.0843% -> 0.7800%), and the conservative minimum entropy rises from 4.041052 to 7.294469 bits/byte, matching the v1 unclipped sensitivity value (7.294469); extra mod16 u16le yields 6.085742 bits/byte.

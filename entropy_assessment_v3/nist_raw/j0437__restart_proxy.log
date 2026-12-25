@@ -1,0 +1,53 @@
+Opening file: '/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_restart_proxy_1m.bin' (SHA-256 hash f90569a2f1ac34de65d46374110d186c890d47b8009f72d3916dfbf79d0091a9)
+Loaded 1000000 samples made up of 256 distinct 8-bit-wide symbols.
+H_I: 7.294469
+ALPHA: 5.0251553006530614e-06, X_cutoff: 24
+X_max: 16
+
+Restart Sanity Check Passed...
+Calculating baseline statistics...
+
+Running non-IID tests...
+
+Running Most Common Value Estimate...
+Literal MCV Estimate: mode = 4104, p-hat = 0.004104, p_u = 0.0042686751117377896
+	Most Common Value Estimate (Rows) = 7.871996 / 8 bit(s)
+Literal MCV Estimate: mode = 4104, p-hat = 0.004104, p_u = 0.0042686751117377896
+	Most Common Value Estimate (Cols) = 7.871996 / 8 bit(s)
+
+Running Tuple Estimates...
+Literal t-Tuple Estimate: t = 1, p-hat_max = 0.00410400000000000000021, p_u = 0.004268675111737789506074
+Literal LRS Estimate: u = 2, v = 4, p-hat = 0.0039277605090054303, p_u = 0.004088875226679165
+Literal t-Tuple Estimate: t = 2, p-hat_max = 0.006000003000002250001758, p_u = 0.006198926559604729706657
+Literal LRS Estimate: u = 3, v = 4, p-hat = 0.0039842895762433638, p_u = 0.0041465549441134798
+	T-Tuple Test Estimate (Rows) = 7.871996 / 8 bit(s)
+	T-Tuple Test Estimate (Cols) = 7.333766 / 8 bit(s)
+	LRS Test Estimate (Rows) = 7.934080 / 8 bit(s)
+	LRS Test Estimate (Cols) = 7.913871 / 8 bit(s)
+
+Running Predictor Estimates...
+Literal MultiMCW Prediction Estimate: N = 999937, Pglobal' = 0.004043452377795533 (C = 3883) Plocal can't affect result (r = 3)
+	Multi Most Common in Window (MultiMCW) Prediction Test Estimate (Rows) = 7.950197 / 8 bit(s)
+Literal MultiMCW Prediction Estimate: N = 999937, Pglobal' = 0.0041016229419622626 (C = 3940) Plocal can't affect result (r = 3)
+	Multi Most Common in Window (MultiMCW) Prediction Test Estimate (Cols) = 7.929589 / 8 bit(s)
+Literal Lag Prediction Estimate: N = 999999, Pglobal' = 0.0041523852950180844 (C = 3990) Plocal can't affect result (r = 3)
+	Lag Prediction Test Estimate (Rows) = 7.911844 / 8 bit(s)
+Literal Lag Prediction Estimate: N = 999999, Pglobal' = 0.0040615711465708431 (C = 3901) Plocal can't affect result (r = 3)
+	Lag Prediction Test Estimate (Cols) = 7.943746 / 8 bit(s)
+Literal MultiMMC Prediction Estimate: N = 999998, Pglobal' = 0.0040728005658059487 (C = 3912) Plocal can't affect result (r = 3)
+	Multi Markov Model with Counting (MultiMMC) Prediction Test Estimate (Rows) = 7.939763 / 8 bit(s)
+Literal MultiMMC Prediction Estimate: N = 999998, Pglobal' = 0.0040748415055271306 (C = 3914) Plocal can't affect result (r = 3)
+	Multi Markov Model with Counting (MultiMMC) Prediction Test Estimate (Cols) = 7.939040 / 8 bit(s)
+Literal LZ78Y Prediction Estimate: N = 999983, Pglobal' = 0.0040708206731961058 (C = 3910) Plocal can't affect result (r = 3)
+	LZ78Y Prediction Test Estimate (Rows) = 7.940465 / 8 bit(s)
+Literal LZ78Y Prediction Estimate: N = 999983, Pglobal' = 0.0040759231056475406 (C = 3915) Plocal can't affect result (r = 3)
+	LZ78Y Prediction Test Estimate (Cols) = 7.938657 / 8 bit(s)
+
+H_r: 7.871996
+H_c: 7.333766
+H_I: 7.294469
+
+Validation Test Passed...
+
+min(H_r, H_c, H_I): 7.294469
+

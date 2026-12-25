@@ -1,0 +1,69 @@
+{
+   "IID" : false,
+   "commandline" : "/home/user/Doubao/chats/38461728159424770/lightyear-moment/.cache/tools/SP800-90B_EntropyAssessment/cpp/ea_non_iid -i -vv -o /home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/nist_raw/j1022__low8_block_1.json /home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_block_1.bin 8",
+   "dateTimeStamp" : "20261224231042",
+   "errorLevel" : 0,
+   "filename" : "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_block_1.bin",
+   "sha256" : "ae716d3b4232e55ffb9ecb8d013e2482852005dea10e66aa3c607f467fa0ad27",
+   "testCases" : [
+      {
+         "hBitstring" : 0.99816954611953124,
+         "hOriginal" : 7.8897118690308474,
+         "mcvEstimateMode" : 4791.0,
+         "mcvEstimatePHat" : 0.0040655891285586634,
+         "mcvEstimatePU" : 0.0042165773376461402,
+         "testCaseDesc" : "Most Common Value"
+      },
+      {
+         "hBitstring" : 0.93908199236858403,
+         "testCaseDesc" : "Collision Test (for bit strings only)"
+      },
+      {
+         "hBitstring" : 0.99885792395741291,
+         "testCaseDesc" : "Markov Test (for bit strings only)"
+      },
+      {
+         "hBitstring" : 0.93285740615369639,
+         "testCaseDesc" : "Compression Test (for bit strings only)"
+      },
+      {
+         "binTTupleRes" : 0.936257216129879,
+         "tTupleRes" : 7.3616684488436919,
+         "testCaseDesc" : "T-Tuple Test"
+      },
+      {
+         "binLrsRes" : 0.98406584944892272,
+         "lrsRes" : 7.9471787010875392,
+         "testCaseDesc" : "LRS Test"
+      },
+      {
+         "hBitstring" : 0.99858577804772852,
+         "hOriginal" : 7.9639851845752334,
+         "testCaseDesc" : "Multi Most Common in Window Test"
+      },
+      {
+         "hBitstring" : 0.99934397130806463,
+         "hOriginal" : 7.9408871958037786,
+         "testCaseDesc" : "Lag Prediction Test"
+      },
+      {
+         "hBitstring" : 0.99834898860677279,
+         "hOriginal" : 7.9715555861108554,
+         "testCaseDesc" : "Multi Markov Model with Counting Test (MultiMMC)"
+      },
+      {
+         "hBitstring" : 0.99827118479342802,
+         "hOriginal" : 7.972476959825733,
+         "testCaseDesc" : "LZ78Y Test"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "hAssessed" : 7.3616684488436919,
+         "hBitstring" : 0.93285740615369639,
+         "hOriginal" : 7.3616684488436919,
+         "testCaseDesc" : "Overall"
+      }
+   ],
+   "toolVersion" : "1.1.8",
+   "type" : ""
+}

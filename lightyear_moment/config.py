@@ -35,6 +35,13 @@ LEGACY_RAW_RF = PROJECT_ROOT / "data_raw" / "paf_241017_160822_B02.rf"
 # ---------------------------------------------------------------------------
 DEFAULT_OUTPUT_DIGITS = 100_000
 DEFAULT_MAD_K = 4.0
+# Quantisation modes for ``core.purify.purify_payload``.  The legacy mode is
+# the default so existing generation pipelines and sealed outputs remain
+# byte-for-byte compatible; the non-clipping modes are opt-in assessment and
+# experiment options.
+DEFAULT_QUANTIZATION_MODE = "legacy_int16_clip"
+QUANTIZATION_MODES = ("legacy_int16_clip", "int32_diff_low8", "mod16_wrap")
+MOD16_OUTPUT_MODES = ("low8", "u16le")
 DEFAULT_WHITEN_CHUNK_BYTES = 64      # raw bytes consumed per SHA-256 block
 DEFAULT_WHITEN_OUTPUT_BYTES = 32     # SHA-256 digest size
 DEFAULT_SALT_BYTES = 32

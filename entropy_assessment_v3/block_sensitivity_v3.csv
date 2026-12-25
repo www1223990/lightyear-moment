@@ -1,0 +1,8 @@
+source_key,target,block_index,sample_count,global_min_entropy_bits_per_byte,limiting_estimator
+j0437,J0437-4715,0,1178401,7.225335319965903,Compression Test (for bit strings only)
+j0437,J0437-4715,1,1178430,6.697764375549361,LZ78Y Test
+j0437,J0437-4715,2,1178414,6.697759466488089,LZ78Y Test
+j0437,J0437-4715,3,1178405,7.042879143980662,Compression Test (for bit strings only)
+j1022,J1022+1001,0,1178427,7.361668448843692,T-Tuple Test
+j1022,J1022+1001,1,1178420,7.368230727622634,Compression Test (for bit strings only)
+j1022,J1022+1001,2,1178418,7.2624072845701955,Compression Test (for bit strings only)

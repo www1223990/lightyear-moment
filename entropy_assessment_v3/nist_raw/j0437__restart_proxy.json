@@ -1,0 +1,60 @@
+{
+   "IID" : false,
+   "commandline" : "/home/user/Doubao/chats/38461728159424770/lightyear-moment/.cache/tools/SP800-90B_EntropyAssessment/cpp/ea_restart -n -v -o /home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/nist_raw/j0437__restart_proxy.json /home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_restart_proxy_1m.bin 8 7.294468713639780",
+   "dateTimeStamp" : "20261224231351",
+   "errorLevel" : 0,
+   "filename" : "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_restart_proxy_1m.bin",
+   "sha256" : "f90569a2f1ac34de65d46374110d186c890d47b8009f72d3916dfbf79d0091a9",
+   "testCases" : [
+      {
+         "dataWordSize" : 8.0,
+         "h_c" : 7.8719959212147845,
+         "h_r" : 7.8719959212147845,
+         "testCaseDesc" : "Most Common Value"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "h_c" : 7.3337658725840837,
+         "h_r" : 7.8719959212147845,
+         "testCaseDesc" : "T-Tuple Test"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "h_c" : 7.9138710757053747,
+         "h_r" : 7.9340802454216055,
+         "testCaseDesc" : "LRS Test"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "h_c" : 7.9295894122407526,
+         "h_r" : 7.950196664606203,
+         "testCaseDesc" : "Multi Most Common in Window Test"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "h_c" : 7.9437463683609311,
+         "h_r" : 7.9118439687548001,
+         "testCaseDesc" : "Lag Prediction Test"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "h_c" : 7.9390403390942996,
+         "h_r" : 7.9397631135240818,
+         "testCaseDesc" : "Multi Markov Model with Counting Test (MultiMMC)"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "h_c" : 7.9386574500738121,
+         "h_r" : 7.9404646150360412,
+         "testCaseDesc" : "LZ78Y Test"
+      },
+      {
+         "h_c" : 7.3337658725840837,
+         "h_i" : 7.2944687136397803,
+         "h_r" : 7.8719959212147845,
+         "testCaseDesc" : "Overall"
+      }
+   ],
+   "toolVersion" : "1.1.8",
+   "type" : "Restart"
+}

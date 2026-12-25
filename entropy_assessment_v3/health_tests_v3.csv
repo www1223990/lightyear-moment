@@ -1,0 +1,7 @@
+source_key,target,h_variant,h_bits,rct_max_run,rct_cutoff,rct_pass,apt_windows,apt_bonf_violations,apt_max_symbol_count
+j0437,J0437-4715,using_source_own_assessed_h,7.29446871363978,3,4,True,4603,0,18
+j0437,J0437-4715,using_preregistered_h_4_0,4.0,3,6,True,4603,0,18
+j0437,J0437-4715,using_preregistered_h_7_29446871364,7.29446871363978,3,4,True,4603,0,18
+j1022,J1022+1001,using_source_own_assessed_h,7.470513741000421,3,4,True,3452,0,17
+j1022,J1022+1001,using_preregistered_h_4_0,4.0,3,6,True,3452,0,17
+j1022,J1022+1001,using_preregistered_h_7_29446871364,7.29446871363978,3,4,True,3452,0,17

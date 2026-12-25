@@ -1,0 +1,456 @@
+{
+  "schema": "lightyear-moment.provenance-manifest/v3",
+  "generated_at_utc": "2026-12-25T01:20:10Z",
+  "signed": false,
+  "signature_note": "Unsigned SHA-256 manifest; external signing/attestation is recommended and not implemented.",
+  "excluded_paths": [
+    "README.md (documentation section is merged into each local checkout and excluded from immutable evidence hashes)"
+  ],
+  "files": [
+    {
+      "path": "entropy_assessment_v3/block_sensitivity_v3.csv",
+      "size_bytes": 614,
+      "sha256": "ac74575e1aa15a7346703cb34a294088d31a27eafa6d22bffddf752d27330b36"
+    },
+    {
+      "path": "entropy_assessment_v3/health_tests_v3.csv",
+      "size_bytes": 600,
+      "sha256": "bab7168335b1ae8bde1cd2b91bd35d9f7fef82187c8b484407e608b5594a6afa"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_legacy_low8_block_1.bin",
+      "size_bytes": 1178401,
+      "sha256": "624affc672c041fd88f2c11ab10c35f90f129a2a9f3d259569bcad48a71ea220"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_legacy_low8_block_2.bin",
+      "size_bytes": 1178430,
+      "sha256": "548d2a8a16e685e165f19e1bac06bad4d644748e4469a2698ca2b895dc8637d5"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_legacy_low8_block_3.bin",
+      "size_bytes": 1178414,
+      "sha256": "5e63eabc1d02c9c1ed9d99bdb50592573ee038484cff36848c8ec3dcc97cda51"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_legacy_low8_block_4.bin",
+      "size_bytes": 1178405,
+      "sha256": "d0ab5dc61a471d9a087ceddcb4b4f05ad39e28b422594faed667b996a76d2331"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_legacy_low8_full.bin",
+      "size_bytes": 4713650,
+      "sha256": "89575bee3f16f050a6016954598d5180785e041822522aa78b073acf04dc3e1b"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_low8_block_1.bin",
+      "size_bytes": 1178401,
+      "sha256": "e1add6abcd1b92019c8937fd336de0391ebdfa738f4cc52c5d12599bd723951f"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_low8_block_2.bin",
+      "size_bytes": 1178430,
+      "sha256": "8a010f12f067e1e641d356693f6bef811d988178a9708d1a792d5868586764b9"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_low8_block_3.bin",
+      "size_bytes": 1178414,
+      "sha256": "c71400b8ccbdab4c6722387d763063bcd69c5cd80b081964dc894217cfb45fcb"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_low8_block_4.bin",
+      "size_bytes": 1178405,
+      "sha256": "e013c441cd9b3c4ede45dd0798c29b72dc72df96479f34e465f272bf4bff8ce7"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_low8_full.bin",
+      "size_bytes": 4713650,
+      "sha256": "c833660470382f5d18bd8ece9f9c68ee95c3597b840284f2afbab95f529852e3"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_low8_restart_proxy_1m.bin",
+      "size_bytes": 1000000,
+      "sha256": "f90569a2f1ac34de65d46374110d186c890d47b8009f72d3916dfbf79d0091a9"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_profile.bin",
+      "size_bytes": 1024,
+      "sha256": "5022c4d47e3e3f510f6cbb34020d436392dcbac3414a2318c8a3a14069620958"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_profile_periodic_control.bin",
+      "size_bytes": 4713650,
+      "sha256": "2f5e4aac02ba0563766a8b38c2718c086e3b1bc6db0bb280d7f70e4768d12bdf"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_u16le_block_1.bin",
+      "size_bytes": 2356802,
+      "sha256": "46bdba57e6bcc3b6bda37f7d6aa5e9111233ea42ada0a1aa0c841f0339977ba8"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_u16le_block_2.bin",
+      "size_bytes": 2356860,
+      "sha256": "610cfc686cd134c20d781876775ced4bb2bf083e27992e5455225ade4f0db6f5"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_u16le_block_3.bin",
+      "size_bytes": 2356828,
+      "sha256": "8e8ab214f9803c3499a041bc50f472dbb573a49a96cf9cf76b11ea56a7f5591e"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_u16le_block_4.bin",
+      "size_bytes": 2356810,
+      "sha256": "97bead056c99ca3f152c7f8b94dff9dc0582c1fe01a7d44b3f35d45147a6be85"
+    },
+    {
+      "path": "entropy_assessment_v3/j0437_u16le_full.bin",
+      "size_bytes": 9427300,
+      "sha256": "3350bcd533042f204f1bd804244756c66e19aca7b542e0284dc28c88a242d52c"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_legacy_low8_block_1.bin",
+      "size_bytes": 1178427,
+      "sha256": "7a45002dddc43df05398cd7b74d6d04c438b2c2f3c6c2fefd5004eaae0b6dc1d"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_legacy_low8_block_2.bin",
+      "size_bytes": 1178420,
+      "sha256": "60eee3818f725923467a2896d0b970c20ca9f60bf26b1b67832056bfc9bba411"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_legacy_low8_block_3.bin",
+      "size_bytes": 1178418,
+      "sha256": "2280db12ab8b695bf39154c730b50bbcea38eedc2f2549b68f493faba9ae0be6"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_legacy_low8_full.bin",
+      "size_bytes": 3535265,
+      "sha256": "2eb6d8ac2b680cb063c74e080f6343f499e45d8036a413666a5cdb3658573425"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_low8_block_1.bin",
+      "size_bytes": 1178427,
+      "sha256": "ae716d3b4232e55ffb9ecb8d013e2482852005dea10e66aa3c607f467fa0ad27"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_low8_block_2.bin",
+      "size_bytes": 1178420,
+      "sha256": "921d5fe719ccde2cf178f21d1f85a783b8cf6b003af482bd11ef1c71920e8458"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_low8_block_3.bin",
+      "size_bytes": 1178418,
+      "sha256": "d6a5075a48427c51de75ebb8e025f38ef9051cc8d506636ee76fa039ca3fd465"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_low8_full.bin",
+      "size_bytes": 3535265,
+      "sha256": "95d363ed947032dd28fcdad8ee0810ed9d5a995114082695fd0a53b00d7f9538"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_low8_restart_proxy_1m.bin",
+      "size_bytes": 1000000,
+      "sha256": "5ba20be5fb9f8a245ff8177d88f984cbd1648a870d1ad0ba95e243364224d851"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_profile.bin",
+      "size_bytes": 1024,
+      "sha256": "739a9de650ca30360d2298cccac0060f22cc5733234922d35df7ac2b59106bd0"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_profile_periodic_control.bin",
+      "size_bytes": 3535265,
+      "sha256": "c2f5a10785e1a51575bea3eefd42dae44859c7feb92d3b1e574a9c10aae92f08"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_u16le_block_1.bin",
+      "size_bytes": 2356854,
+      "sha256": "44b36ace974ea0a3f6bc5f65c341c5010d8bdf1c0b4fee24a7ff0a0c3be30d5b"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_u16le_block_2.bin",
+      "size_bytes": 2356840,
+      "sha256": "532a0d4c63936e438f604c2b33542a3ea80ddfcc0314ea29c0e6f16d66a9994c"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_u16le_block_3.bin",
+      "size_bytes": 2356836,
+      "sha256": "4464b1a6be92ec5e96b308bb3c0617c666e920ec5623824e537a2f5a59b2ea7f"
+    },
+    {
+      "path": "entropy_assessment_v3/j1022_u16le_full.bin",
+      "size_bytes": 7070530,
+      "sha256": "a3219fe1f9d1cdf981cfe6f604e760fbdd844707b4f4d7fb7ef50e9fe420111f"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__iid_low8_full.json",
+      "size_bytes": 3506,
+      "sha256": "b193c200adbea3064b15fa485cce9e25c4756d20a4c9e729505484e1c2ffdd9e"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__iid_low8_full.log",
+      "size_bytes": 3939,
+      "sha256": "ab726dd80b1dc4f28454c3e2f7f454c48c9431f8742be06d332e7eca56013d97"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__legacy_low8_full.json",
+      "size_bytes": 2551,
+      "sha256": "e92da084c87be2288657504f601931ef9df9ab4c6db6702c514856cc079fa6d8"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__legacy_low8_full.log",
+      "size_bytes": 6433,
+      "sha256": "bbbf7df5423fddf3dc04a3d02e416658d9be72c6ee7095a5a6b2ae60623dbc0e"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_1.json",
+      "size_bytes": 2539,
+      "sha256": "885db39bbd6dc2de08a7ca33802e673a440dbf4f8d2e93a9325967b460ff3ae7"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_1.log",
+      "size_bytes": 6426,
+      "sha256": "1f9c5b474a2b22b3630e67a169166814aa05d8bc7b964e4c0805dcb88647fe03"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_2.json",
+      "size_bytes": 2539,
+      "sha256": "c5f89edee5bd972b83fc8d633db5f0faafa35b60900c422ddda4c082b00ee1be"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_2.log",
+      "size_bytes": 6423,
+      "sha256": "12a3c4eacfd125c041f9d32a410241e7cef57004b58940ff1378c8020103f068"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_3.json",
+      "size_bytes": 2541,
+      "sha256": "bb396df50e5534dc414ea939b2b91038af2a9886122d61e77d08471e7f6516b2"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_3.log",
+      "size_bytes": 6425,
+      "sha256": "28a01c3285715314b91026e3256025555d10de22613a3ba8261e62dc46e3791b"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_4.json",
+      "size_bytes": 2539,
+      "sha256": "067512c4cb2303474b11b4c9c17c2bfc3ac41f42fe89a35884fcf0aaf99e3427"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_block_4.log",
+      "size_bytes": 6427,
+      "sha256": "007ba4991f802876f9625b79055a66e182f2a4189edf3be2c2838c750c5afa2d"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_full.json",
+      "size_bytes": 2530,
+      "sha256": "50e56678a171f032ced7995a8128f0de3cd9c8b749d454d44519b4fac48772a1"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__low8_full.log",
+      "size_bytes": 6437,
+      "sha256": "f7f731d37342e09fdf2497901a0595dde8684f2e45a14de2353ba81e81cb8feb"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__profile_periodic_control.json",
+      "size_bytes": 2586,
+      "sha256": "86b650b3e6d716a9cd95e39c38a09dbd466dfafb3a57095057d7e10a0ea0ae79"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__profile_periodic_control.log",
+      "size_bytes": 6551,
+      "sha256": "0bd20fab67ce7cd0f0656e827f815941272c9f8a688492c7a444be928a912653"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__restart_proxy.json",
+      "size_bytes": 2131,
+      "sha256": "e2781a62899c9b92ac5e0500620fe9e8e5ee9ceeaa04071310cff7f8820b330f"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__restart_proxy.log",
+      "size_bytes": 3154,
+      "sha256": "81bf54620eaf3f1db1ca5b7c234ad893983c873e3cedfcf4c835488a4c7793de"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__u16le_full.json",
+      "size_bytes": 2532,
+      "sha256": "d230fbbc79e466ea49d5fa4c7eab5b6f3c925e13a64d5e84911937a990d403a1"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j0437__u16le_full.log",
+      "size_bytes": 6433,
+      "sha256": "e34f35675e5a5841dd99e89a98f9f437ef98916b92049a47697f425494175017"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__iid_low8_full.json",
+      "size_bytes": 3501,
+      "sha256": "2e465eb84f1603625ba6a9d24967387d67d9ef0cdf9a7b2c682626847cb01194"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__iid_low8_full.log",
+      "size_bytes": 3941,
+      "sha256": "c5120553f74b149f2ce6173bd37c2471de24c19d64267606288cc9ad4b58732f"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__legacy_low8_full.json",
+      "size_bytes": 2549,
+      "sha256": "a3f941c917e47c6fe429c8250e453b3083d3682f2c66ed4ce802af19e9029b75"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__legacy_low8_full.log",
+      "size_bytes": 6427,
+      "sha256": "116a58135f920a31865a53a5a23e33c4cadacf55fd2e58e454df4471d7e809c0"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_block_1.json",
+      "size_bytes": 2538,
+      "sha256": "cb16f25c98b3609b58093a1ec11d099e921227b6f22346c701b805e050fbd482"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_block_1.log",
+      "size_bytes": 6423,
+      "sha256": "ff4278f8eb9a7c0ad9c322fd519b5a15a02b5a0f4f936c7b8d1554d2e29560ba"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_block_2.json",
+      "size_bytes": 2537,
+      "sha256": "e3169588d5d4819d600be34bbaeb059febd9066128ec5c21b81f58922308a543"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_block_2.log",
+      "size_bytes": 6424,
+      "sha256": "0add7fd4ea6c831c01d98b6035a24bd377442734a315ddac4e740290427b5721"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_block_3.json",
+      "size_bytes": 2524,
+      "sha256": "ebcf42ab6c2bfe71fe4c52c6a9e99aaaed69c03e50a8190bf8bbe6e5fdb1b0ad"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_block_3.log",
+      "size_bytes": 6406,
+      "sha256": "7e9a62eb34aa7bfef3135c00e8bd6723cd47ef67c08d264b2b5c1871ab00f696"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_full.json",
+      "size_bytes": 2527,
+      "sha256": "c50533e27f0250264c901ffe17b950eb16b73907d3ba29a66dbb93db162a278c"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__low8_full.log",
+      "size_bytes": 6437,
+      "sha256": "a7587314f6acaa3ac15e4cea234ca0922964d91e6d298ecf27068455501bdab1"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__profile_periodic_control.json",
+      "size_bytes": 2589,
+      "sha256": "08218867dfdd0ce66f0f39c1313d0161d9314b93b6b08772266d05b2d856c118"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__profile_periodic_control.log",
+      "size_bytes": 6547,
+      "sha256": "498c6463eafc0632798ed3b37366a76d9c0df5befc8329c3cdf48b2d5854cf8e"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__restart_proxy.json",
+      "size_bytes": 2132,
+      "sha256": "a1e21fa35e151edf8497924262deff2fb805afdeb819605c3c184c4fc03edec4"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__restart_proxy.log",
+      "size_bytes": 3156,
+      "sha256": "c9624407dc7987516c1a8de0c4dc7847b02c2e9afb723cf25e0b87fe97d043b3"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__u16le_full.json",
+      "size_bytes": 2535,
+      "sha256": "2c29963cc463559201273534b2695e4c588543b7fdd0bb29e1937ae476d76169"
+    },
+    {
+      "path": "entropy_assessment_v3/nist_raw/j1022__u16le_full.log",
+      "size_bytes": 6436,
+      "sha256": "b3b505f11eef617efdc60c505772a1c8a4a2543f2ec6ef75fb155b8880166058"
+    },
+    {
+      "path": "entropy_assessment_v3/prepared_inputs_v3.json",
+      "size_bytes": 29482,
+      "sha256": "71eb94eb04dbaa6ea260e9609029bd3ebbde98e2d91a7d699a9619933ff31e77"
+    },
+    {
+      "path": "entropy_assessment_v3/protocol_v3.json",
+      "size_bytes": 1873,
+      "sha256": "2e98e0236679f63bfaa92f86e997dc1b05a17fb9f6e2bf9405c52b8605d5e175"
+    },
+    {
+      "path": "entropy_assessment_v3/summary_table_v3.csv",
+      "size_bytes": 1138,
+      "sha256": "f200baa7eadbb6c153a4d37998bc4882af1568f7e326134bd308816eec71357a"
+    },
+    {
+      "path": "reports/entropy_assessment_v3.json",
+      "size_bytes": 224559,
+      "sha256": "c3672a8b6dc4f50dfe77d4bccc341c79428112f2d9bdc085373e358cd20d5918"
+    },
+    {
+      "path": "reports/baseband_data_availability_v3.json",
+      "size_bytes": 2254,
+      "sha256": "2ac78f8a4d99edc4a277a0390c4a651714b2163cae5234ed18fab43c6b598a67"
+    },
+    {
+      "path": "reports/rigor_v3_status.json",
+      "size_bytes": 2902,
+      "sha256": "257a0c1b5424ac36a16e4ae16902b21bcdc73698f46181dd4b04f91a6d65e8cd"
+    },
+    {
+      "path": "docs/entropy_protocol_v3.md",
+      "size_bytes": 4782,
+      "sha256": "12a2d1c3b17dd203d8dec0edfb22f1c4e82d93fd4e86bf1f1065b931597e90af"
+    },
+    {
+      "path": "docs/noise_source_model_v3.md",
+      "size_bytes": 4019,
+      "sha256": "4092882eaec698d287888617dd75248b66539159d3b7fe5df4981ce612767cf5"
+    },
+    {
+      "path": "docs/extractor_security_argument.md",
+      "size_bytes": 4445,
+      "sha256": "993bd37ba74acda37432aa30d08a863e412adcdcdc148ea996ccf156e709ffff"
+    },
+    {
+      "path": "docs/threat_model_v3.md",
+      "size_bytes": 3536,
+      "sha256": "586d32efbd2cca1c046065e48dc78b2d6fcb7b93e6f5b319d897ddd560973bec"
+    },
+    {
+      "path": "docs/rigor_v3_results_summary.md",
+      "size_bytes": 4956,
+      "sha256": "57405c9b2420518fdfdf91040c649e241f9d792f9ef219262eeb2e73287ae650"
+    },
+    {
+      "path": "lightyear_moment/entropy_rigor_v3.py",
+      "size_bytes": 53442,
+      "sha256": "794d67157a76f95eb74ffb28f139c301b943dfad32f8191741d4aceb855ca048"
+    },
+    {
+      "path": "scripts/verify_rigor_v3.py",
+      "size_bytes": 1626,
+      "sha256": "ca183f3f7454f8376f4450f25d1b75552e639ba3f137c9d01e271d1d71db013a"
+    },
+    {
+      "path": "tests/test_rigor_v3.py",
+      "size_bytes": 2619,
+      "sha256": "fa858c56c0bea7fed51e8f03bdcb4c26b688e9494cfd9841a9883f6c82097e21"
+    },
+    {
+      "path": "data_raw/paf_241017_160822_B02.rf",
+      "size_bytes": 9529920,
+      "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d"
+    },
+    {
+      "path": "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+      "size_bytes": 7156800,
+      "sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239"
+    }
+  ]
+}

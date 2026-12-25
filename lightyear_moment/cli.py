@@ -15,6 +15,7 @@ import numpy as np
 from . import __version__
 from .config import (
     PROJECT_ROOT, PROTECTED_ARTIFACTS, REPORTS_DIR, OUTPUTS_DIR, SECONDS_PER_DAY,
+    DEFAULT_QUANTIZATION_MODE, MOD16_OUTPUT_MODES, QUANTIZATION_MODES,
     ensure_output_writable,
 )
 from .sources import open_source
@@ -870,6 +871,86 @@ def cmd_run(args) -> int:
     return 0
 
 
+def cmd_purify_quantize(args) -> int:
+    """Purify a PSRFITS payload with an explicitly selected quantization mode."""
+    import hashlib
+    from .core.purify import purify_payload
+    from .sources.psrfits import PSRFITSSource
+
+    src = PSRFITSSource(args.source)
+    md = src.inspect()
+    if md.adapter != "psrfits":
+        print(f"ERROR: purify only supports PSRFITS, got adapter={md.adapter!r}", file=sys.stderr)
+        return 2
+    if not (md.pols and md.channels and md.phase_bins):
+        print("ERROR: PSRFITS metadata missing pols/channels/phase_bins", file=sys.stderr)
+        return 2
+    try:
+        blocks = [src.read_block(i) for i in range(md.n_blocks)]
+        data = np.concatenate([np.asarray(b).ravel() for b in blocks])
+        block_slices = [
+            {"block_index": i, "n_samples_taken": int(np.asarray(b).size)}
+            for i, b in enumerate(blocks)
+        ]
+        pur = purify_payload(
+            data, adapter_name="psrfits", pols=md.pols, channels=md.channels,
+            phase_bins=md.phase_bins, block_slices=block_slices,
+            mad_k=float(args.mad_k), input_sample_dtype=str(md.sample_dtype),
+            quantization_mode=args.mode, mod16_output=args.mod16_output,
+        )
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    raw = bytes(pur["raw_bytes"])
+    summary = {
+        "source": {
+            "path": str(args.source),
+            "sha256": md.sha256,
+            "target": md.target,
+            "telescope": md.telescope,
+            "pols": int(md.pols), "channels": int(md.channels),
+            "phase_bins": int(md.phase_bins), "n_blocks": int(md.n_blocks),
+        },
+        "quantization_mode": args.mode,
+        "mod16_output": args.mod16_output if args.mode == "mod16_wrap" else None,
+        "output_bytes": len(raw),
+        "output_sha256": hashlib.sha256(raw).hexdigest(),
+        "stats": pur["stats"],
+        "byte_stream_written": False,
+        "raw_payload_included": False,
+    }
+    try:
+        if args.out:
+            ensure_output_writable(args.out, force=args.force, label="purified byte stream")
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_bytes(raw)
+            summary["byte_stream_written"] = True
+            summary["output_path"] = str(args.out)
+        if args.stats_out:
+            ensure_output_writable(args.stats_out, force=args.force, label="stats JSON")
+            Path(args.stats_out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.stats_out).write_text(
+                json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            summary["stats_out"] = str(args.stats_out)
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+    else:
+        st = pur["stats"]
+        print(f"PURIFY mode={args.mode} mod16_output={summary['mod16_output']} "
+              f"kept={st['kept_samples']} output_bytes={len(raw)} "
+              f"sha256={summary['output_sha256']} clipped={st['quantization']['clipped_count']}")
+        if args.out:
+            print(f"  output: {args.out}")
+        if args.stats_out:
+            print(f"  stats : {args.stats_out}")
+    return 0
+
+
 # ---------------------------------------------------------------------------
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
@@ -944,6 +1025,22 @@ def build_parser() -> argparse.ArgumentParser:
     pb.add_argument("--resume", action="store_true", help="skip jobs whose existing output/report match state+sha256")
     pb.add_argument("--json", action="store_true", help="emit batch summary JSON")
     pb.set_defaults(func=cmd_batch)
+
+    pu = sub.add_parser(
+        "purify",
+        help="purify a real PSRFITS payload with selectable quantization mode and write byte stream/stats")
+    pu.add_argument("--source", required=True, help="real raw PSRFITS observation file")
+    pu.add_argument("--mode", choices=list(QUANTIZATION_MODES), default=DEFAULT_QUANTIZATION_MODE,
+                    help="quantization mode (default legacy_int16_clip)")
+    pu.add_argument("--mod16-output", choices=list(MOD16_OUTPUT_MODES), default="low8",
+                    help="mod16_wrap byte selection: low8 or u16le (default low8)")
+    pu.add_argument("--mad-k", type=float, default=4.0)
+    pu.add_argument("--out", default=None, help="output binary byte stream path (never protected)")
+    pu.add_argument("--stats-out", default=None, help="optional JSON statistics summary path")
+    pu.add_argument("--json", action="store_true", help="emit full statistics summary as JSON")
+    pu.add_argument("--force", action="store_true",
+                    help="allow explicitly overwriting a path that matches a protected historical artifact")
+    pu.set_defaults(func=cmd_purify_quantize)
 
     pv = sub.add_parser("validate-decimal", help="stage-3 decimal randomness validation vs independent os.urandom control")
     pv.add_argument("--pulsar-digits", default=str(OUTPUTS_DIR / "stage2_decimal_100000.txt"))

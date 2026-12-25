@@ -1,0 +1,113 @@
+Opening file: '/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_profile_periodic_control.bin' (SHA-256 hash c2f5a10785e1a51575bea3eefd42dae44859c7feb92d3b1e574a9c10aae92f08)
+Loaded 3535265 samples of 204 distinct 8-bit-wide symbols
+Number of Binary Symbols: 28282120
+
+Symbols have been translated.
+Bitstring Most Common Value Estimate: Mode count = 14282623
+Bitstring Most Common Value Estimate: p-hat = 0.5050053885635164
+Bitstring Most Common Value Estimate: p_u = 0.50524755243363095
+Bitstring Most Common Value Estimate: min entropy = 0.98493766710059161
+Literal Most Common Value Estimate: Mode count = 62142
+Literal Most Common Value Estimate: p-hat = 0.017577748768479874
+Literal Most Common Value Estimate: p_u = 0.017757775449909616
+Literal Most Common Value Estimate: min entropy = 5.8154053259017804
+Bitstring Collision Estimate: v = 11109849
+Bitstring Collision Estimate: Sum t_i = 28282120
+Bitstring Collision Estimate: X-bar = 2.5456799637870864
+Bitstring Collision Estimate: sigma-hat = 0.49790899090410928
+Bitstring Collision Estimate: X-bar' = 2.54529518336208
+Bitstring Collision Estimate: Could Not Find p. Proceeding with the lower bound for p.
+Bitstring Collision Estimate: p = 0.5
+Bitstring Collision Estimate: min entropy = 1
+Bitstring Markov Estimate: P_0 = 0.49499461143648354
+Bitstring Markov Estimate: P_1 = 0.5050053885635164
+Bitstring Markov Estimate: P_{0,0} = 0.4596795484637447
+Bitstring Markov Estimate: P_{0,1} = 0.5403204515362553
+Bitstring Markov Estimate: P_{1,0} = 0.52960965223264667
+Bitstring Markov Estimate: P_{1,1} = 0.47039034776735333
+Bitstring Markov Estimate: p-hat_max = 1.5613909819252911e-35
+Bitstring Markov Estimate: min entropy = 0.90331758967791709
+Bitstring Compression Estimate: X-bar = 5.1368087410322021
+Bitstring Compression Estimate: sigma-hat = 1.047082563275092
+Bitstring Compression Estimate: X-bar' = 5.1355663344175548
+Bitstring Compression Estimate: Found p.
+Bitstring Compression Estimate: p = 0.075797280094532682
+Bitstring Compression Estimate: min entropy = 0.62028501833995653
+Bitstring t-Tuple Estimate: t = 28003592
+Bitstring t-Tuple Estimate: p-hat_max = 0.9999996792580051779733
+Bitstring t-Tuple Estimate: p_u = 0.9999999535663061898407
+Bitstring t-Tuple Estimate: min entropy = 6.6989661345362101e-08
+Bitstring LRS Estimate: u = 28003593
+Bitstring LRS Estimate: v = 28273928
+Bitstring LRS Estimate: p-hat = 0.9999996777350540804385
+Bitstring LRS Estimate: p_u = 0.9999999526938206897064
+Bitstring LRS Estimate: min entropy = 6.824839190865002e-08
+Literal t-Tuple Estimate: t = 3500449
+Literal t-Tuple Estimate: p-hat_max = 0.9999980281083411773509
+Literal t-Tuple Estimate: p_u = 0.9999999518522199773549
+Literal t-Tuple Estimate: min entropy = 6.9462565140716976e-08
+Literal LRS Estimate: u = 3500450
+Literal LRS Estimate: v = 3534241
+Literal LRS Estimate: p-hat = 0.999998013690703127065
+Literal LRS Estimate: p_u = 0.9999999444545604944824
+Literal LRS Estimate: min entropy = 8.0135132344178813e-08
+Bitstring MultiMCW Prediction Estimate: C = 14233658
+Bitstring MultiMCW Prediction Estimate: r = 10
+Bitstring MultiMCW Prediction Estimate: N = 28282057
+Bitstring MultiMCW Prediction Estimate: P_global = 0.50327520378026247
+Bitstring MultiMCW Prediction Estimate: P_global' = 0.50351737485963965
+Bitstring MultiMCW Prediction Estimate: P_local can't change the result.
+Bitstring MultiMCW Prediction Estimate: min entropy = 0.98988653275987704
+Literal MultiMCW Prediction Estimate: C = 62118
+Literal MultiMCW Prediction Estimate: r = 3
+Literal MultiMCW Prediction Estimate: N = 3535202
+Literal MultiMCW Prediction Estimate: P_global = 0.017571273154971059
+Literal MultiMCW Prediction Estimate: P_global' = 0.017751268869600791
+Literal MultiMCW Prediction Estimate: P_local can't change the result.
+Literal MultiMCW Prediction Estimate: min entropy = 5.8159340369065191
+Bitstring Lag Prediction Estimate: C = 14686431
+Bitstring Lag Prediction Estimate: r = 12
+Bitstring Lag Prediction Estimate: N = 28282119
+Bitstring Lag Prediction Estimate: P_global = 0.51928326162548144
+Bitstring Lag Prediction Estimate: P_global' = 0.51952525746459621
+Bitstring Lag Prediction Estimate: P_local can't change the result.
+Bitstring Lag Prediction Estimate: min entropy = 0.94473420536684283
+Literal Lag Prediction Estimate: C = 51774
+Literal Lag Prediction Estimate: r = 2
+Literal Lag Prediction Estimate: N = 3535264
+Literal Lag Prediction Estimate: P_global = 0.014645016609792083
+Literal Lag Prediction Estimate: P_global' = 0.01480958541214196
+Literal Lag Prediction Estimate: P_local can't change the result.
+Literal Lag Prediction Estimate: min entropy = 6.0773249361985267
+Bitstring MultiMMC Prediction Estimate: C = 26855672
+Bitstring MultiMMC Prediction Estimate: r = 132
+Bitstring MultiMMC Prediction Estimate: N = 28282118
+Bitstring MultiMMC Prediction Estimate: P_global = 0.94956367836383404
+Bitstring MultiMMC Prediction Estimate: P_global' = 0.9496696756807349
+Bitstring MultiMMC Prediction Estimate: P_local can't change the result.
+Bitstring MultiMMC Prediction Estimate: min entropy = 0.074502307894635814
+Literal MultiMMC Prediction Estimate: C = 3534238
+Literal MultiMMC Prediction Estimate: r = 3534233
+Literal MultiMMC Prediction Estimate: N = 3535263
+Literal MultiMMC Prediction Estimate: P_global = 0.99971006400372475
+Literal MultiMMC Prediction Estimate: P_global' = 0.99973338753891205
+Literal MultiMMC Prediction Estimate: P_local = 0.99999871795319961
+Literal MultiMMC Prediction Estimate: min entropy = 1.8496037467472081e-06
+Bitstring LZ78Y Prediction Estimate: C = 15128417
+Bitstring LZ78Y Prediction Estimate: r = 13
+Bitstring LZ78Y Prediction Estimate: N = 28282103
+Bitstring LZ78Y Prediction Estimate: P_global = 0.53491131829906713
+Bitstring LZ78Y Prediction Estimate: P_global' = 0.53515290332745402
+Bitstring LZ78Y Prediction Estimate: P_local can't change the result.
+Bitstring LZ78Y Prediction Estimate: min entropy = 0.90197693915774735
+Literal LZ78Y Prediction Estimate: C = 728320
+Literal LZ78Y Prediction Estimate: r = 14
+Literal LZ78Y Prediction Estimate: N = 3535248
+Literal LZ78Y Prediction Estimate: P_global = 0.20601666417744952
+Literal LZ78Y Prediction Estimate: P_global' = 0.20657073345218693
+Literal LZ78Y Prediction Estimate: P_local = 0.25031783219523362
+Literal LZ78Y Prediction Estimate: min entropy = 1.9981670251825003
+H_bitstring = 6.6989661345362101e-08
+H_bitstring Per Symbol = 5.3591729076289681e-07
+H_original = 6.9462565140716976e-08
+Assessed min entropy: 6.9462565140716976e-08

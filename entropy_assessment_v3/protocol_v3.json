@@ -1,0 +1,51 @@
+{
+  "schema": "lightyear-moment.entropy-protocol/v3",
+  "frozen_at_utc": "2026-12-24T15:18:14Z",
+  "frozen_before_confirmatory_source_nist_runs": true,
+  "sources": [
+    {
+      "key": "j0437",
+      "target": "J0437-4715",
+      "path": "data_raw/paf_241017_160822_B02.rf",
+      "role": "baseline_exploratory"
+    },
+    {
+      "key": "j1022",
+      "target": "J1022+1001",
+      "path": "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+      "role": "confirmatory_holdout"
+    }
+  ],
+  "purification": {
+    "mad_k": 4.0,
+    "sigma_factor": 1.4826,
+    "difference_axis": "phase_bin",
+    "order": "DC -> diff -> MAD -> quantize",
+    "primary_stream": "mod16_wrap low8 (exact integer residual mod 256)",
+    "secondary_full_stream": "mod16_wrap u16le (2 bytes/residual)",
+    "legacy_reference": "legacy_int16_clip low byte"
+  },
+  "nist_runs": {
+    "official_non_iid": "ea_non_iid -i -vv -o JSON file 8 (tool v1.1.8 commit 87c104d0)",
+    "full_low8_both_sources": true,
+    "per_subint_block_low8_both_sources": true,
+    "iid_both_sources": true,
+    "restart_proxy_both_sources": true,
+    "legacy_full_both_sources": true,
+    "u16le_full_both_sources": true,
+    "periodic_profile_control_both_sources": true
+  },
+  "preregistered_primary_metrics": [
+    "global_min_entropy_bits_per_byte",
+    "limiting_estimator",
+    "segment_variation across independent SUBINT blocks",
+    "health test prototype pass/fail",
+    "compression ratio cross-check"
+  ],
+  "stopping_rules": [
+    "No post-hoc exclusion of SUBINT blocks or sources based on entropy outcome.",
+    "Missing estimator or failed tool run is reported as failure, not skipped.",
+    "Synthetic controls never averaged into source estimates."
+  ],
+  "honesty": "Statistical assessment of folded PSRFITS differential residuals only; not physical entropy absolute bound or certification."
+}

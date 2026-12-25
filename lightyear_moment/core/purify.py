@@ -13,6 +13,16 @@ from typing import Any, Optional
 
 import numpy as np
 
+from ..config import (
+    DEFAULT_QUANTIZATION_MODE,
+    MOD16_OUTPUT_MODES,
+    QUANTIZATION_MODES,
+)
+
+LEGACY_QUANTIZATION_MODE = "legacy_int16_clip"
+INT32_LOW8_QUANTIZATION_MODE = "int32_diff_low8"
+MOD16_WRAP_QUANTIZATION_MODE = "mod16_wrap"
+
 
 # ---------------------------------------------------------------------------
 # Stage-1 compatible primitives
@@ -162,6 +172,185 @@ def quantize_residuals(values: np.ndarray, dtype: str = "<i2",
     }
 
 
+def quantize_entropy_residuals(values: np.ndarray, *,
+                               quantization_mode: str = DEFAULT_QUANTIZATION_MODE,
+                               scale: float = 1.0,
+                               mod16_output: str = "low8") -> tuple[bytes, dict]:
+    """Quantise purified residuals under an explicitly selected quantisation mode.
+
+    ``legacy_int16_clip`` (default) is byte-identical to the historical
+    ``quantize_residuals(..., dtype="<i2")`` path: residuals are rounded and
+    clipped to signed int16, producing two little-endian bytes per residual.
+    The opt-in non-clipping modes deliberately do **not** clip:
+
+    - ``int32_diff_low8``: round to an exact integer within int32 range,
+      store little-endian int32 and emit its low byte (1 byte/residual).
+    - ``mod16_wrap``: round to an exact integer and map modulo 65536 to a
+      uint16 (two's-complement wrap), then emit either the low byte
+      (``mod16_output="low8"``, 1 byte/residual) or the complete little-endian
+      uint16 bytes (``mod16_output="u16le"``, 2 bytes/residual).
+
+    New modes record the residual range, zero clipping count, byte order,
+    bit selection and (for wrap) the number of values that actually wrapped.
+    """
+    if quantization_mode not in QUANTIZATION_MODES:
+        raise ValueError(
+            f"unknown quantization_mode {quantization_mode!r}; "
+            f"expected one of {QUANTIZATION_MODES}")
+    if mod16_output not in MOD16_OUTPUT_MODES:
+        raise ValueError(
+            f"unknown mod16_output {mod16_output!r}; expected one of {MOD16_OUTPUT_MODES}")
+    if quantization_mode != MOD16_WRAP_QUANTIZATION_MODE and mod16_output != "low8":
+        raise ValueError("mod16_output is only applicable when quantization_mode='mod16_wrap'")
+
+    v = np.asarray(values, dtype=np.float64).ravel()
+    s = float(scale)
+
+    if quantization_mode == LEGACY_QUANTIZATION_MODE:
+        raw_bytes, info = quantize_residuals(v, dtype="<i2", scale=s)
+        info.update({
+            "quantization_mode": quantization_mode,
+            "storage_dtype": "<i2",
+            "clipped_count": int(info.get("saturated", 0)),
+            "bytes_per_residual": 2,
+            "bit_selection": (
+                "all 16 bits of each little-endian int16 residual; values outside "
+                "[-32768, 32767] are clipped (historical legacy mode)"),
+        })
+        if v.size:
+            scaled = v * s
+            rounded = np.rint(scaled)
+            info.update({
+                "residual_min": float(np.min(v)),
+                "residual_max": float(np.max(v)),
+                "scaled_min": float(np.min(scaled)),
+                "scaled_max": float(np.max(scaled)),
+                "rounded_min": int(np.min(rounded)),
+                "rounded_max": int(np.max(rounded)),
+                "max_abs_rounding_error": float(np.max(np.abs(scaled - rounded))),
+            })
+        return raw_bytes, info
+
+    if v.size == 0:
+        return b"", {
+            "dtype": "<i4" if quantization_mode == INT32_LOW8_QUANTIZATION_MODE else "<u2",
+            "storage_dtype": "<i4" if quantization_mode == INT32_LOW8_QUANTIZATION_MODE else "<u2",
+            "output_dtype": (
+                "uint8 stream (low 8 bits per int32 residual; 1 byte/residual)"
+                if quantization_mode == INT32_LOW8_QUANTIZATION_MODE
+                else (
+                    "uint8 stream (low 8 bits per wrapped uint16 residual; 1 byte/residual)"
+                    if mod16_output == "low8"
+                    else "little-endian uint16 wrapped residual bytes (2 bytes/residual)")),
+            "byte_order": "little-endian",
+            "itemsize_bytes": 4 if quantization_mode == INT32_LOW8_QUANTIZATION_MODE else 2,
+            "scale": s,
+            "values": 0,
+            "saturated": 0,
+            "clipped_count": 0,
+            "quantization_mode": quantization_mode,
+            "bytes_per_residual": (
+                1 if quantization_mode == INT32_LOW8_QUANTIZATION_MODE or mod16_output == "low8" else 2),
+            "mod16_output": mod16_output if quantization_mode == MOD16_WRAP_QUANTIZATION_MODE else None,
+            "bit_selection": (
+                "low 8 bits (LSB byte, bits 0-7) of little-endian int32 rounded residual"
+                if quantization_mode == INT32_LOW8_QUANTIZATION_MODE
+                else (
+                    "low 8 bits of uint16 modulo-65536 wrapped residual (LSB byte)"
+                    if mod16_output == "low8"
+                    else "full 16-bit little-endian uint16 modulo-65536 wrapped residual (low byte then high byte)")),
+        }
+
+    scaled = v * s
+    if not np.all(np.isfinite(scaled)):
+        raise ValueError("cannot quantise non-finite residuals")
+    rounded = np.rint(scaled)
+    i64_min = int(np.iinfo(np.int64).min)
+    i64_max = int(np.iinfo(np.int64).max)
+    if float(np.min(rounded)) < float(i64_min) or float(np.max(rounded)) > float(i64_max):
+        raise ValueError("rounded residual exceeds int64 range")
+    r64 = rounded.astype(np.int64)
+    rounded_min = int(r64.min())
+    rounded_max = int(r64.max())
+    common = {
+        "byte_order": "little-endian",
+        "scale": s,
+        "values": int(v.size),
+        "saturated": 0,
+        "clipped_count": 0,
+        "quantization_mode": quantization_mode,
+        "residual_min": float(np.min(v)),
+        "residual_max": float(np.max(v)),
+        "scaled_min": float(np.min(scaled)),
+        "scaled_max": float(np.max(scaled)),
+        "rounded_min": rounded_min,
+        "rounded_max": rounded_max,
+        "max_abs_rounding_error": float(np.max(np.abs(scaled - rounded))),
+    }
+
+    if quantization_mode == INT32_LOW8_QUANTIZATION_MODE:
+        i32_min = int(np.iinfo(np.int32).min)
+        i32_max = int(np.iinfo(np.int32).max)
+        if rounded_min < i32_min or rounded_max > i32_max:
+            raise ValueError(
+                "int32_diff_low8 requires residuals within int32 range; "
+                f"rounded range is [{rounded_min}, {rounded_max}]")
+        # Round-trip through little-endian int32 storage, then select the LSB byte.
+        q_i32 = r64.astype("<i4").astype(np.int64)
+        if not np.array_equal(q_i32, r64):
+            raise RuntimeError("int32 storage round-trip mismatch")
+        low = (q_i32 & 0xFF).astype(np.uint8)
+        raw_bytes = low.tobytes()
+        stats = dict(common, **{
+            "dtype": "<i4",
+            "storage_dtype": "<i4",
+            "output_dtype": "uint8 stream (low 8 bits per int32 residual; 1 byte/residual)",
+            "itemsize_bytes": 4,
+            "bytes_per_residual": 1,
+            "bit_selection": "low 8 bits (LSB byte, bits 0-7) of little-endian int32 rounded residual; two's-complement modulo 256",
+            "int32_min": i32_min,
+            "int32_max": i32_max,
+            "int32_out_of_range_count": 0,
+        })
+        return raw_bytes, stats
+
+    # mod16_wrap: uint16 two's-complement wrap, never clipped.
+    wrapped = np.mod(r64, 65536).astype(np.uint16)
+    low = (wrapped & 0xFF).astype(np.uint8)
+    high = (wrapped >> 8).astype(np.uint8)
+    wrapped_count = int(np.count_nonzero((r64 < 0) | (r64 > 65535)))
+    if mod16_output == "low8":
+        raw_bytes = low.tobytes()
+        output_dtype = "uint8 stream (low 8 bits per wrapped uint16 residual; 1 byte/residual)"
+        bit_selection = "low 8 bits of uint16 modulo-65536 wrapped residual (LSB byte); equivalent to exact integer residual mod 256"
+        bytes_per_residual = 1
+        output_symbol_dtype = "uint8"
+    else:
+        out = np.empty(int(wrapped.size) * 2, dtype=np.uint8)
+        out[0::2] = low
+        out[1::2] = high
+        raw_bytes = out.tobytes()
+        output_dtype = "little-endian uint16 wrapped residual bytes (2 bytes/residual)"
+        bit_selection = "full 16-bit little-endian uint16 modulo-65536 wrapped residual (low byte then high byte)"
+        bytes_per_residual = 2
+        output_symbol_dtype = "<u2"
+    stats = dict(common, **{
+        "dtype": "<u2",
+        "storage_dtype": "<u2",
+        "output_dtype": output_dtype,
+        "output_symbol_dtype": output_symbol_dtype,
+        "itemsize_bytes": 2,
+        "bytes_per_residual": bytes_per_residual,
+        "mod16_output": mod16_output,
+        "bit_selection": bit_selection,
+        "wrap_modulus": 65536,
+        "wrapped_min": int(wrapped.min()),
+        "wrapped_max": int(wrapped.max()),
+        "wrapped_count": wrapped_count,
+    })
+    return raw_bytes, stats
+
+
 # ---------------------------------------------------------------------------
 # Stage-2 payload purification
 # ---------------------------------------------------------------------------
@@ -273,17 +462,32 @@ def _segment_matrices(segment: np.ndarray, adapter: str, md: Any) -> tuple[list[
 def purify_payload(data: np.ndarray, *, adapter_name: str = "psrfits",
                    pols: int = 1, channels: int = 1, phase_bins: int = 0,
                    block_slices: Optional[list[dict]] = None,
-                   mad_k: float = 4.0, input_sample_dtype: Optional[str] = None) -> dict:
+                   mad_k: float = 4.0, input_sample_dtype: Optional[str] = None,
+                   quantization_mode: str = DEFAULT_QUANTIZATION_MODE,
+                   mod16_output: str = "low8") -> dict:
     """Purify raw payload values that have already been separated from headers.
 
     ``block_slices`` optionally splits ``data`` at block/SUBINT boundaries.  Each
     segment is arranged into per-series rows (see ``_segment_matrices``), DC is
     removed per row, first differences are taken along the phase/time axis, and
-    per-row median/MAD clipping rejects RFI spikes.  Kept values are written as
-    little-endian int16 bytes.
+    per-row median/MAD clipping rejects RFI spikes.  Kept values are quantised
+    by ``quantization_mode`` (default ``legacy_int16_clip``: little-endian int16
+    with historical saturation clipping).  Opt-in non-clipping modes are
+    ``int32_diff_low8`` and ``mod16_wrap`` (with ``mod16_output`` ``low8`` or
+    ``u16le``).
 
     Returns ``{"raw_bytes": bytes, "usable_entropy_bytes": int, "stats": dict}``.
     """
+    if quantization_mode not in QUANTIZATION_MODES:
+        raise ValueError(
+            f"unknown quantization_mode {quantization_mode!r}; "
+            f"expected one of {QUANTIZATION_MODES}")
+    if mod16_output not in MOD16_OUTPUT_MODES:
+        raise ValueError(
+            f"unknown mod16_output {mod16_output!r}; expected one of {MOD16_OUTPUT_MODES}")
+    if quantization_mode != MOD16_WRAP_QUANTIZATION_MODE and mod16_output != "low8":
+        raise ValueError("mod16_output is only applicable when quantization_mode='mod16_wrap'")
+
     arr = np.asarray(data)
     if arr.ndim != 1:
         arr = arr.ravel()
@@ -411,8 +615,13 @@ def purify_payload(data: np.ndarray, *, adapter_name: str = "psrfits",
 
     # Integer payloads: differences are (up to float rounding) exact integers.
     # Floating-point payloads (SigMF float/complex, .fil 32-bit float): scale robustly
-    # before int16 quantisation so small physical fluctuations are not rounded to zero.
-    quant_mode = "direct_round_to_int16"
+    # before quantisation so small physical fluctuations are not rounded to zero.
+    if quantization_mode == LEGACY_QUANTIZATION_MODE:
+        quant_mode = "direct_round_to_int16"
+    elif quantization_mode == INT32_LOW8_QUANTIZATION_MODE:
+        quant_mode = "direct_int32_diff_low8"
+    else:
+        quant_mode = "direct_mod16_wrap_low8" if mod16_output == "low8" else "direct_mod16_wrap_u16le"
     scale = 1.0
     if not is_integer_source:
         med = float(np.median(values))
@@ -420,10 +629,34 @@ def purify_payload(data: np.ndarray, *, adapter_name: str = "psrfits",
         sigma = 1.4826 * mad
         if sigma > 0:
             scale = 2048.0 / sigma
-            quant_mode = "robust_mad_scaled_float_to_int16"
+            if quantization_mode == LEGACY_QUANTIZATION_MODE:
+                quant_mode = "robust_mad_scaled_float_to_int16"
+            else:
+                quant_mode = f"robust_mad_scaled_float_to_{quantization_mode}"
+                if quantization_mode == MOD16_WRAP_QUANTIZATION_MODE:
+                    quant_mode += f"_{mod16_output}"
         else:
-            quant_mode = "float_direct_round_to_int16"
-    raw_bytes, quant_info = quantize_residuals(values, dtype="<i2", scale=scale)
+            if quantization_mode == LEGACY_QUANTIZATION_MODE:
+                quant_mode = "float_direct_round_to_int16"
+            else:
+                quant_mode = f"float_direct_round_to_{quantization_mode}"
+                if quantization_mode == MOD16_WRAP_QUANTIZATION_MODE:
+                    quant_mode += f"_{mod16_output}"
+    raw_bytes, quant_info = quantize_entropy_residuals(
+        values, quantization_mode=quantization_mode, scale=scale,
+        mod16_output=mod16_output if quantization_mode == MOD16_WRAP_QUANTIZATION_MODE else "low8",
+    )
+    if quantization_mode == LEGACY_QUANTIZATION_MODE:
+        method_text = (
+            "per-series mean removal -> first difference along phase/time -> "
+            "per-series median +/- k*1.4826*MAD clipping -> little-endian int16 bytes")
+        output_dtype_text = "<i2 (little-endian int16)"
+    else:
+        method_text = (
+            "per-series mean removal -> first difference along phase/time -> "
+            "per-series median +/- k*1.4826*MAD clipping -> "
+            f"{quant_info['output_dtype']} [{quantization_mode}]")
+        output_dtype_text = quant_info["output_dtype"]
 
     worst_series.sort(key=lambda d: (-d["outlier_fraction"], -d["outliers_removed"]))
     adapter_notes = {
@@ -435,7 +668,8 @@ def purify_payload(data: np.ndarray, *, adapter_name: str = "psrfits",
             "float64 values robustly MAD-scaled before int16 quantisation; NOT raw PSRFITS time series."),
     }
     stats = {
-        "method": "per-series mean removal -> first difference along phase/time -> per-series median +/- k*1.4826*MAD clipping -> little-endian int16 bytes",
+        "method": method_text,
+        "quantization_mode": quantization_mode,
         "mad_k": float(mad_k),
         "sigma_factor": 1.4826,
         "adapter": adapter_name,
@@ -449,7 +683,7 @@ def purify_payload(data: np.ndarray, *, adapter_name: str = "psrfits",
         "retention_fraction": round(total_kept / float(total_raw), 8) if total_raw else 0.0,
         "output_bytes": len(raw_bytes),
         "usable_entropy_bytes": len(raw_bytes),
-        "output_dtype": "<i2 (little-endian int16)",
+        "output_dtype": output_dtype_text,
         "quantization": dict(quant_info, mode=quant_mode),
         "dimensions": {
             "pols": int(md.pols), "channels": int(md.channels), "phase_bins": int(md.phase_bins),
@@ -468,7 +702,9 @@ def purify_payload(data: np.ndarray, *, adapter_name: str = "psrfits",
 
 
 def purify_chunk(chunk, metadata=None, *, adapter_name: Optional[str] = None,
-                 mad_k: float = 4.0) -> dict:
+                 mad_k: float = 4.0,
+                 quantization_mode: str = DEFAULT_QUANTIZATION_MODE,
+                 mod16_output: str = "low8") -> dict:
     """Purify a ``SourceChunk`` (raw samples already separated from headers)."""
     md = metadata
     if md is None:
@@ -486,4 +722,5 @@ def purify_chunk(chunk, metadata=None, *, adapter_name: Optional[str] = None,
         chunk.data, adapter_name=adapter, pols=pols, channels=channels,
         phase_bins=phase_bins, block_slices=chunk.block_slices,
         mad_k=mad_k, input_sample_dtype=sample_dtype,
+        quantization_mode=quantization_mode, mod16_output=mod16_output,
     )

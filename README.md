@@ -16,7 +16,8 @@
 真实原始脉冲星观测数据（PSRFITS / 可选 .fil / SigMF 适配器）
         │  identity / hash 溯源、不做任何数据伪造
         ▼
-净化 purification：去均值 → 一阶差分 → MAD 截尾 → int16 小端字节
+净化 purification：去均值 → 一阶差分 → MAD 截尾 → 量化字节
+        │  默认 legacy_int16_clip（兼容旧管道）；可选 mod16_wrap / int32_diff_low8 无裁剪口径
         ▼
 多源融合（sequential / interleave / hash_mix）
         ▼
@@ -29,6 +30,27 @@ SHA-256 计数器白化（direct_extract）或 HKDF/HMAC 扩展（csprng_expand�
 ```
 
 时间/长度切片严格落在真实观测覆盖窗口内；多源融合的每个融合块都记录源文件 SHA-256、切片 UTC 窗口、块索引与字节范围，形成可复核的多源溯源链。
+
+### 保熵量化口径与 SP 800-90B 复测（v2）
+
+默认 `legacy_int16_clip` 保持历史管道逐字节兼容（圆整后裁剪到 signed int16，每个残差 2 字节小端）。在对真实 PSRFITS 折叠计数残差做统计评估时发现该默认量化会把约 2.32% 残差裁剪到 int16 边界；这是**量化偏置**，不是物理信号本身。
+
+`core.purify.purify_payload(..., quantization_mode=...)` 新增可选无裁剪口径（默认不变）：
+
+- `legacy_int16_clip`：旧默认，int16 裁剪 + 小端 2 字节/残差；
+- `int32_diff_low8`：残差圆整后在 int32 范围保存，取小端低 8 位（1 字节/残差，裁剪数 0）；
+- `mod16_wrap`：残差按 `2^16` 取模回绕为 uint16 不裁剪；`mod16_output="low8"` 取低 8 位（1 字节/残差），`mod16_output="u16le"` 输出完整小端 uint16（2 字节/残差）。
+
+对同一组整数残差，`mod16_wrap` 的 low8 与 `int32_diff_low8` 数学上都等于 `residual mod 256`，因此两条流相同；完整 `u16le` 流是额外复核流。v2 评估（`python -m lightyear_moment.entropy_assessment_v2`）复用官方 NIST SP 800-90B 非 IID 工具复测，并输出到独立路径 `entropy_assessment_v2/` 与 `reports/entropy_assessment_v2.json`，不覆盖 v1 产物。该评估对象是**折叠 PSRFITS 观测计数的差分涨落**，不是未折叠基带 IQ 或原始望远镜电压；无裁剪量化只消除 int16 饱和造成的派生字节流偏置，不增加物理熵，统计最小熵也不是物理熵绝对下界证明。
+
+CLI 可选口径（默认 `legacy_int16_clip` 不变）：
+
+```bash
+python -m lightyear_moment purify --source data_raw/paf_241017_160822_B02.rf \
+  --mode mod16_wrap --mod16-output low8 --out outputs/v2_mod16_low8.bin --stats-out outputs/v2_mod16_low8_stats.json
+```
+
+`--mode` 可选 `legacy_int16_clip | int32_diff_low8 | mod16_wrap`；`--mod16-output` 可选 `low8 | u16le`。该子命令只写统计摘要与所选字节流，不输出私有盐、内部种子或原始载荷文本；主 `generate` 仍默认使用旧口径以保持历史兼容。
 
 ---
 
@@ -291,13 +313,25 @@ lightyear-moment/
 ## 诚实边界与密码学定位
 
 - 本项目是**实验型物理熵随机数生成器**，**不是**经过剩余哈希引理（leftover hash lemma）形式化证明的生产级密码学原语。
-- 未形式化评估真实观测数据的**最小熵**，也未建模物理层/望远镜链路攻击、篡改或选择输入攻击。
+- 已对真实 PSRFITS 折叠观测计数的差分残差运行 NIST SP 800-90B 非 IID 统计最小熵评估（v1/v2），但该结果只是特定净化与量化口径下的统计估计，**不是物理熵绝对下界证明**，也未应用 leftover-hash-lemma 形式化证明；同样未建模物理层/望远镜链路攻击、篡改或选择输入攻击。
 - 统计测试通过不等于密码学证明；`os.urandom` 对照未检出差异只说明在本套检验中不可区分。
 - 严禁使用计时残差、合成数据或普通随机文件冒充脉冲星一手原始观测；`.fil` 与 SigMF 适配器仅经测试夹具验证，已在报告与文档中如实标注。
 - 私密盐/内部种子/原始观测载荷不落盘、不打印。CLI 每次生成都会在内存中使用新的随机盐，因此同一命令不同次运行得到的数字流不同、不能跨运行复现；历史封存输出是当时运行结果的快照。
 - 历史受保护文件（阶段 0–3 封存产物）路径与 SHA-256 保持不变；v1.0.0 新生成默认使用带版本的白化域标签 `lightyear-moment:v1:*`，历史封存输出仍对应旧的 `pulsar-entropy:v2:*` 标签，不回溯篡改。
 
 更多细节见 [`docs/honesty_boundaries.md`](docs/honesty_boundaries.md)。
+
+## 熵评估严谨化 v3（独立评估目录）
+
+在不修改历史报告/受保护文件的前提下，新增 `lightyear_moment/entropy_rigor_v3.py`，对两份真实 Parkes 折叠 PSRFITS（J0437-4715 基准、J1022+1001 确认性留出）运行无裁剪量化、逐 SUBINT 分段 NIST SP 800-90B、IID、重启代理、健康测试原型、压缩率、跨源异质性与对抗控制；报告写入 `reports/entropy_assessment_v3.json`，输入与 NIST 原始输出在 `entropy_assessment_v3/`。
+
+- 预注册协议：[`docs/entropy_protocol_v3.md`](docs/entropy_protocol_v3.md)
+- 噪声源/基带数据边界：[`docs/noise_source_model_v3.md`](docs/noise_source_model_v3.md)
+- 白化/提取器严谨性分析：[`docs/extractor_security_argument.md`](docs/extractor_security_argument.md)
+- 威胁模型与声明矩阵：[`docs/threat_model_v3.md`](docs/threat_model_v3.md)
+- 验证脚本：`python scripts/verify_rigor_v3.py`
+
+v3 仍只评估**折叠观测计数差分残差**，不是未折叠基带 IQ/原始电压；不是物理熵绝对下界证明，也不是 NIST 认证。
 
 ---
 

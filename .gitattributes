@@ -24,3 +24,5 @@ reports/** -text
 pulsar_entropy/outputs/** -text
 pulsar_entropy/reports/** -text
 pulsar_entropy/data/downloads/*.json -text
+entropy_assessment_v2/** -text
+entropy_assessment_v3/** -text

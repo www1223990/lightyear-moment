@@ -1,0 +1,69 @@
+{
+   "IID" : false,
+   "commandline" : ".cache/tools/SP800-90B_EntropyAssessment/cpp/ea_non_iid -i -vv -o entropy_assessment_v2/nist_raw/mod16_low8_full.json entropy_assessment_v2/entropy_v2_mod16_low8.bin 8",
+   "dateTimeStamp" : "20261224223235",
+   "errorLevel" : 0,
+   "filename" : "entropy_assessment_v2/entropy_v2_mod16_low8.bin",
+   "sha256" : "c833660470382f5d18bd8ece9f9c68ee95c3597b840284f2afbab95f529852e3",
+   "testCases" : [
+      {
+         "hBitstring" : 0.99938036149821297,
+         "hOriginal" : 7.9426378828690369,
+         "mcvEstimateMode" : 18807.0,
+         "mcvEstimatePHat" : 0.003989901668558336,
+         "mcvEstimatePU" : 0.0040646930279256265,
+         "testCaseDesc" : "Most Common Value"
+      },
+      {
+         "hBitstring" : 0.96231320777640383,
+         "testCaseDesc" : "Collision Test (for bit strings only)"
+      },
+      {
+         "hBitstring" : 0.99961753633360451,
+         "testCaseDesc" : "Markov Test (for bit strings only)"
+      },
+      {
+         "hBitstring" : 0.91180858920497254,
+         "testCaseDesc" : "Compression Test (for bit strings only)"
+      },
+      {
+         "binTTupleRes" : 0.93952236289731594,
+         "tTupleRes" : 7.6691663932555754,
+         "testCaseDesc" : "T-Tuple Test"
+      },
+      {
+         "binLrsRes" : 0.98558457102632246,
+         "lrsRes" : 7.9721918743802584,
+         "testCaseDesc" : "LRS Test"
+      },
+      {
+         "hBitstring" : 0.99907005994180642,
+         "hOriginal" : 7.976455026301708,
+         "testCaseDesc" : "Multi Most Common in Window Test"
+      },
+      {
+         "hBitstring" : 0.99952549721731299,
+         "hOriginal" : 7.9524754544165601,
+         "testCaseDesc" : "Lag Prediction Test"
+      },
+      {
+         "hBitstring" : 0.99960394160313015,
+         "hOriginal" : 7.972200279353312,
+         "testCaseDesc" : "Multi Markov Model with Counting Test (MultiMMC)"
+      },
+      {
+         "hBitstring" : 0.99926881368186349,
+         "hOriginal" : 7.9721181076233609,
+         "testCaseDesc" : "LZ78Y Test"
+      },
+      {
+         "dataWordSize" : 8.0,
+         "hAssessed" : 7.2944687136397803,
+         "hBitstring" : 0.91180858920497254,
+         "hOriginal" : 7.6691663932555754,
+         "testCaseDesc" : "Overall"
+      }
+   ],
+   "toolVersion" : "1.1.8",
+   "type" : ""
+}

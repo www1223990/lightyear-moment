@@ -1,0 +1,65 @@
+{
+  "schema": "lightyear-moment.rigor-v3-status/v1",
+  "generated_at_utc": "2026-12-24T15:19:03Z",
+  "items": [
+    {
+      "id": "P0_freeze_protocol_and_baseline",
+      "status": "done",
+      "artifacts": [
+        "docs/entropy_protocol_v3.md",
+        "entropy_assessment_v3/protocol_v3.json",
+        "reports/entropy_assessment_v3.json"
+      ],
+      "note": "Protocol frozen before confirmatory J1022 NIST results; two real sources, all SUBINT blocks >1M symbols, no exclusions."
+    },
+    {
+      "id": "P1_raw_baseband_IQ_or_voltage",
+      "status": "blocked_external_application_required",
+      "artifacts": [
+        "docs/noise_source_model_v3.md",
+        "reports/baseband_data_availability_v3.json"
+      ],
+      "note": "Local files and verified Chinese public products are folded/integrated PSRFITS/profiles; raw baseband IQ/voltage requires telescope/archive application and cannot be fabricated."
+    },
+    {
+      "id": "P2_nist_multi_dataset_and_health_restart",
+      "status": "done_with_boundaries",
+      "artifacts": [
+        "reports/entropy_assessment_v3.json",
+        "entropy_assessment_v3/nist_raw/",
+        "entropy_assessment_v3/block_sensitivity_v3.csv",
+        "entropy_assessment_v3/health_tests_v3.csv"
+      ],
+      "note": "15 non-IID runs (full low8/legacy/u16le/periodic controls + 7 SUBINT blocks), 2 IID, 2 restart-format proxies; health tests are prototypes; restart is a synthetic proxy, not real restart data."
+    },
+    {
+      "id": "P3_extractor_and_salt_audit",
+      "status": "analysis_done_formal_proof_not_achieved",
+      "artifacts": [
+        "docs/extractor_security_argument.md",
+        "reports/entropy_assessment_v3.json#extractor_parameter_analysis"
+      ],
+      "note": "LHL cannot be claimed for SHA-256 counter mode; joint block min-entropy not established; salt is not physical entropy; recommendation: 2-universal extractor + joint bound."
+    },
+    {
+      "id": "P4_independence_and_adversarial",
+      "status": "prototype_done_not_security_proof",
+      "artifacts": [
+        "reports/entropy_assessment_v3.json#cross_source_independence",
+        "reports/entropy_assessment_v3.json#adversarial_controls",
+        "docs/threat_model_v3.md"
+      ],
+      "note": "Cross-source low lag correlation but chi-square rejects identical histograms at huge N; health tests miss replay/periodic (compression flags them); not a proof of independence."
+    },
+    {
+      "id": "P5_reproducibility_and_external_review",
+      "status": "local_repro_done_external_review_pending",
+      "artifacts": [
+        "scripts/verify_rigor_v3.py",
+        "entropy_assessment_v3/provenance_manifest_v3.json",
+        "tests/test_rigor_v3.py"
+      ],
+      "note": "Local reproducibility and unsigned manifest done; third-party crypto/statistical review and accredited NIST validation remain external and not performed."
+    }
+  ]
+}

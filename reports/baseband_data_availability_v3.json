@@ -1,0 +1,34 @@
+{
+  "schema": "lightyear-moment.baseband-availability/v1",
+  "status": "blocked_external_application_required_for_raw_baseband_IQ",
+  "local_real_pulsar_files": [
+    {
+      "path": "data_raw/paf_241017_160822_B02.rf",
+      "target": "J0437-4715",
+      "product_level": "folded PSRFITS observation counts (subint/pol/channel/phase_bin), not un-folded baseband IQ"
+    },
+    {
+      "path": "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+      "target": "J1022+1001",
+      "product_level": "folded PSRFITS observation counts (subint/pol/channel/phase_bin), not un-folded baseband IQ"
+    }
+  ],
+  "existing_project_evidence": {
+    "audit_source_inventory_csv": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/audit/source_inventory.csv",
+    "audit_1bit_search_row_note": "PULSAR_1BIT_SEARCH: unknown; must be called 1-bit search-mode, NOT IQ baseband",
+    "docs_data_sources_md": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/docs/data_sources.md",
+    "ctpa_fast_note": "CTPA DR1 FAST files are processed integrated polarization profiles (frequency-collapsed, time-integrated), not raw time-series I/Q or voltage.",
+    "nanshan_note": "XAO Nanshan public .FTp files are folded profiles (NBIN=256, NPOL=1, NCHAN=1), not baseband."
+  },
+  "what_was_verified_here": [
+    "Both locally available real pulsar observations are folded PSRFITS; metadata confirms SUBINT/phase_bin folded data.",
+    "No un-folded baseband IQ/raw voltage file is present in the project workspace.",
+    "Public integrated/folded Chinese sources (Nanshan .FTp, CTPA npz) are processed products, not raw baseband."
+  ],
+  "next_steps_for_true_baseband": [
+    "Apply through telescope/archive data-access process (e.g., FAST/Parkes raw baseband archive) and record data-use agreement.",
+    "Preserve raw ADC/IQ samples and acquisition metadata (sample rate, bit depth, frontend/backend chain, timestamping).",
+    "Define separate noise-source model and rerun independent SP 800-90B + health/restart validation on that level."
+  ],
+  "honesty_statement": "Conclusions in entropy_assessment_v3 apply only to folded PSRFITS count differential residuals and derived byte streams, not to un-folded baseband IQ or raw telescope voltage."
+}

@@ -32,7 +32,9 @@ flowchart TD
 | `lightyear_moment/sources/psrfits.py` | PSRFITS（`.rf` / `.fits`）SUBINT 解析、头部与覆盖块元数据 |
 | `lightyear_moment/sources/fil.py`, `sigmf.py` | SIGPROC `.fil` 与 SigMF 解析适配器（**仅合成测试夹具验证**） |
 | `lightyear_moment/timeaxis/slicer.py` | 按时间窗/时长/样本数切片，越界严格报错；可选相位外推仅显式启用 |
-| `lightyear_moment/core/purify.py` | 去均值 → 一阶差分 → MAD 截尾 → int16 小端字节 |
+| `lightyear_moment/cli.py` | CLI 入口；新增 `purify` 子命令可选 `--mode legacy_int16_clip|int32_diff_low8|mod16_wrap` 与 `--mod16-output low8|u16le`，默认仍为 legacy |
+| `lightyear_moment/core/purify.py` | 去均值 → 一阶差分 → MAD 截尾 → 量化；默认 `legacy_int16_clip`（int16 小端，历史兼容），可选无裁剪 `mod16_wrap`（low8 / u16le）与 `int32_diff_low8` |
+| `lightyear_moment/entropy_assessment_v2.py` | 保熵量化口径生成与 SP 800-90B 非 IID 复测；只写独立 `entropy_assessment_v2/` 与 `reports/entropy_assessment_v2.json`，不覆盖 v1 |
 | `lightyear_moment/sources/merge.py` | 单源/多源融合、字节预算、逐块溯源映射 |
 | `lightyear_moment/core/whiten.py` | 域分离 SHA-256 计数器白化（direct_extract）与 HKDF/HMAC 扩展（csprng_expand）；私密盐仅内存 |
 | `lightyear_moment/core/map_digits.py` | 拒绝采样：十进制、骰子、任意区间、1-based 索引 |

@@ -1,0 +1,599 @@
+{
+  "schema": "lightyear-moment.entropy-rigor/v3",
+  "generated_at_utc": "2026-12-24T15:05:50Z",
+  "prepare_only": true,
+  "protocol": {
+    "schema": "lightyear-moment.entropy-protocol/v3",
+    "frozen_at_utc": "2026-12-24T15:05:50Z",
+    "frozen_before_confirmatory_source_nist_runs": true,
+    "sources": [
+      {
+        "key": "j0437",
+        "target": "J0437-4715",
+        "path": "data_raw/paf_241017_160822_B02.rf",
+        "role": "baseline_exploratory"
+      },
+      {
+        "key": "j1022",
+        "target": "J1022+1001",
+        "path": "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+        "role": "confirmatory_holdout"
+      }
+    ],
+    "purification": {
+      "mad_k": 4.0,
+      "sigma_factor": 1.4826,
+      "difference_axis": "phase_bin",
+      "order": "DC -> diff -> MAD -> quantize",
+      "primary_stream": "mod16_wrap low8 (exact integer residual mod 256)",
+      "secondary_full_stream": "mod16_wrap u16le (2 bytes/residual)",
+      "legacy_reference": "legacy_int16_clip low byte"
+    },
+    "nist_runs": {
+      "official_non_iid": "ea_non_iid -i -vv -o JSON file 8 (tool v1.1.8 commit 87c104d0)",
+      "full_low8_both_sources": true,
+      "per_subint_block_low8_both_sources": true,
+      "iid_both_sources": true,
+      "restart_proxy_both_sources": true,
+      "legacy_full_both_sources": true,
+      "u16le_full_both_sources": true,
+      "periodic_profile_control_both_sources": true
+    },
+    "preregistered_primary_metrics": [
+      "global_min_entropy_bits_per_byte",
+      "limiting_estimator",
+      "segment_variation across independent SUBINT blocks",
+      "health test prototype pass/fail",
+      "compression ratio cross-check"
+    ],
+    "stopping_rules": [
+      "No post-hoc exclusion of SUBINT blocks or sources based on entropy outcome.",
+      "Missing estimator or failed tool run is reported as failure, not skipped.",
+      "Synthetic controls never averaged into source estimates."
+    ],
+    "honesty": "Statistical assessment of folded PSRFITS differential residuals only; not physical entropy absolute bound or certification."
+  },
+  "sources": {
+    "j0437": {
+      "key": "j0437",
+      "role": "baseline_exploratory",
+      "source": {
+        "path": "data_raw/paf_241017_160822_B02.rf",
+        "absolute_path": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/data_raw/paf_241017_160822_B02.rf",
+        "sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "target": "J0437-4715",
+        "telescope": "Parkes",
+        "project": "P737",
+        "backend": "Boreas",
+        "obs_mode": "PSR",
+        "start_utc": "2024-10-17T16:08:22.010Z",
+        "end_utc": "2024-10-17T16:09:42.145Z",
+        "n_blocks_subints": 4,
+        "pols": 4,
+        "channels": 288,
+        "phase_bins": 1024,
+        "sample_dtype": ">i2",
+        "bytes_per_block_payload": 2359296,
+        "data_level": "folded/integrated PSRFITS observation counts (phase-folded, not un-folded baseband IQ or raw telescope voltage)"
+      },
+      "purification": {
+        "mad_k": 4.0,
+        "sigma_factor": 1.4826,
+        "difference_axis": "phase_bin within each (pol, channel) row per SUBINT",
+        "order": "remove DC per row -> first difference along phase_bin -> per-row MAD(k) spike reject -> quantize",
+        "raw_samples": 4718592,
+        "kept_samples": 4713650,
+        "outliers_removed": 334,
+        "residual_min": -65501,
+        "residual_max": 64271,
+        "max_abs_rounding_error": 0.0
+      },
+      "quantization": {
+        "legacy_int16_clip": {
+          "clipped_count": 109440,
+          "clipping_fraction": 0.023217676323019316,
+          "mapping": "clip(round(residual), -32768, 32767) int16 little-endian low byte",
+          "matches_purify_payload": true
+        },
+        "mod16_wrap_low8": {
+          "clipped_count": 0,
+          "mod16_wraparound_count": 2356976,
+          "mapping": "round(residual) exact integer modulo 2^16, low 8 bits",
+          "residual_within_int32": true
+        },
+        "mod16_wrap_u16le": {
+          "clipped_count": 0,
+          "mapping": "round(residual) modulo 2^16 as full little-endian uint16 (2 bytes/residual)",
+          "warning": "not 16 independent bits per residual"
+        },
+        "int32_diff_low8": {
+          "clipped_count": 0,
+          "identical_to_mod16_low8": true,
+          "mapping": "exact integer residual in int32/int64, low 8 bits (equals residual mod 256)"
+        }
+      },
+      "profile": {
+        "definition": "pol 0 per-phase-bin mean across channels and SUBINTs, min-max quantized to uint8",
+        "quantization": {
+          "mapping": "linear min_max_to_0_255",
+          "source_min": -1177.2899305555557,
+          "source_max": 740.6119791666666,
+          "unique_symbols": 191,
+          "symbol_min": 0,
+          "symbol_max": 255
+        },
+        "size_bytes": 1024,
+        "nist_valid": false,
+        "invalid_reason": "1024 symbols < 1000000 required"
+      },
+      "blocks": [
+        {
+          "block_index": 0,
+          "role": "real_subint_split",
+          "nist_valid": true,
+          "raw_samples": 1179648,
+          "kept_samples": 1178401,
+          "outliers_removed": 95,
+          "clipped_count": 27330,
+          "clipping_fraction": 0.023192444677151498,
+          "mod16_wraparound_count": 589477,
+          "residual_min": -62043,
+          "residual_max": 62326,
+          "max_abs_rounding_error": 0.0,
+          "paths": {
+            "low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_block_1.bin",
+            "u16le": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_u16le_block_1.bin",
+            "legacy_low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_legacy_low8_block_1.bin"
+          },
+          "sha256": {
+            "low8": "e1add6abcd1b92019c8937fd336de0391ebdfa738f4cc52c5d12599bd723951f",
+            "u16le": "46bdba57e6bcc3b6bda37f7d6aa5e9111233ea42ada0a1aa0c841f0339977ba8",
+            "legacy_low8": "624affc672c041fd88f2c11ab10c35f90f129a2a9f3d259569bcad48a71ea220"
+          },
+          "n_symbols_low8": 1178401,
+          "n_symbols_u16le": 2356802
+        },
+        {
+          "block_index": 1,
+          "role": "real_subint_split",
+          "nist_valid": true,
+          "raw_samples": 1179648,
+          "kept_samples": 1178430,
+          "outliers_removed": 66,
+          "clipped_count": 27413,
+          "clipping_fraction": 0.02326230662831055,
+          "mod16_wraparound_count": 589564,
+          "residual_min": -63509,
+          "residual_max": 64271,
+          "max_abs_rounding_error": 0.0,
+          "paths": {
+            "low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_block_2.bin",
+            "u16le": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_u16le_block_2.bin",
+            "legacy_low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_legacy_low8_block_2.bin"
+          },
+          "sha256": {
+            "low8": "8a010f12f067e1e641d356693f6bef811d988178a9708d1a792d5868586764b9",
+            "u16le": "610cfc686cd134c20d781876775ced4bb2bf083e27992e5455225ade4f0db6f5",
+            "legacy_low8": "548d2a8a16e685e165f19e1bac06bad4d644748e4469a2698ca2b895dc8637d5"
+          },
+          "n_symbols_low8": 1178430,
+          "n_symbols_u16le": 2356860
+        },
+        {
+          "block_index": 2,
+          "role": "real_subint_split",
+          "nist_valid": true,
+          "raw_samples": 1179648,
+          "kept_samples": 1178414,
+          "outliers_removed": 82,
+          "clipped_count": 27705,
+          "clipping_fraction": 0.02351041314851996,
+          "mod16_wraparound_count": 589319,
+          "residual_min": -64088,
+          "residual_max": 60180,
+          "max_abs_rounding_error": 0.0,
+          "paths": {
+            "low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_block_3.bin",
+            "u16le": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_u16le_block_3.bin",
+            "legacy_low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_legacy_low8_block_3.bin"
+          },
+          "sha256": {
+            "low8": "c71400b8ccbdab4c6722387d763063bcd69c5cd80b081964dc894217cfb45fcb",
+            "u16le": "8e8ab214f9803c3499a041bc50f472dbb573a49a96cf9cf76b11ea56a7f5591e",
+            "legacy_low8": "5e63eabc1d02c9c1ed9d99bdb50592573ee038484cff36848c8ec3dcc97cda51"
+          },
+          "n_symbols_low8": 1178414,
+          "n_symbols_u16le": 2356828
+        },
+        {
+          "block_index": 3,
+          "role": "real_subint_split",
+          "nist_valid": true,
+          "raw_samples": 1179648,
+          "kept_samples": 1178405,
+          "outliers_removed": 91,
+          "clipped_count": 26992,
+          "clipping_fraction": 0.022905537569850774,
+          "mod16_wraparound_count": 588616,
+          "residual_min": -65501,
+          "residual_max": 63321,
+          "max_abs_rounding_error": 0.0,
+          "paths": {
+            "low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_block_4.bin",
+            "u16le": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_u16le_block_4.bin",
+            "legacy_low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_legacy_low8_block_4.bin"
+          },
+          "sha256": {
+            "low8": "e013c441cd9b3c4ede45dd0798c29b72dc72df96479f34e465f272bf4bff8ce7",
+            "u16le": "97bead056c99ca3f152c7f8b94dff9dc0582c1fe01a7d44b3f35d45147a6be85",
+            "legacy_low8": "d0ab5dc61a471d9a087ceddcb4b4f05ad39e28b422594faed667b996a76d2331"
+          },
+          "n_symbols_low8": 1178405,
+          "n_symbols_u16le": 2356810
+        }
+      ],
+      "files": {
+        "low8_full": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_full.bin",
+        "u16le_full": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_u16le_full.bin",
+        "legacy_low8_full": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_legacy_low8_full.bin",
+        "profile": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_profile.bin",
+        "profile_periodic_control": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_profile_periodic_control.bin"
+      },
+      "hashes": {
+        "low8_full": "c833660470382f5d18bd8ece9f9c68ee95c3597b840284f2afbab95f529852e3",
+        "u16le_full": "3350bcd533042f204f1bd804244756c66e19aca7b542e0284dc28c88a242d52c",
+        "legacy_low8_full": "89575bee3f16f050a6016954598d5180785e041822522aa78b073acf04dc3e1b",
+        "profile": "5022c4d47e3e3f510f6cbb34020d436392dcbac3414a2318c8a3a14069620958",
+        "profile_periodic_control": "2f5e4aac02ba0563766a8b38c2718c086e3b1bc6db0bb280d7f70e4768d12bdf"
+      },
+      "restart_proxy_1m": {
+        "path": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j0437_low8_restart_proxy_1m.bin",
+        "size_bytes": 1000000,
+        "file_sha256": "f90569a2f1ac34de65d46374110d186c890d47b8009f72d3916dfbf79d0091a9",
+        "kind": "first 1,000,000 bytes of low8_full; synthetic proxy for 1000x1000 row layout, NOT real power-cycle restart data"
+      }
+    },
+    "j1022": {
+      "key": "j1022",
+      "role": "confirmatory_holdout",
+      "source": {
+        "path": "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+        "absolute_path": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/pulsar_entropy/data/downloads/paf_241013_233305_B01.rf",
+        "sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "target": "J1022+1001",
+        "telescope": "Parkes",
+        "project": "P737",
+        "backend": "Boreas",
+        "obs_mode": "PSR",
+        "start_utc": "2024-10-13T23:33:05.005Z",
+        "end_utc": "2024-10-13T23:34:04.098Z",
+        "n_blocks_subints": 3,
+        "pols": 4,
+        "channels": 288,
+        "phase_bins": 1024,
+        "sample_dtype": ">i2",
+        "bytes_per_block_payload": 2359296,
+        "data_level": "folded/integrated PSRFITS observation counts (phase-folded, not un-folded baseband IQ or raw telescope voltage)"
+      },
+      "purification": {
+        "mad_k": 4.0,
+        "sigma_factor": 1.4826,
+        "difference_axis": "phase_bin within each (pol, channel) row per SUBINT",
+        "order": "remove DC per row -> first difference along phase_bin -> per-row MAD(k) spike reject -> quantize",
+        "raw_samples": 3538944,
+        "kept_samples": 3535265,
+        "outliers_removed": 223,
+        "residual_min": -62799,
+        "residual_max": 63228,
+        "max_abs_rounding_error": 0.0
+      },
+      "quantization": {
+        "legacy_int16_clip": {
+          "clipped_count": 81154,
+          "clipping_fraction": 0.02295556344432454,
+          "mapping": "clip(round(residual), -32768, 32767) int16 little-endian low byte",
+          "matches_purify_payload": true
+        },
+        "mod16_wrap_low8": {
+          "clipped_count": 0,
+          "mod16_wraparound_count": 1767595,
+          "mapping": "round(residual) exact integer modulo 2^16, low 8 bits",
+          "residual_within_int32": true
+        },
+        "mod16_wrap_u16le": {
+          "clipped_count": 0,
+          "mapping": "round(residual) modulo 2^16 as full little-endian uint16 (2 bytes/residual)",
+          "warning": "not 16 independent bits per residual"
+        },
+        "int32_diff_low8": {
+          "clipped_count": 0,
+          "identical_to_mod16_low8": true,
+          "mapping": "exact integer residual in int32/int64, low 8 bits (equals residual mod 256)"
+        }
+      },
+      "profile": {
+        "definition": "pol 0 per-phase-bin mean across channels and SUBINTs, min-max quantized to uint8",
+        "quantization": {
+          "mapping": "linear min_max_to_0_255",
+          "source_min": -1334.4652777777778,
+          "source_max": 730.6909722222222,
+          "unique_symbols": 204,
+          "symbol_min": 0,
+          "symbol_max": 255
+        },
+        "size_bytes": 1024,
+        "nist_valid": false,
+        "invalid_reason": "1024 symbols < 1000000 required"
+      },
+      "blocks": [
+        {
+          "block_index": 0,
+          "role": "real_subint_split",
+          "nist_valid": true,
+          "raw_samples": 1179648,
+          "kept_samples": 1178427,
+          "outliers_removed": 69,
+          "clipped_count": 27518,
+          "clipping_fraction": 0.02335146767682682,
+          "mod16_wraparound_count": 589163,
+          "residual_min": -60794,
+          "residual_max": 62526,
+          "max_abs_rounding_error": 0.0,
+          "paths": {
+            "low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_block_1.bin",
+            "u16le": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_u16le_block_1.bin",
+            "legacy_low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_legacy_low8_block_1.bin"
+          },
+          "sha256": {
+            "low8": "ae716d3b4232e55ffb9ecb8d013e2482852005dea10e66aa3c607f467fa0ad27",
+            "u16le": "44b36ace974ea0a3f6bc5f65c341c5010d8bdf1c0b4fee24a7ff0a0c3be30d5b",
+            "legacy_low8": "7a45002dddc43df05398cd7b74d6d04c438b2c2f3c6c2fefd5004eaae0b6dc1d"
+          },
+          "n_symbols_low8": 1178427,
+          "n_symbols_u16le": 2356854
+        },
+        {
+          "block_index": 1,
+          "role": "real_subint_split",
+          "nist_valid": true,
+          "raw_samples": 1179648,
+          "kept_samples": 1178420,
+          "outliers_removed": 76,
+          "clipped_count": 26256,
+          "clipping_fraction": 0.022280680911729266,
+          "mod16_wraparound_count": 588913,
+          "residual_min": -61097,
+          "residual_max": 63228,
+          "max_abs_rounding_error": 0.0,
+          "paths": {
+            "low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_block_2.bin",
+            "u16le": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_u16le_block_2.bin",
+            "legacy_low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_legacy_low8_block_2.bin"
+          },
+          "sha256": {
+            "low8": "921d5fe719ccde2cf178f21d1f85a783b8cf6b003af482bd11ef1c71920e8458",
+            "u16le": "532a0d4c63936e438f604c2b33542a3ea80ddfcc0314ea29c0e6f16d66a9994c",
+            "legacy_low8": "60eee3818f725923467a2896d0b970c20ca9f60bf26b1b67832056bfc9bba411"
+          },
+          "n_symbols_low8": 1178420,
+          "n_symbols_u16le": 2356840
+        },
+        {
+          "block_index": 2,
+          "role": "real_subint_split",
+          "nist_valid": true,
+          "raw_samples": 1179648,
+          "kept_samples": 1178418,
+          "outliers_removed": 78,
+          "clipped_count": 27380,
+          "clipping_fraction": 0.023234539866159545,
+          "mod16_wraparound_count": 589519,
+          "residual_min": -62799,
+          "residual_max": 63049,
+          "max_abs_rounding_error": 0.0,
+          "paths": {
+            "low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_block_3.bin",
+            "u16le": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_u16le_block_3.bin",
+            "legacy_low8": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_legacy_low8_block_3.bin"
+          },
+          "sha256": {
+            "low8": "d6a5075a48427c51de75ebb8e025f38ef9051cc8d506636ee76fa039ca3fd465",
+            "u16le": "4464b1a6be92ec5e96b308bb3c0617c666e920ec5623824e537a2f5a59b2ea7f",
+            "legacy_low8": "2280db12ab8b695bf39154c730b50bbcea38eedc2f2549b68f493faba9ae0be6"
+          },
+          "n_symbols_low8": 1178418,
+          "n_symbols_u16le": 2356836
+        }
+      ],
+      "files": {
+        "low8_full": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_full.bin",
+        "u16le_full": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_u16le_full.bin",
+        "legacy_low8_full": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_legacy_low8_full.bin",
+        "profile": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_profile.bin",
+        "profile_periodic_control": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_profile_periodic_control.bin"
+      },
+      "hashes": {
+        "low8_full": "95d363ed947032dd28fcdad8ee0810ed9d5a995114082695fd0a53b00d7f9538",
+        "u16le_full": "a3219fe1f9d1cdf981cfe6f604e760fbdd844707b4f4d7fb7ef50e9fe420111f",
+        "legacy_low8_full": "2eb6d8ac2b680cb063c74e080f6343f499e45d8036a413666a5cdb3658573425",
+        "profile": "739a9de650ca30360d2298cccac0060f22cc5733234922d35df7ac2b59106bd0",
+        "profile_periodic_control": "c2f5a10785e1a51575bea3eefd42dae44859c7feb92d3b1e574a9c10aae92f08"
+      },
+      "restart_proxy_1m": {
+        "path": "/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_restart_proxy_1m.bin",
+        "size_bytes": 1000000,
+        "file_sha256": "5ba20be5fb9f8a245ff8177d88f984cbd1648a870d1ad0ba95e243364224d851",
+        "kind": "first 1,000,000 bytes of low8_full; synthetic proxy for 1000x1000 row layout, NOT real power-cycle restart data"
+      }
+    }
+  },
+  "protected_artifacts": {
+    "protected_before": {
+      "dice_output.txt": {
+        "expected_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "actual_sha256": "fdfe5b693843e39c00909a84fff4e9afdf19b753d3f95935b16562edb5096d93",
+        "unchanged": true
+      },
+      "report.json": {
+        "expected_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "actual_sha256": "4bc08e730a3c3f61a0809a81cc4eaf5f364bf4d57b83a625b93676bb207cd143",
+        "unchanged": true
+      },
+      "validation_report.json": {
+        "expected_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "actual_sha256": "42c800e45d29ac44c5007fa87a32f04b162ff829124d6b525cc94b0a8c175c96",
+        "unchanged": true
+      },
+      "dice_control_urandom.txt": {
+        "expected_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "actual_sha256": "f9c1d9e1d431d310ae3cebe85e9fe3cdd8762d8163631096b40cb90bb23a19c9",
+        "unchanged": true
+      },
+      "data_raw/paf_241017_160822_B02.rf": {
+        "expected_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "actual_sha256": "5a9e43e56903896c4574bfbceac58fc9051ca1f2e2dfa431f51ea80a06845b3d",
+        "unchanged": true
+      },
+      "pulsar_entropy/data/downloads/paf_241013_233305_B01.rf": {
+        "expected_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "actual_sha256": "99c927e5a077a5e772b0e3e75a269e93ed2c6d0d1e7d58514655d33e735fe239",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage1_sources.json": {
+        "expected_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "actual_sha256": "b6a06fa82d929c3964716d55830079e3e7913c7bd6633c82d07e291566adb25b",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000.txt": {
+        "expected_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "actual_sha256": "4810bc1d64aa30edcf28b944b34ba8e946547233c9a0385821cf5ef9cb65edfc",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_100000.txt": {
+        "expected_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "actual_sha256": "9ea1128952a972236bee931054fc229fedc6943c49c2b79c38d4645e7b5cb06f",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_decimal_10000_csprng_expand.txt": {
+        "expected_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "actual_sha256": "51f9aaafe13b976e5b1ed3faa75fe00f216fe1f62c66ce3fa62843b12ba05bfd",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_leading_zero_false_1000.txt": {
+        "expected_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "actual_sha256": "d5c1fc151b396c5b78ba52e980b9473fcffd38d3c4f830e67a6796de032ffa0c",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_hashmix_1000.txt": {
+        "expected_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "actual_sha256": "53340b9d8b315f0364883c755739f36b5e6d484f23245a3b007f5ec05b199124",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_multisource_sequential_1000.txt": {
+        "expected_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "actual_sha256": "57cf17ef65b4a8b67831e4fd4ab380eb867f66d2dc66e89335fdbbfd20367eb2",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_range_1_100_1000.txt": {
+        "expected_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "actual_sha256": "2886f055b6dfbc7be5ff93255e57a1d90ff4e13efa3d4393c0d63a999b814437",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/stage2_take_520_8.txt": {
+        "expected_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "actual_sha256": "c40383e54096d2a7ecc4ee19650834fef93b3aa113ab8fb26135bee30e94345f",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000.json": {
+        "expected_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "actual_sha256": "40f3990ee1361ec6489e80683748367b0d3954c1e14464b1cbb48a7b100524b9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_100000.json": {
+        "expected_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "actual_sha256": "24e8dc3d77b3dfa4ed700f567bdd3f948a3ff002ddc5418604275cedba1710a9",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_decimal_10000_csprng_expand.json": {
+        "expected_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "actual_sha256": "68b6665bd9842a4535089c34522ba9029e297770c4a2ffaaa79f207da2c0906d",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_leading_zero_false_1000.json": {
+        "expected_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "actual_sha256": "58be8a7920b8455f5b492370e073475fbb43c10d9042f9f211b0938f8b0217e2",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_hashmix_1000.json": {
+        "expected_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "actual_sha256": "cf1bb99c7b9ddc3939f67fcd56d4600597380b57233df55fa3de670aa7aa515e",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_multisource_sequential_1000.json": {
+        "expected_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "actual_sha256": "9ad4b85fc5e2c26e01af290444ac93abd02c13f8b8b52eba1a2cf08571da0748",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_range_1_100_1000.json": {
+        "expected_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "actual_sha256": "aea5d63065d32e42c8250163e8ea9724c15b6b968831ec2b28697d6191d2a996",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/stage2_take_520_8.json": {
+        "expected_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "actual_sha256": "3c80e45283ce695d01f106b492d64b01bb54f66b202bed2bb4abcb507821155b",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/decimal_control_urandom.txt": {
+        "expected_sha256": "4f870915e38a1e7406c164266ddf9462606eb218cb78b1ef1a84bc11617edc99",
+        "actual_sha256": "4f870915e38a1e7406c164266ddf9462606eb218cb78b1ef1a84bc11617edc99",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/anniversary_observed.txt": {
+        "expected_sha256": "1c4242a95bf1899ef34fbbef7f86b88b94428115c805d0993fbd3a6a8651b67c",
+        "actual_sha256": "1c4242a95bf1899ef34fbbef7f86b88b94428115c805d0993fbd3a6a8651b67c",
+        "unchanged": true
+      },
+      "pulsar_entropy/outputs/anniversary_phase_extrapolated.txt": {
+        "expected_sha256": "619275a47c132ff1768d4881f58739ee6b1455969674194c044346bc619556ef",
+        "actual_sha256": "619275a47c132ff1768d4881f58739ee6b1455969674194c044346bc619556ef",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/decimal_validation.json": {
+        "expected_sha256": "cbb8027cd68b232176ef6d0bf133d2d2cea9a7287e90c404ccec07211a8a15cc",
+        "actual_sha256": "cbb8027cd68b232176ef6d0bf133d2d2cea9a7287e90c404ccec07211a8a15cc",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/decimal_validation_2gram.csv": {
+        "expected_sha256": "52c80e0784158de8e468aaf86fca4e804bd939e521728a8d85938ad2aae5ff1b",
+        "actual_sha256": "055518e55dbdad97024bb8afaf121979a66381091849baecefe0e0892653a05e",
+        "unchanged": false
+      },
+      "pulsar_entropy/reports/decimal_validation_segments.csv": {
+        "expected_sha256": "415650a822d1d5f58c5117007c4ba7d3b8e11c8afb65fc38a5a3565a1f0128dd",
+        "actual_sha256": "3e54ca319533941e042133451ca7c67dc583aeff2603793d100e46614a0b90fd",
+        "unchanged": false
+      },
+      "pulsar_entropy/reports/decimal_validation_gaps.csv": {
+        "expected_sha256": "42b4f6e2afe30232824066e02103c14d8e5f94d0b61c7b5fc051785709ce993d",
+        "actual_sha256": "db1b3fb2c85abc07e5a2bc7c229a6950108177e8d705f2b1d8c62e21e41bcd12",
+        "unchanged": false
+      },
+      "pulsar_entropy/reports/anniversary_observed.json": {
+        "expected_sha256": "4f7aa6b441ea66247a0e955dd0bf2b36121e65f988c99c677e94fc6dcd6c2735",
+        "actual_sha256": "4f7aa6b441ea66247a0e955dd0bf2b36121e65f988c99c677e94fc6dcd6c2735",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/anniversary_phase_extrapolated.json": {
+        "expected_sha256": "01d9c1f958ffc422e9112756a30eb81e58d8f88df56876f0d0430d78f8a022b6",
+        "actual_sha256": "01d9c1f958ffc422e9112756a30eb81e58d8f88df56876f0d0430d78f8a022b6",
+        "unchanged": true
+      },
+      "pulsar_entropy/reports/final_summary.json": {
+        "expected_sha256": "f33f10b88c9ae57b5b46e0f1081f94da077a32f2ad6759f07efd968fed6702cb",
+        "actual_sha256": "f33f10b88c9ae57b5b46e0f1081f94da077a32f2ad6759f07efd968fed6702cb",
+        "unchanged": true
+      }
+    }
+  }
+}

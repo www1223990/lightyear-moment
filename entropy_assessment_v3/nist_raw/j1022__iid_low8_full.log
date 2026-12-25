@@ -1,0 +1,74 @@
+Opening file: '/home/user/Doubao/chats/38461728159424770/lightyear-moment/entropy_assessment_v3/j1022_low8_full.bin' (SHA-256 hash 95d363ed947032dd28fcdad8ee0810ed9d5a995114082695fd0a53b00d7f9538)
+Loaded 3535265 samples of 256 distinct 8-bit-wide symbols
+Number of Binary samples: 28282120
+Raw Mean = 127.48703845397728
+Median = 128
+Binary = false
+Literal Most Common Value Estimate: Mode count = 14083
+Literal Most Common Value Estimate: p-hat = 0.003983576903004442
+Literal Most Common Value Estimate: p_u = 0.0040698699902560424
+Literal Most Common Value Estimate: min entropy = 7.9408015755289592
+Bitstring Most Common Value Estimate: Mode count = 14143390
+Bitstring Most Common Value Estimate: p-hat = 0.50008238420599305
+Bitstring Most Common Value Estimate: p_u = 0.50032456020803817
+Bitstring Most Common Value Estimate: min entropy = 0.99906382100837365
+H_bitstring = 0.99906382100837365
+H_bitstring Per Symbol = 7.9925105680669892
+H_original = 7.9408015755289592
+Assessed min entropy: 7.9408015755289592
+Chi square independence: T = 65117.541542563318
+Chi square independence: df = 65280
+Chi square independence: P-value = 0.67297371676500317
+Chi square goodness of fit: T = 2229.7791935759255
+Chi square goodness of fit: df = 2295
+Chi square goodness of fit: P-value = 0.83199653122155992
+Chi square tests: Passed
+Literal Longest Repeated Substring results: P_col = 0.003906513991175486051855
+Literal Longest Repeated Substring results: W = 5
+Literal Longest Repeated Substring results: Pr(X >= 1) = 0.9966047691422477721899
+Length of longest repeated substring test: Passed
+Permutation testing: Unpermuted result excursion = 146605.0715547421132214
+Permutation testing: Unpermuted result numDirectionalRuns = 2356701
+Permutation testing: Unpermuted result lenDirectionalRuns = 9
+Permutation testing: Unpermuted result numIncreasesDecreases = 1774586
+Permutation testing: Unpermuted result numRunsMedian = 1766592
+Permutation testing: Unpermuted result lenRunsMedian = 25
+Permutation testing: Unpermuted result avgCollision = 20.75486840483053896378
+Permutation testing: Unpermuted result maxCollision = 89
+Permutation testing: Unpermuted result periodicity(1) = 13509
+Permutation testing: Unpermuted result periodicity(2) = 13912
+Permutation testing: Unpermuted result periodicity(8) = 13779
+Permutation testing: Unpermuted result periodicity(16) = 13895
+Permutation testing: Unpermuted result periodicity(32) = 13762
+Permutation testing: Unpermuted result covariance(1) = 57451434429
+Permutation testing: Unpermuted result covariance(2) = 57465075790
+Permutation testing: Unpermuted result covariance(8) = 57449708672
+Permutation testing: Unpermuted result covariance(16) = 57455429468
+Permutation testing: Unpermuted result covariance(32) = 57451719917
+Permutation testing: Unpermuted result compression = 3773692
+
+
+                statistic  C[i][0]  C[i][1]  C[i][2]
+----------------------------------------------------
+                excursion       6       0      12
+       numDirectionalRuns      13       0       6
+       lenDirectionalRuns       3       5       1
+    numIncreasesDecreases       6       0       9
+            numRunsMedian      29       0       6
+            lenRunsMedian       4       2      75
+             avgCollision       6       0      41
+             maxCollision       4       2     831
+           periodicity(1)    1162       0       6
+           periodicity(2)       6       0      25
+           periodicity(8)      16       0       6
+          periodicity(16)       6       0      11
+          periodicity(32)       6       0       6
+            covariance(1)      16       0       6
+            covariance(2)       8       0       6
+            covariance(8)      11       0       6
+           covariance(16)       9       0       6
+           covariance(32)      13       0       6
+              compression       6       0       6
+(* denotes failed test)
+
+IID permutation tests: Passed
