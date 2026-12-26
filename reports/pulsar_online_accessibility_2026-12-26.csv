@@ -1,0 +1,138 @@
+﻿name,status_zh,status,primary_source,accessible_source,online_sources,local_available,detail,checked_sources
+J0437-4715,实际可访问（本地文件）,accessible_local,local,local,,yes,本地真实观测文件存在：paf_241017_160822_B02.rf(9.5 MB),local:accessible
+J1022+1001,实际可访问（本地文件）,accessible_local,local,local,,yes,本地真实观测文件存在：paf_241013_233305_B01.rf(7.2 MB),local:accessible
+J0835-4510,实际可访问（首选源）,accessible_primary,csiro,csiro,csiro,no,CSIRO DAP 可访问：候选 52 个（扫描 5 页），最小探针 paf_241117_234652_B00.rf 约 11.9 MB，HTTP 206,csiro:accessible
+J0534+2200,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_203746.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1921+2153,实际可访问（首选源）,accessible_primary,csiro,csiro,csiro|nanshan,no,CSIRO DAP 可访问：候选 16 个（扫描 2 页），最小探针 s100205_014407.rf 约 2.2 MB，HTTP 206,csiro:accessible
+J1713+0747,实际可访问（首选源）,accessible_primary,csiro,csiro,csiro|ctpa,no,CSIRO DAP 可访问：候选 9 个（扫描 5 页），最小探针 n2003-02-07-21:06:48.rf 约 1.1 MB，HTTP 206,csiro:accessible
+J2145-0750,实际可访问（首选源）,accessible_primary,csiro,csiro,csiro|ctpa,no,CSIRO DAP 可访问：候选 11 个（扫描 5 页），最小探针 b140414_223810.rf 约 130.7 MB，HTTP 206,csiro:accessible
+J0737-3039A,实际可访问（首选源）,accessible_primary,csiro,csiro,csiro,no,CSIRO DAP 可访问：候选 2 个（扫描 5 页），最小探针 p190327_060056.rf 约 71.7 MB，HTTP 206,csiro:accessible
+J1909-3744,实际可访问（首选源）,accessible_primary,csiro,csiro,csiro,no,CSIRO DAP 可访问：候选 24 个（扫描 5 页），最小探针 paf_240925_075246_B04.rf 约 23.8 MB，HTTP 206,csiro:accessible
+J2124-3358,实际可访问（首选源）,accessible_primary,csiro,csiro,csiro,no,CSIRO DAP 可访问：候选 9 个（扫描 5 页），最小探针 uwl_210802_143054.rf 约 109.7 MB，HTTP 206,csiro:accessible
+J0023+0923,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0023+0923_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0030+0451,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0030+0451_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0034-0534,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0034-0534_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0034-0721,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 299 个，探针 u000104_160925.FTp HTTP 206（列表 payload 约 153.1 kB）,nanshan:accessible
+J0139+5814,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_165321.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0141+6009,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_183021.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0154+1833,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0154+1833_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0332+5434,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_110441.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0340+4130,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0340+4130_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0358+5413,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_171110.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0406+3039,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0406+3039_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0452-1759,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_173223.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0454+5543,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_191834.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0509+0856,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0509+0856_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0528+2200,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_201847.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0543+2329,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_205550.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0605+3757,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0605+3757_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0612+3721,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_211433.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0613-0200,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0613-0200_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0621+1002,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0621+1002_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0630-2834,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_175008.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0636+5129,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0636+5129_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0645+5158,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0645+5158_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0732+2314,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0732+2314_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0738-4042,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_180725.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0742-2822,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_185526.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0751+1807,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0751+1807_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0814+7429,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_215504.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0820-1350,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_221749.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0824+0028,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J0824+0028_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J0826+2637,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_074335.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0837-4135,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 286 个，探针 u000104_194045.FTp HTTP 206（列表 payload 约 146.4 kB）,nanshan:accessible
+J0846-3533,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_195827.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0922+0638,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_231346.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J0953+0755,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_234839.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1012+5307,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1012+5307_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1024-0719,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1024-0719_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1136+1551,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_002523.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1239+2453,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_004414.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1327+3423,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1327+3423_CPTADR1_polprof.npz (164.9 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1453+1902,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1453+1902_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1509+5531,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_010832.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1630+3734,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1630+3734_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1640+2224,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1640+2224_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1643-1224,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1643-1224_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1645-0317,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_025530.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1703-3241,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_031348.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1705-1906,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 299 个，探针 u000105_033117.FTp HTTP 206（列表 payload 约 153.1 kB）,nanshan:accessible
+J1707-4053,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 290 个，探针 u000105_034910.FTp HTTP 206（列表 payload 约 148.5 kB）,nanshan:accessible
+J1709-1640,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_062829.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1710+4923,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1710+4923_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1721-3532,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 291 个，探针 u000105_065352.FTp HTTP 206（列表 payload 约 149.0 kB）,nanshan:accessible
+J1722-3207,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 291 个，探针 u000105_071243.FTp HTTP 206（列表 payload 约 149.0 kB）,nanshan:accessible
+J1738+0333,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1738+0333_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1740-3015,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_074756.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1741+1351,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1741+1351_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1741-3927,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 284 个，探针 u000106_034633.FTp HTTP 206（列表 payload 约 145.4 kB）,nanshan:accessible
+J1744-1134,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1744-1134_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1745+1017,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1745+1017_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1745-3040,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 287 个，探针 u000106_040353.FTp HTTP 206（列表 payload 约 146.9 kB）,nanshan:accessible
+J1752-2806,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 288 个，探针 u000106_042109.FTp HTTP 206（列表 payload 约 147.5 kB）,nanshan:accessible
+J1757-2421,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 287 个，探针 u000106_043840.FTp HTTP 206（列表 payload 约 146.9 kB）,nanshan:accessible
+J1803-2137,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 292 个，探针 u000106_051454.FTp HTTP 206（列表 payload 约 149.5 kB）,nanshan:accessible
+J1807-0847,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 285 个，探针 u000106_053225.FTp HTTP 206（列表 payload 约 145.9 kB）,nanshan:accessible
+J1818-1422,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 284 个，探针 u000106_064906.FTp HTTP 206（列表 payload 约 145.4 kB）,nanshan:accessible
+J1820-0427,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 284 个，探针 u000106_070612.FTp HTTP 206（列表 payload 约 145.4 kB）,nanshan:accessible
+J1824-1945,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 286 个，探针 u000106_072513.FTp HTTP 206（列表 payload 约 146.4 kB）,nanshan:accessible
+J1825-0935,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 293 个，探针 u000106_074228.FTp HTTP 206（列表 payload 约 150.0 kB）,nanshan:accessible
+J1829-1751,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 289 个，探针 u000107_071552.FTp HTTP 206（列表 payload 约 148.0 kB）,nanshan:accessible
+J1832-0827,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 286 个，探针 u000107_073332.FTp HTTP 206（列表 payload 约 146.4 kB）,nanshan:accessible
+J1832-0836,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1832-0836_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1833-0827,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000107_075127.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1835-1106,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000107_082634.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1836-1008,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 289 个，探针 u000107_090509.FTp HTTP 206（列表 payload 约 148.0 kB）,nanshan:accessible
+J1840+5640,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000105_012734.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1843-1113,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1843-1113_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1847-0402,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 287 个，探针 u000107_092255.FTp HTTP 206（列表 payload 约 146.9 kB）,nanshan:accessible
+J1848-0123,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 288 个，探针 u000107_094055.FTp HTTP 206（列表 payload 约 147.5 kB）,nanshan:accessible
+J1853+1303,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1853+1303_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1857+0943,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1857+0943_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1900-2600,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000130_063540.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1903+0327,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1903+0327_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1910+1256,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1910+1256_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1911+1347,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1911+1347_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1911-1114,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1911-1114_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1913-0440,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 287 个，探针 u000107_103117.FTp HTTP 206（列表 payload 约 146.9 kB）,nanshan:accessible
+J1917+1353,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 285 个，探针 u000106_124931.FTp HTTP 206（列表 payload 约 145.9 kB）,nanshan:accessible
+J1918-0642,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1918-0642_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1922+3745,实际可访问（首选源）,accessible_primary,fast,fast,fast|csiro,no,ScienceDB FAST 单文件探针成功：00007_20250811_SP_0001_sub007.pazi 16.9 MB；formal_snr6 232 个，总 .pazi 238 个,fast:accessible
+J1923+2515,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1923+2515_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1932+1059,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000107_113812.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1935+1616,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 299 个，探针 u000107_115521.FTp HTTP 206（列表 payload 约 153.1 kB）,nanshan:accessible
+J1944+0907,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1944+0907_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1946+1805,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000106_132519.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J1946+3417,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1946+3417_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1948+3540,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 281 个，探针 u000106_134332.FTp HTTP 206（列表 payload 约 143.9 kB）,nanshan:accessible
+J1955+2908,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J1955+2908_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J1955+5059,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000106_140145.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2002+4050,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 296 个，探针 u000106_141928.FTp HTTP 206（列表 payload 约 151.6 kB）,nanshan:accessible
+J2010-1323,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2010-1323_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2013+3845,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000106_143638.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2017+0603,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2017+0603_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2018+2839,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000106_145450.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2019+2425,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2019+2425_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2022+2534,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2022+2534_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2022+2854,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_113045.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2022+5154,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 282 个，探针 u000104_132256.FTp HTTP 206（列表 payload 约 144.4 kB）,nanshan:accessible
+J2033+1734,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2033+1734_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2043+1711,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2043+1711_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2048-1616,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 283 个，探针 u000104_114812.FTp HTTP 206（列表 payload 约 144.9 kB）,nanshan:accessible
+J2108+4441,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_133455.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2113+4644,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_140025.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2150-0326,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2150-0326_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2157+4017,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_141755.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2214+3000,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2214+3000_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2219+4754,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 297 个，探针 u000106_151003.FTp HTTP 206（列表 payload 约 152.1 kB）,nanshan:accessible
+J2229+2643,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2229+2643_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2234+0611,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2234+0611_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2234+0944,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2234+0944_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2257+5909,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_144450.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2302+4442,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2302+4442_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2313+4253,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 283 个，探针 u000104_150233.FTp HTTP 206（列表 payload 约 144.9 kB）,nanshan:accessible
+J2317+1439,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2317+1439_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2321+6024,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_151548.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2322+2057,实际可访问（首选源）,accessible_primary,ctpa,ctpa,ctpa|csiro,no,CTPA DR1 归档可访问且含有效轮廓成员 J2322+2057_CPTADR1_polprof.npz (83.0 kB)；处理后积分偏振轮廓、无时间轴,ctpa:accessible
+J2326+6113,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_153302.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
+J2354+6155,实际可访问（首选源）,accessible_primary,nanshan,nanshan,nanshan|csiro,no,XAO 公开 .FTp 可访问：候选 300 个，探针 u000104_155004.FTp HTTP 206（列表 payload 约 153.6 kB）,nanshan:accessible
