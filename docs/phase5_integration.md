@@ -31,10 +31,14 @@
 | B 历史 | `PARKES_J0437_PSRFITS` | PSRFITS SUBINT 流 | 文件 SHA-256 + `subint:<row>` | 每个 SUBINT 独立成段，尾字节丢弃 |
 | B 历史 | `PARKES_J1022_PSRFITS` | PSRFITS SUBINT 流 | 文件 SHA-256 + `subint:<row>` | 同上 |
 | B 历史 | `ICECUBE_ODF_QT` | ODF 事件流 | 文件 SHA-256 + `event:<index>:<start_ticks>` | 每个事件独立成段，尾字节丢弃 |
+| B 历史 | `ICECUBE_ODF_IC59_RUN115150` | ODF 事件流 | 文件 SHA-256 + `event:<index>:<start_ticks>` | 同上；2010 IC59 本地 ODF 样本（8,348 事件） |
+| B 历史 | `ICECUBE_ODF_RUN121585` | ODF 事件流 | 文件 SHA-256 + `event:<index>:<start_ticks>` | 同上；2013-01 本地 ODF 小样本（71 事件 / 15,975 DOM hit） |
 | C 有限 | `NMDB_NAIN` | 1 分钟时间序列 | UTC 分钟时间戳 | 60 s 连续才同段 |
 | C 有限 | `GOES19_XRSB` | 1 分钟业务产品 | UTC 分钟 `time_tag` | 过滤电子污染、非有限值、`flux <= 0`；零值业务定义继续监测 |
 
-数据定位（2026-12-24 增补）：`NMDB_OULU`、`NMDB_APTY`、`NMDB_NAIN`、`GOES18_XRSB`、`GOES19_XRSB` 为 `near_real_time`，支持在线获取最新公开快照（见第 8 节）；`PARKES_J0437_PSRFITS`、`PARKES_J1022_PSRFITS`、`ICECUBE_ODF_QT` 为 `archive` 归档来源，明确不提供在线最新模式。不启用在线模式时，上表全部 8 个来源继续读取原有本地真实快照。
+数据定位（2026-12-24 增补）：`NMDB_OULU`、`NMDB_APTY`、`NMDB_NAIN`、`GOES18_XRSB`、`GOES19_XRSB` 为 `near_real_time`，支持在线获取最新公开快照（见第 8 节）；`PARKES_J0437_PSRFITS`、`PARKES_J1022_PSRFITS`、`ICECUBE_ODF_QT`、`ICECUBE_ODF_IC59_RUN115150`、`ICECUBE_ODF_RUN121585` 为 `archive` 归档来源，明确不提供在线最新模式。不启用在线模式时，上表全部 10 个来源继续读取原有本地真实快照。
+
+2026-12-26 增补：把 `icecube_random/raw/` 已有的另外两份公开 ODF 样本（`test-data/Level1_IC59_data_Run00115150_Part00000000.odf.gz` 与 `neutrinos_run_121585.odf.gz`）接入统一接口，分别登记为 `ICECUBE_ODF_IC59_RUN115150` 与 `ICECUBE_ODF_RUN121585`；原 `ICECUBE_ODF_QT` 保持默认指向 `LargeNChSample_122252.odf.gz` 不变。三者都是校准/触发/筛选后的真实 DOM hit 流，不是原始 PMT 波形；都仍属于历史归档样本，不能提供更新观测。
 
 关键约束：
 
@@ -98,7 +102,11 @@
 
 ### IceCube ODF
 
-- 使用 `LargeNChSample_122252.odf.gz` 真实公开 ODF；保留每个事件原始 `FRAME_START + uint64_be(n_hits) + n_hits × (raw q 8B + raw t 8B) + FRAME_END`。
+- 使用仓库中 `icecube_random/raw/` 的三份真实公开 ODF 样本（均为校准/触发/筛选后的 DOM hit 流，不是原始 PMT 波形）：
+  - `ICECUBE_ODF_QT`：`LargeNChSample_122252.odf.gz`（2013-04-27 run 122252，1,329 事件 / 1,788,984 hits）；
+  - `ICECUBE_ODF_IC59_RUN115150`：`test-data/Level1_IC59_data_Run00115150_Part00000000.odf.gz`（2010-01-01 IC59，8,348 事件 / 466,727 hits）；
+  - `ICECUBE_ODF_RUN121585`：`neutrinos_run_121585.odf.gz`（2013-01-09～10，71 事件 / 15,975 hits，足够 10,000 骰子但不宜单独作大样本）。
+- 三者共用同一帧协议：保留每个事件原始 `FRAME_START + uint64_be(n_hits) + n_hits × (raw q 8B + raw t 8B) + FRAME_END`；分别绑定各自文件 SHA-256 与事件身份，互不混用。
 - 帧长常量：55 字节标记 + 8 字节计数 = 56 字节 framing（实测 `len(FRAME_START)=22`、`len(FRAME_END)=26`）；每 hit 16 字节真实载荷。
 - 每个事件独立成段；默认每次最多扫描 64 个事件（`--icecube-max-events` 可调），结果明确写 `events_scan_limit` 与 `events_scan_limit_reached`，未扫描事件不会被当作“没有”。
 - 旧 `icecube_dice_1000.txt` 为历史一次性流式输出，未迁移其旧计数逻辑；新接口从独立状态重新生成。
@@ -133,7 +141,7 @@ python scripts/verify_multisource_integration.py
 ## 6. 使用方式
 
 ```bash
-# 列出 8 个来源的可用性、覆盖范围与质量计数
+# 列出 10 个来源的可用性、覆盖范围与质量计数
 python -m lightyear_moment multisource --list-sources
 
 # 从 NMDB OULU 真实 1 分钟观测生成 100 位骰子

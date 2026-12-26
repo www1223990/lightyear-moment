@@ -100,7 +100,9 @@ class TestMultiSourceOnline(unittest.TestCase):
                 self.assertEqual(s["data_role"], "archive")
                 self.assertIsNone(s["online_url"])
                 self.assertIn("归档来源", s["online_mode_note"])
-        for archive_source in ("PARKES_J0437_PSRFITS", "PARKES_J1022_PSRFITS", "ICECUBE_ODF_QT"):
+        for archive_source in ("PARKES_J0437_PSRFITS", "PARKES_J1022_PSRFITS",
+                               "ICECUBE_ODF_QT", "ICECUBE_ODF_IC59_RUN115150",
+                               "ICECUBE_ODF_RUN121585"):
             with self.assertRaises(SourceUnavailableError):
                 fetch_online_snapshot(archive_source, cache_dir=self.cache)
             with self.assertRaises(SourceUnavailableError):

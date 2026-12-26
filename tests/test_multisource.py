@@ -35,11 +35,13 @@ class TestMultiSourceUnified(unittest.TestCase):
         self.td.cleanup()
 
     def test_source_catalog_tiers_and_real_availability(self):
-        self.assertEqual(len(SOURCE_NAMES), 8)
+        self.assertEqual(len(SOURCE_NAMES), 10)
         self.assertEqual({n for n, s in SOURCE_SPECS.items() if s.tier == "A"},
                          {"NMDB_OULU", "NMDB_APTY", "GOES18_XRSB"})
         self.assertEqual({n for n, s in SOURCE_SPECS.items() if s.tier == "B"},
-                         {"PARKES_J0437_PSRFITS", "PARKES_J1022_PSRFITS", "ICECUBE_ODF_QT"})
+                         {"PARKES_J0437_PSRFITS", "PARKES_J1022_PSRFITS",
+                          "ICECUBE_ODF_QT", "ICECUBE_ODF_IC59_RUN115150",
+                          "ICECUBE_ODF_RUN121585"})
         self.assertEqual({n for n, s in SOURCE_SPECS.items() if s.tier == "C"},
                          {"NMDB_NAIN", "GOES19_XRSB"})
 
@@ -301,6 +303,42 @@ class TestMultiSourceUnified(unittest.TestCase):
                                  state_dir=fresh, icecube_max_events=8)
         self.assertEqual(ctx.exception.details["new_observations"], 8)
         self.assertFalse((fresh / "ICECUBE_ODF_QT.json").exists())
+
+    def test_icecube_additional_local_odf_sources_are_selectable(self):
+        """The two extra local ODF samples are distinct real event streams."""
+        expected = {
+            "ICECUBE_ODF_QT": "f3886f083596e3c2cd541ff7786bd5ac8a0d6d760acec42b777ce385d3e6ba60",
+            "ICECUBE_ODF_IC59_RUN115150": "a8ffca3722b2a75db23dc30466ae989d65e9a64afe2490665b3967984b02e367",
+            "ICECUBE_ODF_RUN121585": "4e380dd9400a53b9d35c7f601036f7a50f0fe925d03a1b120ce1647c2d4a4966",
+        }
+        for source, sha in expected.items():
+            summary = source_summary(source, icecube_max_events=4)
+            self.assertTrue(summary["available"], summary.get("error"))
+            self.assertEqual(summary["quality"]["events_loaded"], 4)
+            self.assertTrue(summary["quality"]["scan_limit_reached"])
+            self.assertGreater(summary["quality"]["physical_q_t_bytes"], 0)
+            self.assertEqual(summary["meta"]["odf_file_sha256"], sha)
+            self.assertEqual(summary["data_role"], "archive")
+            self.assertFalse(summary["online_supported"])
+
+        # Each extra sample can drive the unified persistent-state generator and
+        # gets its own identity namespace bound to its ODF file SHA-256.
+        for source in ("ICECUBE_ODF_IC59_RUN115150", "ICECUBE_ODF_RUN121585"):
+            state_dir = self.base / f"state_{source}"
+            r = generate_from_source(source, WIDE_START, WIDE_END, 20,
+                                     state_dir=state_dir, icecube_max_events=4)
+            self.assertEqual(r["new_timestamps_count"], 4)
+            self.assertEqual(len(r["digits"]), 20)
+            self.assertEqual(r["source_meta"]["odf_file_sha256"], expected[source])
+            state = load_state(source, state_dir)
+            self.assertEqual(len(state["processed_identities"]), 4)
+            self.assertTrue(all(identity.startswith(f"icecube:{expected[source]}:event:")
+                                for identity in state["processed_identities"]))
+            # Repeating the same window does not re-ingest or repeat input.
+            r2 = generate_from_source(source, WIDE_START, WIDE_END, 20,
+                                      state_dir=state_dir, icecube_max_events=4)
+            self.assertEqual(r2["new_timestamps_count"], 0)
+            self.assertEqual(r2["counter_start"], r2["counter_end_exclusive"])
 
     def test_cloud_state_v3_migration_and_out_of_order_rejection(self):
         state_dir = self.base / "state_migrate"

@@ -6,7 +6,8 @@ repository:
 * NMDB NEST Original 1-minute neutron-monitor count rates (OULU, APTY, NAIN);
 * NOAA SWPC GOES-18/GOES-19 XRS-B 1-minute operational flux JSON;
 * Parkes PSRFITS fold-mode SUBINT payloads (J0437-4715, J1022+1001);
-* IceCube public ODF DOM hit ``q,t`` payloads.
+* IceCube public ODF DOM hit ``q,t`` payloads (three local public ODF samples:
+  the default LargeNChSample_122252 run, IC59 run 115150, and run 121585).
 
 Classification (from the fifth-stage audit) is metadata, not a randomness
 claim: A = current primary sources, B = historical real-observation sources,
@@ -115,9 +116,23 @@ SOURCE_SPECS: dict[str, SourceSpec] = {
     ),
     "ICECUBE_ODF_QT": SourceSpec(
         name="ICECUBE_ODF_QT", tier="B", source_class="event_stream",
-        label="IceCube ODF DOM q/t 事件帧",
+        label="IceCube ODF DOM q/t 事件帧（LargeNChSample 122252）",
         product_class="IceCube 公开 ODF 触发/校准 DOM hit 数据（非原始 PMT 电压波形）",
-        notes="历史真实观测/归档来源。每个事件独立成段，身份键 = 文件 SHA-256 + 事件索引 + 真实起始 tick。无近实时获取模式。",
+        notes="历史真实观测/归档来源。默认 2013-04-27 run 122252 大样本；每个事件独立成段，身份键 = 文件 SHA-256 + 事件索引 + 真实起始 tick。无近实时获取模式。",
+        data_role="archive",
+    ),
+    "ICECUBE_ODF_IC59_RUN115150": SourceSpec(
+        name="ICECUBE_ODF_IC59_RUN115150", tier="B", source_class="event_stream",
+        label="IceCube ODF DOM q/t 事件帧（IC59 run 115150）",
+        product_class="IceCube 公开 ODF 触发/校准 DOM hit 数据（2010 IC59 探测器配置，非原始 PMT 电压波形）",
+        notes="历史真实观测/归档来源。2010-01-01 IC59 样本（8,348 事件 / 466,727 DOM hit）；每个事件独立成段，身份键 = 文件 SHA-256 + 事件索引 + 真实起始 tick。无近实时获取模式。",
+        data_role="archive",
+    ),
+    "ICECUBE_ODF_RUN121585": SourceSpec(
+        name="ICECUBE_ODF_RUN121585", tier="B", source_class="event_stream",
+        label="IceCube ODF DOM q/t 事件帧（run 121585）",
+        product_class="IceCube 公开 ODF 触发/校准 DOM hit 数据（2013-01 小样本，非原始 PMT 电压波形）",
+        notes="历史真实观测/归档来源。2013-01-09～10 小样本（71 事件 / 15,975 DOM hit，足够 10,000 骰子但不宜单独作大样本）；每个事件独立成段，身份键 = 文件 SHA-256 + 事件索引 + 真实起始 tick。无近实时获取模式。",
         data_role="archive",
     ),
     "NMDB_NAIN": SourceSpec(
@@ -238,6 +253,11 @@ def source_file_paths(source: str, data_root: Optional[str | os.PathLike[str]] =
         return [("psrfits", root / "pulsar_entropy" / "data" / "downloads" / "paf_241013_233305_B01.rf")]
     if source == "ICECUBE_ODF_QT":
         return [("odf", root / "icecube_random" / "raw" / "LargeNChSample_122252.odf.gz")]
+    if source == "ICECUBE_ODF_IC59_RUN115150":
+        return [("odf", root / "icecube_random" / "raw" / "test-data" /
+                 "Level1_IC59_data_Run00115150_Part00000000.odf.gz")]
+    if source == "ICECUBE_ODF_RUN121585":
+        return [("odf", root / "icecube_random" / "raw" / "neutrinos_run_121585.odf.gz")]
     raise ValueError(f"unhandled source {source}")
 
 

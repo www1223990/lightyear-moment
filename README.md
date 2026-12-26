@@ -146,7 +146,7 @@ python -m lightyear_moment generate \
 # TOML 配置默认值 + 批处理任务（支持 --resume 跳过已完成任务）
 python -m lightyear_moment batch --config examples/batch.toml --resume
 
-# 第五阶段统一多源持久状态接口（8 个真实来源：NMDB 三站 / GOES 两星 / Parkes 两星 / IceCube ODF）
+# 第五阶段统一多源持久状态接口（10 个真实来源：NMDB 三站 / GOES 两星 / Parkes 两星 / IceCube ODF 三样本）
 python -m lightyear_moment multisource --list-sources
 python -m lightyear_moment multisource \
   --source NMDB_OULU --start 2026-12-17T03:00:00Z --end 2026-12-24T04:09:00Z \
@@ -217,7 +217,7 @@ lightyear-moment/
 ├─ phase4/                      # 云主机阶段四快照（五源原始数据/状态/输出/日志/报告）
 ├─ icecube_random/              # 云主机 IceCube ODF 代码、真实原始文件与历史输出/报告
 ├─ audit/                       # 第五阶段前置审计表、证据、脚本与 reports/ 中文报告
-├─ tests/                       # 116 项 unittest（含多源接口 9 项与 README/CLI/中国来源测试）
+├─ tests/                       # 132 项 unittest（含多源接口 10 项与 README/CLI/中国来源测试）
 ├─ data_raw/                    # 主真实观测 J0437-4715 PSRFITS `.rf` + 元数据型 provenance sidecar
 ├─ outputs/                     # 公开输出树（含历史受保护文件副本 + release_demo）
 ├─ reports/                     # 公开报告树（含 release_demo 报告、phase5 多源验证与 repo_manifest.json）
@@ -232,7 +232,7 @@ lightyear-moment/
 
 - **核心自动任务 `run`**：`python -m lightyear_moment run --mode generate --count 1000` 会按“联网优先查找真实观测 → 下载到本地缓存并校验 → 生成 → 输出文件夹”自动完成。输出目录默认 `~/LightyearMoment/outputs/`，每次任务生成一个独立子目录，里面固定包含 `result.txt`、`report.json`、`provenance.json`。常用参数：`--mode generate|anniversary`、`--pulsar auto|星名`、`--time`、`--count`、`--format decimal|dice|range`、`--range-min/--range-max`、`--start-index`、`--allow-phase-extrapolation`、`--output-dir`、`--offline`（仅离线辅助模式）。 
 - **联网优先、本地/缓存辅助**：`sources/online.py` 对已登记的两份真实源按注册文件名/大小/SHA-256 查询 CSIRO DAP 并下载校验；对星表中其他真实脉冲星按 `online_sources` 顺序尝试公开档案：CSIRO DAP 原始 PSRFITS、新疆天文台南山 25 m 公开 `.FTp`（`sources/china.py`，多文件聚合 PSRFITS 头校验）、国家天文科学数据中心 CTPA DR1 积分偏振轮廓 `.npz`（`sources/ctpa.py`，处理后产品且无时间轴）。下载后本地计算 SHA-256 并写入 provenance（不声称哈希由上游提供）。只有在线查询失败或用户显式 `--offline` 时，才回退到已验证本地副本/缓存，并在 `source_status` 中如实标注。预签名下载链接不会写入任何报告、provenance 或日志。
-- **其他物理来源的在线最新快照**：多源接口中的 `NMDB_OULU`、`NMDB_APTY`、`NMDB_NAIN` 与 `GOES18_XRSB`、`GOES19_XRSB` 标记为 `near_real_time`，可加 `--online` 匿名获取公开近实时/业务数据（NMDB `realtime.txt`、NOAA SWPC `xrays-1-day.json`）。每次下载的原始字节与标准化数据作为不可变快照缓存在 `~/LightyearMoment/multisource_online_cache/`（可用 `--online-cache-dir` 或 `LIGHTYEAR_MULTISOURCE_ONLINE_CACHE_DIR` 修改），附 SHA-256 与 `online-snapshot/v1` manifest；相同内容复用且不重复落盘。在线请求失败会直接报错，**不回退到本地快照**、不创建状态或空缓存目录。`PARKES_J0437_PSRFITS`、`PARKES_J1022_PSRFITS`、`ICECUBE_ODF_QT` 明确为 `archive` 归档来源，请求在线模式会被拒绝；不加 `--online` 时继续使用原有本地真实快照与全部既有校验。
+- **其他物理来源的在线最新快照**：多源接口中的 `NMDB_OULU`、`NMDB_APTY`、`NMDB_NAIN` 与 `GOES18_XRSB`、`GOES19_XRSB` 标记为 `near_real_time`，可加 `--online` 匿名获取公开近实时/业务数据（NMDB `realtime.txt`、NOAA SWPC `xrays-1-day.json`）。每次下载的原始字节与标准化数据作为不可变快照缓存在 `~/LightyearMoment/multisource_online_cache/`（可用 `--online-cache-dir` 或 `LIGHTYEAR_MULTISOURCE_ONLINE_CACHE_DIR` 修改），附 SHA-256 与 `online-snapshot/v1` manifest；相同内容复用且不重复落盘。在线请求失败会直接报错，**不回退到本地快照**、不创建状态或空缓存目录。`PARKES_J0437_PSRFITS`、`PARKES_J1022_PSRFITS`、`ICECUBE_ODF_QT`、`ICECUBE_ODF_IC59_RUN115150`、`ICECUBE_ODF_RUN121585` 明确为 `archive` 归档来源，请求在线模式会被拒绝；不加 `--online` 时继续使用原有本地真实快照与全部既有校验。IceCube 三个 ODF 源共用同一事件帧协议，分别绑定各自的 ODF 文件 SHA-256 与事件身份：`ICECUBE_ODF_QT` 默认 2013 run 122252 大样本，`ICECUBE_ODF_IC59_RUN115150` 为 2010 IC59 样本，`ICECUBE_ODF_RUN121585` 为 2013-01 小样本。
 - **独立 Web UI 项目**：`lightyear-moment-studio` 是单独仓库的本地轻量 Web UI，只依赖核心包，不复制处理逻辑。启动后自动打开浏览器：选模式、选脉冲星、填位数/时间 → 点击“开始生成” → 自动跑完并把文件放进输出文件夹，界面提供“打开文件夹”和文件下载；`observed_window` / `phase_extrapolated` 诚实标签直接可见。运行方式：在核心仓库执行 `pip install -e .`，在 UI 仓库执行 `pip install -e . && lightyear-moment-studio`（或 `python -m lightyear_moment_studio`）。
 
 ## 数据源自动获取、流式生成与批处理

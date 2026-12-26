@@ -1,0 +1,10 @@
+Harvard Dataverse status captured via web_fetch on 2026-12-26 (UTC+8):
+Title: Status | Dataverse Support
+URL: https://support.dataverse.harvard.edu/status
+
+Service Temporarily Unavailable
+Harvard Dataverse is currently unavailable and will remain so throughout Harvard's winter break. We anticipate a gradual restoration of service during the week of January 4, 2027. We apologize for the inconvenience and thank you for your patience. (Last updated: December 24, 2026, at 12:05 PM)
+
+Dataset API attempt from local PowerShell on 2026-12-26:
+GET https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/MMIIZA
+Result: HTTP 403 (Forbidden)

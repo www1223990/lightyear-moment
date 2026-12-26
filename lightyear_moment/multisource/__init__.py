@@ -4,7 +4,8 @@ Sources supported through one protocol:
 
 A (primary): NMDB_OULU, NMDB_APTY, GOES18_XRSB
 B (historical real observations): PARKES_J0437_PSRFITS,
-  PARKES_J1022_PSRFITS, ICECUBE_ODF_QT
+  PARKES_J1022_PSRFITS, ICECUBE_ODF_QT, ICECUBE_ODF_IC59_RUN115150,
+  ICECUBE_ODF_RUN121585
 C (limited availability): NMDB_NAIN, GOES19_XRSB
 
 The verified whitening algorithm is not modified here. Output mapping uses the
