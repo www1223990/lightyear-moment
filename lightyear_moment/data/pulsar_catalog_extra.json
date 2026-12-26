@@ -1,8 +1,20 @@
 {
   "schema": "lightyear-moment.pulsar-catalog-extra/v1",
-  "generated_date": "2026-12-24",
-  "description": "Offline machine-readable metadata for real pulsars with verified public online sources (XAO Nanshan 25 m public PSRFITS archive and CTPA DR1 FAST polarization profile archive). Entries are not shipped raw observations; source_paths is intentionally empty.",
+  "generated_date": "2026-12-26",
+  "description": "Offline machine-readable metadata for real pulsars with verified public online sources (XAO Nanshan 25 m public PSRFITS archive, CTPA DR1 FAST polarization profile archive, and the ScienceDB FAST single-pulse PSRFITS archive for PSR J1922+3745). Entries are not shipped raw observations; source_paths is intentionally empty.",
   "sources": {
+    "fast": {
+      "name": "FAST single-pulse PSRFITS archive for PSR J1922+3745 (ScienceDB)",
+      "dataset_id": "d2e2ae5b66574223b8e7d70cdc4b0bc8",
+      "doi": "10.57760/sciencedb.o00138.00019",
+      "landing_url": "https://www.scidb.cn/detail?dataSetId=d2e2ae5b66574223b8e7d70cdc4b0bc8",
+      "filelist_url": "https://www.scidb.cn/api/gin-sdb-filetree/getAllUrl?dataSetId=d2e2ae5b66574223b8e7d70cdc4b0bc8&type=&version=V1&global=",
+      "pazi_file_count": 238,
+      "formal_snr6_count": 232,
+      "below_snr6_count": 6,
+      "license": "CC BY 4.0 (as stated on ScienceDB dataset page)",
+      "data_level": "FAST PSRFITS single-pulse archives (.pazi): one rotation, full Stokes I/Q/U/V, 1024 channels, 2048 phase bins; about 16.9 MB per file, fetched one file on demand"
+    },
     "nanshan": {
       "name": "Xinjiang Astronomical Observatory Nanshan 25 m pulsar archive",
       "landing_url": "https://data.xao.ac.cn/pulsar/pulsar/q/form",
@@ -2028,6 +2040,29 @@
         "csiro"
       ],
       "ctpa_profile": "J1918-0642"
+    },
+    {
+      "name": "J1922+3745",
+      "aliases": [
+        "J1922+3745",
+        "PSR J1922+3745",
+        "J1922+37",
+        "PSR J1922+37"
+      ],
+      "ra_j2000": "19:22:00.31",
+      "dec_j2000": "+37:45:42.18",
+      "spin_period_ms": 1918.089805539,
+      "coordinate_source": "Liu et al. 2026, 'A Candidate Open Cluster Pulsar: Timing Analysis of PSR J1922+3745 in NGC 6791' (arXiv:2603.16145), FAST phase-coherent timing Table 2: J2000 RAJ/DECJ and spin period P=1.918089805539 s.",
+      "coordinate_source_urls": [
+        "https://arxiv.org/abs/2603.16145"
+      ],
+      "source_paths": [],
+      "source_note": "Public online source: FAST single-pulse PSRFITS archive for PSR J1922+3745 (ScienceDB DOI 10.57760/sciencedb.o00138.00019, 238 .pazi files, CC BY 4.0). Each online generation request lists the public file tree and downloads only one selected single-pulse archive (~16.9 MB), never the full 4.27 GB dataset. No local file shipped; not a local observation entry.",
+      "online_sources": [
+        "fast",
+        "csiro"
+      ],
+      "fast_dataset_id": "d2e2ae5b66574223b8e7d70cdc4b0bc8"
     },
     {
       "name": "J1923+2515",

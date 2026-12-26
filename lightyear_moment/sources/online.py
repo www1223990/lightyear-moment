@@ -30,7 +30,7 @@ from typing import Any, Callable, Optional
 
 from .. import __version__
 from ..catalog_data import (
-    ctpa_profile_for, nanshan_object_for, preferred_online_sources,
+    ctpa_profile_for, fast_dataset_for, nanshan_object_for, preferred_online_sources,
 )
 from .registry import (
     CSIRO_SEARCH_BASE,
@@ -695,22 +695,24 @@ def resolve_online_observation(
 
     Source preference comes from the verified catalogue metadata:
     CSIRO DAP (raw PSRFITS), XAO Nanshan 25 m public PSRFITS `.FTp` (aggregated
-    across real historical observations), and CTPA DR1 integrated polarization
-    profiles (`.npz`, processed product with no time axis).  ``source`` may be
-    ``auto``/``csiro``/``nanshan``/``ctpa`` to prefer a specific archive; other
-    verified sources remain fallbacks.  ``required_raw_bytes`` is the raw
-    whitener input budget needed by the caller (default: 6144 bytes, enough for
-    about 1,000 decimal digits); Nanshan downloads enough distinct observations
-    to satisfy it and CTPA rejects requests above its published profile
-    capacity instead of fabricating data.
+    across real historical observations), CTPA DR1 integrated polarization
+    profiles (`.npz`, processed product with no time axis), and the ScienceDB
+    FAST single-pulse PSRFITS archive for PSR J1922+3745 (one selected `.pazi`
+    file fetched on demand, never the full dataset).  ``source`` may be
+    ``auto``/``csiro``/``nanshan``/``ctpa``/``fast`` to prefer a specific
+    archive; other verified sources remain fallbacks.  ``required_raw_bytes``
+    is the raw whitener input budget needed by the caller (default: 6144 bytes,
+    enough for about 1,000 decimal digits); Nanshan downloads enough distinct
+    observations to satisfy it and CTPA rejects requests above its published
+    profile capacity instead of fabricating data.
     """
     name = str(pulsar_name).strip()
     if not name:
         raise OnlineSourceError("pulsar name must not be empty")
     explicit = str(source or "auto").strip().lower()
-    if explicit not in ("auto", "csiro", "nanshan", "ctpa"):
+    if explicit not in ("auto", "csiro", "nanshan", "ctpa", "fast"):
         raise OnlineSourceError(
-            f"unknown source {source!r}; expected auto|csiro|nanshan|ctpa")
+            f"unknown source {source!r}; expected auto|csiro|nanshan|ctpa|fast")
     try:
         req = int(required_raw_bytes) if required_raw_bytes is not None else 6144
     except Exception as exc:
@@ -770,6 +772,18 @@ def resolve_online_observation(
                     online=online, allow_local_fallback=allow_local_fallback,
                     retries=retries, timeout=timeout, resume=resume,
                     backoff_seconds=backoff_seconds, log=log)
+            if src == "fast":
+                from .fast_public import resolve_fast_singlepulse
+                dataset = fast_dataset_for(name)
+                if not dataset:
+                    raise OnlineSourceError(
+                        f"{name} is not in the verified ScienceDB FAST single-pulse table")
+                return resolve_fast_singlepulse(
+                    dataset["target"], cache_dir=cache_root, required_raw_bytes=req,
+                    online=online, allow_local_fallback=allow_local_fallback,
+                    retries=retries, timeout=timeout, resume=resume,
+                    backoff_seconds=backoff_seconds, max_size_bytes=max_size_bytes,
+                    log=log)
             errors.append(f"{src}: unsupported source key")
         except Exception as exc:
             errors.append(f"{src}: {type(exc).__name__}: {exc}")

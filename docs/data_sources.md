@@ -28,7 +28,7 @@
 
 ## 2. 星表候选来源
 
-纪念模式优先尝试 ATNF Pulsar Catalogue / `psrqpy`（若环境联网且已安装）；无外网或未安装时使用离线真实条目（共 136 条 = 2 条本地真实观测 + 8 条历史参考 + 126 条公开在线来源条目）。其中只有 `J0437-4715` 与 `J1022+1001` 随仓库附带真实观测文件、可作为离线熵源；其余 134 条为 **catalog-only** 天空排名/在线获取参考条目，`source_paths` 为空、不会被用于离线生成数据。扩展条目存放在 `lightyear_moment/data/pulsar_catalog_extra.json`，每条记录均带 `online_sources`、坐标来源与可核实的公开来源说明（ATNF v2.9.0 / 文献），不含编造数据；在线文件按需下载，不随仓库分发。
+纪念模式优先尝试 ATNF Pulsar Catalogue / `psrqpy`（若环境联网且已安装）；无外网或未安装时使用离线真实条目（共 137 条 = 2 条本地真实观测 + 8 条历史参考 + 127 条公开在线来源条目）。其中只有 `J0437-4715` 与 `J1022+1001` 随仓库附带真实观测文件、可作为离线熵源；其余 135 条为 **catalog-only** 天空排名/在线获取参考条目，`source_paths` 为空、不会被用于离线生成数据。扩展条目存放在 `lightyear_moment/data/pulsar_catalog_extra.json`，每条记录均带 `online_sources`、坐标来源与可核实的公开来源说明（ATNF v2.9.0 / 文献），不含编造数据；在线文件按需下载，不随仓库分发。
 
 - J0437-4715：`RA 04:37:15.883`, `Dec -47:15:09.03`（ATNF / Verbiest et al. 2008, MNRAS 427, 664, arXiv:0808.1594）— 本地真实观测文件可用
 - J1022+1001：`RA 10:22:57.9957`, `Dec +10:01:52.765`（Deller et al. 2016, arXiv:1604.02367v3 Table 2 / ATNF）— 本地真实观测文件可用
@@ -47,7 +47,7 @@
 
 | 格式 | 支持 | 真实验证状态 |
 |---|---|---|
-| PSRFITS `.rf` / `.fits` | 是 | ✅ 两份真实 Parkes 原始文件解析与切片；`.FTp` 折叠轮廓（XAO 南山）真实文件在线获取与 PSRFITS 头校验 |
+| PSRFITS `.rf` / `.fits` / `.pazi` | 是 | ✅ 两份真实 Parkes 原始文件解析与切片；`.FTp` 折叠轮廓（XAO 南山）真实文件在线获取与 PSRFITS 头校验；FAST `J1922+3745` 单脉冲 `.pazi` 真实文件在线按需获取与生成 |
 | CTPA DR1 `.npz`（`I/L/V/psi/psi_err`） | 是 | ✅ 真实 CTPA DR1 `.npz` 下载、适配器解析与生成（**处理后积分偏振轮廓，不是原始时间序列，无时间轴**） |
 | SIGPROC `.fil` | 是 | ⚠️ 仅合成解析夹具（`tests/test_fil_sigmf.py`），**没有真实 .fil 观测** |
 | SigMF `.sigmf-data` + `.sigmf-meta` | 是 | ⚠️ 仅合成解析夹具，**没有真实 SigMF 观测** |
@@ -72,7 +72,7 @@
 
 ## 6. 中国公开脉冲星来源（匿名 HTTPS）
 
-`lightyear-moment run --source auto|csiro|nanshan|ctpa` 选择优选的公开档案（默认 `auto` 按星表 `online_sources` 顺序尝试；`csiro` 为原始 PSRFITS 优先来源）。所有来源均只使用匿名公开入口，不申请科研内部权限，不绕过登录/授权。在线下载失败时仍按 `source_status` 明确标记 `cache_fallback`，并重新校验缓存文件大小与 SHA-256。
+`lightyear-moment run --source auto|csiro|nanshan|ctpa|fast` 选择优选的公开档案（默认 `auto` 按星表 `online_sources` 顺序尝试；`csiro` 为原始 PSRFITS 优先来源）。所有来源均只使用匿名公开入口，不申请科研内部权限，不绕过登录/授权。在线下载失败时仍按 `source_status` 明确标记 `cache_fallback`，并重新校验缓存文件大小与 SHA-256。
 
 ### 6.1 新疆天文台南山 25 m 公开 `.FTp`（`nanshan`）
 
@@ -90,6 +90,13 @@
 - 容量与限制：五个数组按 phase bin 一阶差分后的 int16 残差理论上限为 `5 × (2048-1) × 2 = 20,470` 字节，MAD 裁剪后实际可用更少（真实 `J1946+3417` 实测约 6,622 字节）；因此需要约 10,000 位十进制输出（原始预算 24,576 字节）时会明确拒绝并建议减少输出位数或改用原始 PSRFITS 来源。`--mode anniversary` 亦因无时间轴而拒绝，只支持 `generate` 模式。
 - 缓存与溯源：压缩包缓存于 `downloads/CPTADR1_polarization_profile.tar.gz`；只提取目标 `<profile>_CPTADR1_polprof.npz`（跳过 AppleDouble `._` 元数据条目），写入 `profiles/<安全文件名>.npz` 与 `provenance/ctpa__<profile>.ctpa-provenance.json`，并记录归档/成员 SHA-256、许可与数据级别。`--offline` 时仅当缓存文件大小与 SHA-256 都与 sidecar 一致才作为 `cache_fallback` 使用。
 
-### 6.3 之前未接入的核心星表对象
+### 6.3 ScienceDB FAST 单脉冲 PSRFITS（`J1922+3745`，`fast`）
 
-`J2145-0750` 与 `J2124-3358` 原有星表条目现已接入在线解析（`J2145-0750` 优先 CSIRO、后备 CTPA；`J2124-3358` 通过 CSIRO DAP 动态查询原始 PSRFITS）；`J0534+2200` 优先使用南山公开 `.FTp` 多文件聚合（CSIRO 原始文件最小约 548 MB，超过默认 300 MB 上限时自动走已登记的南山来源）。这些对象仍标记为 `catalog_only`（不随仓库附带文件），但可在 `--source` 或 `auto` 下联网获取真实观测。扩展星表还包含 `J0636+5129`、`J0332+5434` 等 126 颗新增公开来源脉冲星，使离线星表达到 136 颗。
+- 页面与数据：ScienceDB 数据集 *A Sensitive Single-pulse Study of the First Tentatively Identified Open-Cluster Pulsar J1922+3745*，dataset id `d2e2ae5b66574223b8e7d70cdc4b0bc8`，DOI `10.57760/sciencedb.o00138.00019`，页面标注许可 **CC BY 4.0**。数据集共 238 个 `.pazi` 单脉冲 PSRFITS 归档（232 个 `formal_snr6` + 6 个 `below_snr6`），每个约 16.9 MB，含一次旋转的完整 Stokes I/Q/U/V、1024 个频率通道和 2048 个相位 bin；整个数据集约 4.27 GB。
+- 按需单文件获取：`sources/fast_public.py` **不会下载整个数据集或压缩包**。每次在线生成先请求公开文件树 API `https://www.scidb.cn/api/gin-sdb-filetree/getAllUrl?...`，只筛选 `/formal_snr6/archives/` 下的 `.pazi`，按文件名排序选择第一个，再通过 `Range: bytes=0-0` 小探测获取单文件大小后只下载该文件到缓存。`download.scidb.cn` 不支持 HEAD（会返回 404），下载使用 GET；每文件下载后本地计算 SHA-256（文件树 API 不提供逐文件校验和），并用 PSRFITS 适配器验证 `SRC_NAME=J1922+3745`、`TELESCOP=FAST`、1 个 SUBINT、4 个 Stokes、1024 通道、2048 相位 bin。
+- 星表条目：新增 `J1922+3745`（别名 `J1922+37`），坐标与自转周期取自 Liu et al. 2026 的 FAST 相位相干计时解（arXiv:2603.16145，RA `19:22:00.31`、Dec `+37:45:42.18`、P=1918.089805539 ms），`online_sources=["fast","csiro"]`。`.pazi` 自带真实 UTC/MJD 时间轴，可用于普通生成，也可在锚点位于其约 1.9 s 观测窗口内时用于纪念模式。
+- 缓存与溯源：缓存位于 `downloads/fast__<target>__<原文件名>.pazi`，sidecar 位于 `provenance/fast__<target>.fast-provenance.json`，记录 dataset id/DOI、fileId、archive path、所属 `formal_snr6` 分组、大小、SHA-256、选择策略与数据级别。`--offline` 时仅当缓存大小、SHA-256 与 PSRFITS 结构校验都通过才作为 `cache_fallback` 使用。
+
+### 6.4 之前未接入的核心星表对象
+
+`J2145-0750` 与 `J2124-3358` 原有星表条目现已接入在线解析（`J2145-0750` 优先 CSIRO、后备 CTPA；`J2124-3358` 通过 CSIRO DAP 动态查询原始 PSRFITS）；`J0534+2200` 优先使用南山公开 `.FTp` 多文件聚合（CSIRO 原始文件最小约 548 MB，超过默认 300 MB 上限时自动走已登记的南山来源）。这些对象仍标记为 `catalog_only`（不随仓库附带文件），但可在 `--source` 或 `auto` 下联网获取真实观测。扩展星表还包含 `J0636+5129`、`J0332+5434` 等 127 颗新增公开来源脉冲星，使离线星表达到 137 颗。

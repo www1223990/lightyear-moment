@@ -176,8 +176,8 @@ def run_job(
         if out_format != "decimal":
             raise JobError("anniversary mode currently supports decimal output only")
     source_req = str(source or "auto").strip().lower()
-    if source_req not in ("auto", "csiro", "nanshan", "ctpa"):
-        raise JobError("source must be auto|csiro|nanshan|ctpa")
+    if source_req not in ("auto", "csiro", "nanshan", "ctpa", "fast"):
+        raise JobError("source must be auto|csiro|nanshan|ctpa|fast")
 
     if out_format == "decimal":
         low_for_budget, high_for_budget = 0, 9

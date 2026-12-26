@@ -200,21 +200,22 @@ class TestAnchorAstronomyAndCatalog(unittest.TestCase):
         self.assertIn("J0437-4715", names)
         self.assertIn("J1022+1001", names)
         if info["mode"] == "offline_builtin_known_real_pulsars":
-            self.assertEqual(len(entries), 136)
+            self.assertEqual(len(entries), 137)
             self.assertIn("psrqpy", info["fallback_reason"].lower())
             local = [e for e in entries if e.get("observation_available")]
             catalog_only = [e for e in entries if e.get("catalog_only")]
             self.assertEqual({e["name"] for e in local}, {"J0437-4715", "J1022+1001"})
-            self.assertEqual(len(catalog_only), 134)
+            self.assertEqual(len(catalog_only), 135)
             self.assertTrue(all(e["source_paths"] == [] for e in catalog_only))
             online_catalog = [e for e in catalog_only if e.get("online_sources")]
-            self.assertEqual(len(online_catalog), 134)
+            self.assertEqual(len(online_catalog), 135)
             historical = {"J0835-4510", "J0534+2200", "J1921+2153", "J1713+0747",
                           "J2145-0750", "J0737-3039A", "J1909-3744", "J2124-3358"}
             extra_online = [e for e in catalog_only if e["name"] not in historical]
-            self.assertEqual(len(extra_online), 126)
+            self.assertEqual(len(extra_online), 127)
             self.assertEqual(sum(1 for e in extra_online if e.get("nanshan_object")), 72)
             self.assertEqual(sum(1 for e in extra_online if e.get("ctpa_profile")), 54)
+            self.assertEqual(sum(1 for e in extra_online if e.get("fast_dataset_id")), 1)
             self.assertTrue(all(e["catalog_only"] for e in extra_online))
             self.assertTrue(all(e["coordinate_source"] for e in extra_online))
         _, mjd, _ = parse_anchor_time("2024-10-17T16:08:40Z")

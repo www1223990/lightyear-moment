@@ -1100,9 +1100,10 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--mode", choices=["generate", "anniversary"], default="generate")
     pr.add_argument("--pulsar", default="auto",
                     help="pulsar name from catalog, or 'auto' (default: primary registered real source)")
-    pr.add_argument("--source", choices=["auto", "csiro", "nanshan", "ctpa"], default="auto",
+    pr.add_argument("--source", choices=["auto", "csiro", "nanshan", "ctpa", "fast"], default="auto",
                     help="preferred online archive: auto|csiro (Parkes/ASKAP raw PSRFITS)|"
-                         "nanshan (XAO 25 m public .FTp)|ctpa (CTPA DR1 FAST polarization profiles)")
+                         "nanshan (XAO 25 m public .FTp)|ctpa (CTPA DR1 FAST polarization profiles)|"
+                         "fast (ScienceDB FAST single-pulse PSRFITS for J1922+3745, one file on demand)")
     pr.add_argument("--anchor-time", "--time", dest="anchor_time", default=None,
                     help="ISO8601 time (UTC or with offset) / MJD; required for --mode anniversary")
     pr.add_argument("--count", "--digits", dest="count", type=int, default=100,

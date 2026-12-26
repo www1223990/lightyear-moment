@@ -738,6 +738,7 @@ def baseband_availability() -> dict[str, Any]:
             "docs_data_sources_md": str(docs_path),
             "ctpa_fast_note": "CTPA DR1 FAST files are processed integrated polarization profiles (frequency-collapsed, time-integrated), not raw time-series I/Q or voltage.",
             "nanshan_note": "XAO Nanshan public .FTp files are folded profiles (NBIN=256, NPOL=1, NCHAN=1), not baseband.",
+            "fast_singlepulse_note": "ScienceDB FAST J1922+3745 .pazi files are single-pulse folded PSRFITS archives (one rotation, full Stokes, 1024 channels, 2048 phase bins), not un-folded baseband IQ or raw voltage.",
         },
         "what_was_verified_here": [
             "Both locally available real pulsar observations are folded PSRFITS; metadata confirms SUBINT/phase_bin folded data.",

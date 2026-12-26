@@ -3,8 +3,9 @@
 The curated core catalogue in :mod:`lightyear_moment.anchor` contains the ten
 historical reference entries (two shipped local observations plus eight
 sky-ranking references).  This module adds verified *public online* entries
-from the XAO Nanshan 25 m PSRFITS archive and the CTPA DR1 FAST polarization
-profile archive, stored in ``data/pulsar_catalog_extra.json``.
+from the XAO Nanshan 25 m PSRFITS archive, the CTPA DR1 FAST polarization
+profile archive, and the ScienceDB FAST single-pulse PSRFITS archive for
+PSR J1922+3745, stored in ``data/pulsar_catalog_extra.json``.
 
 Nothing in this module fabricates observations: the extra entries carry
 published catalogue coordinates/periods and a pointer to the real public
@@ -123,6 +124,19 @@ def ctpa_profile_for(name: str) -> str | None:
     return str(prof).strip() if prof else None
 
 
+def fast_dataset_for(name: str) -> dict[str, str] | None:
+    """Return FAST single-pulse dataset metadata for ``name``, if registered."""
+    rec = source_info_for(name)
+    dataset_id = rec.get("fast_dataset_id") if rec else None
+    if not dataset_id:
+        return None
+    return {
+        "dataset_id": str(dataset_id).strip(),
+        "target": str(rec.get("name") or name).strip(),
+        "source": "fast",
+    }
+
+
 __all__ = [
     "load_extra_catalog_document",
     "extra_catalog_entries",
@@ -131,4 +145,5 @@ __all__ = [
     "preferred_online_sources",
     "nanshan_object_for",
     "ctpa_profile_for",
+    "fast_dataset_for",
 ]

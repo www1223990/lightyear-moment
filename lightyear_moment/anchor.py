@@ -404,7 +404,7 @@ def _builtin_entries() -> list[dict]:
         # Attach public online-source hints (Nanshan/CTPA/CSIRO) without
         # changing the local-file observation availability above.
         info = source_info_for(name)
-        for key in ("online_sources", "nanshan_object", "ctpa_profile"):
+        for key in ("online_sources", "nanshan_object", "ctpa_profile", "fast_dataset_id"):
             if key in info:
                 e[key] = info[key]
         out.append(e)
@@ -518,10 +518,12 @@ def load_catalog(catalog_path: Optional[str | os.PathLike] = None) -> tuple[list
             "coordinates and periods from ATNF Pulsar Catalogue v2.9.0 (psrcat.db, accessed 2026-12-24) / literature. "
             "Only J0437-4715 and J1022+1001 have real local stage-1 PSRFITS observation files shipped and are eligible "
             "as local entropy sources; the other entries are catalog-only sky-ranking references. Of those, 8 are the "
-            "curated historical reference stars and 126 are real public online-source pulsars verified from the XAO "
-            "Nanshan 25 m archive (72 additional objects) and CTPA DR1 FAST polarization profile archive (54 additional "
-            "objects), with coordinates from the same ATNF v2.9.0 catalogue/literature; online files are downloaded "
-            "on demand and are not shipped in the repository. psrqpy is not installed in this environment."),
+            "curated historical reference stars and 127 are real public online-source pulsars verified from the XAO "
+            "Nanshan 25 m archive (72 additional objects), CTPA DR1 FAST polarization profile archive (54 additional "
+            "objects), and the ScienceDB FAST single-pulse PSRFITS archive for PSR J1922+3745 (1 additional object), "
+            "with coordinates from the same ATNF v2.9.0 catalogue/literature (and the published FAST timing solution "
+            "for J1922+3745); online files are downloaded on demand and are not shipped in the repository. "
+            "psrqpy is not installed in this environment."),
         "entry_names": [e["name"] for e in entries],
         "entries": [{
             "name": e["name"], "ra_j2000": e["ra_j2000"], "dec_j2000": e["dec_j2000"],
@@ -534,6 +536,7 @@ def load_catalog(catalog_path: Optional[str | os.PathLike] = None) -> tuple[list
             "online_sources": e.get("online_sources"),
             "nanshan_object": e.get("nanshan_object"),
             "ctpa_profile": e.get("ctpa_profile"),
+            "fast_dataset_id": e.get("fast_dataset_id"),
         } for e in entries],
     }
     return entries, info

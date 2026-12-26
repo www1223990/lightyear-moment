@@ -11,7 +11,7 @@ from ..sources.base import (
     SECONDS_PER_DAY, iso_to_mjd, mjd_to_iso,
 )
 
-_TIME_EPS_DAYS = 1e-8  # ~0.86 ms (covers ISO millisecond display rounding)
+_TIME_EPS_DAYS = 2e-8  # ~1.7 ms (covers ISO millisecond truncation/rounding, e.g. FAST 1.9 s archives)
 
 
 class SliceError(ValueError):

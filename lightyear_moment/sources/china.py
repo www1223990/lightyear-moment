@@ -11,6 +11,9 @@ Two genuinely anonymous public sources are supported:
   pulsars observed by FAST, published as ``.npz`` integrated polarization
   profiles.  These are processed profiles, not raw PSRFITS time series.
 
+A third Chinese public source, the ScienceDB FAST single-pulse PSRFITS archive
+for PSR J1922+3745 (``fast``), lives in :mod:`lightyear_moment.sources.fast_public`.
+
 Downloaded files are cached under ``<cache>/downloads`` and verified locally
 with SHA-256; no credentials or presigned URLs are used.
 """

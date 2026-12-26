@@ -2,7 +2,15 @@
 
 All notable changes to **光年一瞬 / Lightyear Moment** are recorded here.
 
-## [Unreleased] — 2026-12-24
+## [Unreleased] — 2026-12-26
+
+### Added — FAST single-pulse online source (J1922+3745)
+
+- Added `lightyear_moment/sources/fast_public.py` (`source="fast"`): queries the public ScienceDB file-tree API for the FAST single-pulse PSRFITS dataset (DOI `10.57760/sciencedb.o00138.00019`, CC BY 4.0), selects one `formal_snr6` `.pazi` archive by filename, probes its size with a tiny GET Range request (HEAD is unsupported), and downloads **only that single file** (~16.9 MB) on demand; the full 4.27 GB dataset is never downloaded.
+- Added catalog entry `J1922+3745` (alias `J1922+37`) with published FAST timing coordinates/period from Liu et al. 2026 (arXiv:2603.16145), `online_sources=["fast","csiro"]`, and `fast_dataset_id`; built-in catalog is now 137 entries (2 local + 8 historical reference + 127 public online-source entries).
+- Wired `fast` through `online.resolve_online_observation`, `automation.run_job`, CLI `--source auto|csiro|nanshan|ctpa|fast`, and Studio source menus/labels. Downloaded `.pazi` files are validated by the existing PSRFITS adapter (`SRC_NAME=J1922+3745`, `TELESCOP=FAST`, 1 SUBINT, 4 Stokes, 1024 channels, 2048 phase bins), hashed locally, cached per target with a verified sidecar, and supported by offline `cache_fallback` plus single-file anniversary mode.
+- Relaxed the time-slicer ISO-rounding tolerance from 1e-8 to 2e-8 days (~1.7 ms) so 1.9 s FAST archives can slice from their millisecond-rounded start timestamp without a spurious out-of-coverage error.
+- Added `tests/test_fast_public.py` (7 tests) and updated catalog counts/Studio tests; full core suite: 139 tests OK, Studio: 16 tests OK.
 
 ### Added — near-real-time online mode for multisource (NMDB / GOES)
 

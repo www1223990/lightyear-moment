@@ -108,6 +108,11 @@ class TestChinaSourceRouting(unittest.TestCase):
         self.assertEqual(by_name["J2145-0750"]["ctpa_profile"], "J2145-0750")
         self.assertEqual(by_name["J2124-3358"]["online_sources"], ["csiro"])
         self.assertEqual(by_name["J1012+5307"]["online_sources"], ["ctpa", "csiro"])
+        self.assertIn("J1922+3745", by_name)
+        self.assertEqual(by_name["J1922+3745"]["online_sources"], ["fast", "csiro"])
+        self.assertEqual(by_name["J1922+3745"]["fast_dataset_id"],
+                         "d2e2ae5b66574223b8e7d70cdc4b0bc8")
+        self.assertFalse(by_name["J1922+3745"]["observation_available"])
 
     def test_auto_routing_uses_nanshan_and_ctpa_metadata(self):
         with tempfile.TemporaryDirectory() as td:
